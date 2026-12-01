@@ -53,7 +53,9 @@ Introducción; reajustes de la estrategia y del enfoque del plan; reajustes de l
 - Novedades según el ERS: registro de usuarios RF-2.1 a RF-2.8, varios archivos por examen, navegación de exámenes a través del paciente y control de acceso por rol más estricto. El curso indica que se **corrigieron vulnerabilidades** de la versión anterior.
 - Requerimientos: RF-1 (autenticación y sesión), RF-2 (registro), RF-3 (exámenes), RF-4 (visualización), RF-5 (auditoría); NFR-SEG-1 a 9, NFR-PERF-1 a 3, NFR-USAB-1 a 4, NFR-DIS-1 y 2, NFR-COMPAT-1 y 2; RB-1 a RB-3. Restricciones: contraseña de 12 caracteres configurable, bcrypt, TLS en todo y documentos fuertemente controlados.
 
-## 4. Hallazgos preliminares (solo lectura de código y configuración; **por verificar**)
+## 4. Hipótesis iniciales (lectura de código; **no son hallazgos**)
+
+> **Regla:** los hallazgos del informe los detectan las **herramientas** (ZAP, Semgrep, `npm audit`, k6, Lighthouse y los scripts de API y navegador). La IA no busca vulnerabilidades leyendo el código. Estas hipótesis solo orientaron el diseño de casos (`docs/informe/04_diseno_casos.md` §4.5) y no se amplían.
 
 | # | Hallazgo | Requerimiento afectado |
 |---|---|---|
@@ -65,6 +67,12 @@ Introducción; reajustes de la estrategia y del enfoque del plan; reajustes de l
 | P6 | Sin límite de intentos visible en el login | OWASP A07 |
 | P7 | **Contraseñas sin hash**: el login compara en texto plano (`BACKEND/src/routes/auth.js`, `user.contrasena !== password`) y no hay bcrypt en el backend; `/usuarios` recibe `contrasena_hash` del cliente y lo guarda tal cual | Restricción bcrypt del ERS, NFR-SEG, OWASP A04/A07, Ley 19.628 — posible **crítico** |
 | P8 | La BD usa `postgres/postgres` por defecto: el `.env` raíz no define `POSTGRES_PASSWORD` y el README la publica | OWASP A02/A07; agrava P3 |
+| P9 | No hay ruta de cierre de sesión ni de renovación de token (refresh); el JWT dura 2 h | RF-1.2, NFR-SEG-9 |
+| P10 | No se ve eliminación lógica en las rutas (el ERS exige eliminación lógica con confirmación) | RF-3.3 |
+| P11 | La subida solo acepta `application/pdf`; el ERS pide PDF, DOC, PPT, JPG y PNG | RF-4.3 |
+| P12 | Las respuestas de error devuelven `err.message` | NFR-SEG-5 |
+| P13 | Verificación del JWT duplicada en cada archivo de rutas, sin middleware común | Mantenibilidad |
+| P14 | Usuarios semilla con contraseña igual al nombre de usuario | NFR-SEG-2, política de contraseñas |
 
 ### Estado de verificación (actualizar al ejecutar)
 
@@ -72,12 +80,15 @@ Introducción; reajustes de la estrategia y del enfoque del plan; reajustes de l
 |---|---|---|
 | P1 | Pendiente (requiere subir un PDF como médico) | — |
 | P2 | Pendiente | — |
-| P3 | Pendiente | — |
+| P3 | **Confirmado** 01-12: los 3 servicios en `0.0.0.0` e IPv6 `[::]`, incluida la BD (15443) | EJ-001, INC-01; `evidencias/20261201_P3_puertos.txt` |
 | P4 | Pendiente | — |
 | P5 | Pendiente | — |
 | P6 | Pendiente | — |
 | P7 | Pendiente (confirmado en código; falta la BD) | — |
 | P8 | Pendiente | — |
+| P9 | Pendiente | — |
+| P10 | Pendiente | — |
+| P11 | Pendiente | — |
 
 ## 5. Qué se reutiliza de la EP3
 
@@ -92,6 +103,8 @@ Todo está copiado en este repositorio, en la carpeta `referencia_ep3/`:
 
 ## 6. Plan y división
 
+> **Cronograma vigente por caso:** `docs/informe/03_plan_pruebas.md` §3.9. La tabla siguiente es la división original por día.
+
 | Día | Carla | Carlos |
 |---|---|---|
 | Mar 1-12 | Repositorio, este archivo, levantar la aplicación | Levantar la aplicación |
@@ -100,6 +113,25 @@ Todo está copiado en este repositorio, en la carpeta `referencia_ep3/`:
 | Vie 4-12 | ZAP pasivo y activo; regresión de incidentes de la EP3 | Tablas de resultados de sus pruebas |
 | Sáb 5-12 | Armar el informe (una sola vez, con las tablas) | Mejora, mantenimiento y conclusiones |
 | Dom 6-12 | Presentación, guion individual y ensayo | Igual |
+
+### Tablero de avance (actualizar al cerrar cada tarea)
+
+Orden de trabajo: clasificación (apartado 2) → ajustes del plan (3) → diseño de casos (4) → ejecución por caso, según el cronograma de §3.9 del plan (5) → resultados (6) → mejora y mantenimiento (7) → conclusiones (8) → armar el informe → presentación.
+
+| # | Tarea | Apartado del informe | Responsable | Estado | Archivo |
+|---|---|---|---|---|---|
+| T1 | Levantar la aplicación | — | Carla | **Hecho** 01-12 | — |
+| T2 | Ejecución de los casos de Carla (preparación de datos → SEG → FUN → CP) | 5–6 | Carla (ejecuta), IA (comandos y registro) | En curso: SEG-19 ejecutado (EJ-001, INC-01); sigue la preparación de datos el 2-12 | `evidencias/registro_ejecuciones.csv` |
+| T3 | Clasificación de requerimientos | 2 | Carla + IA | Borrador IA 01-12, falta revisión de Carla | `docs/informe/02_clasificacion_requerimientos.md` |
+| T4 | Ajustes del plan de pruebas | 3 | Carla + IA | Borrador IA 01-12, en revisión por Carla | `docs/informe/03_plan_pruebas.md` |
+| T5 | Diseño de casos | 4 | Carla + IA | Aprobado por Carla 01-12 (38 casos) | `docs/informe/04_diseno_casos.md` |
+| T6 | Análisis estático (`npm audit`, Semgrep) | 5–6 | Carlos | Pendiente (confirmar con él) | `evidencias/` |
+| T7 | Autorización/API (adaptar scripts de la EP3) | 5–6 | Carla | Pendiente | `qa/` |
+| T8 | k6 y Lighthouse | 5–6 | Carlos | Pendiente (confirmar con él) | `qa/`, `evidencias/` |
+| T9 | ZAP pasivo y activo; regresión de la EP3 | 5–6 | Carla | Pendiente | `evidencias/` |
+| T10 | Mejora, mantenimiento y conclusiones | 7–8 | Carlos | Pendiente (confirmar con él) | `docs/informe/` |
+| T11 | Armar el informe (Word → PDF) | todos | Carla | Pendiente | — |
+| T12 | Presentación y guiones individuales | — | Ambos | Pendiente | — |
 
 Recortes deliberados: sin matriz completa de compatibilidad ni pruebas con usuarios reales; Lighthouse cubre rendimiento, accesibilidad y responsividad.
 
@@ -111,5 +143,11 @@ Recortes deliberados: sin matriz completa de compatibilidad ni pruebas con usuar
 4. **No instalar herramientas sin autorización** de la persona.
 5. **Secretos:** los `.env` no se versionan (están en `.gitignore`; usar `.env.example`). No escribir credenciales en código, logs ni evidencias.
 6. Las pruebas se ejecutan solo contra la instalación local con datos de prueba. Puertos locales, nunca servicios externos.
-7. Las evidencias van en `evidencias/` con fecha en el nombre; los scripts, en `qa/`.
+7. **Registro de resultados** (fuente única para los apartados 5 y 6 del informe; nada se informa si no está aquí):
+   - `evidencias/registro_ejecuciones.csv`: **una fila por ejecución** (EJ-001, EJ-002…), con caso, requerimiento, tipo de prueba, herramienta, resultado esperado y obtenido, estado, ruta de la evidencia e incidente asociado.
+   - `evidencias/incidentes.csv`: **una fila por incidente** (INC-01…), con severidad (Crítico/Alto/Medio/Bajo), origen (nuevo del EFT o regresión de la EP3), recomendación y estado (Abierto/Corregido/Aceptado).
+   - Estados de una ejecución: **Aprobado** (el sistema cumple), **Fallido** (no cumple; genera o actualiza un INC), **Parcial**, **Bloqueado** (no se pudo ejecutar; se anota el motivo) y **Pendiente**.
+   - Archivos crudos en `evidencias/` con el nombre `AAAAMMDD_<caso>_<descripción>.<ext>`; capturas en `evidencias/capturas/` con el mismo patrón; scripts en `qa/`.
+   - CSV separados por `;` y con BOM UTF-8, para abrirlos en Excel. Antes de versionar una evidencia, revisar que no contenga tokens ni contraseñas.
+   - El campo "Caso" usa los ID del apartado 4 (SEG-xx, FUN-xx, CP-xx). Las hipótesis P se cruzan con su caso en §4.5 de ese apartado.
 8. `git status` muestra unos 31 archivos modificados que solo difieren en los saltos de línea (CRLF/LF). No commitearlos; se resolverá con un `.gitattributes`.

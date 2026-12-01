@@ -4,3 +4,5 @@ FRONTEND/node_modules
 BACKEND/.env
 FRONTEND/.env
 .certs/
+BACKEND/uploads/
+qa/node_modules/

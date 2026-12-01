@@ -1,0 +1,3 @@
+cuidarteplus-backend-et  3000/tcp, 0.0.0.0:4445->4000/tcp, [::]:4445->4000/tcp
+cuidarteplus-frontend-et  0.0.0.0:3334->80/tcp, [::]:3334->80/tcp
+cuidarteplus-postgres-et  0.0.0.0:15443->5432/tcp, [::]:15443->5432/tcp

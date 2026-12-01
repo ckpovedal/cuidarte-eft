@@ -1,0 +1,2 @@
+﻿"ID";"Fecha detección";"Hallazgo";"Requerimiento";"Norma";"Severidad";"Origen";"Caso";"Evidencia";"Recomendación";"Estado";"Seguimiento"
+"INC-01";"2026-12-01";"Puertos del frontend, la API y la BD publicados en todas las interfaces (0.0.0.0 e IPv6)";"Configuración segura";"OWASP A02; Ley 21.719 (seguridad del tratamiento)";"Alto";"Nuevo EFT";"SEG-19";"EJ-001";"Ligar los puertos a 127.0.0.1 en local y no publicar el de la BD (dejarla solo en la red interna de Docker)";"Abierto";""

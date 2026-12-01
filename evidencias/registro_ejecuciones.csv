@@ -1,0 +1,2 @@
+﻿"ID";"Fecha";"Ejecutor";"Caso";"Requerimiento";"Tipo de prueba";"Herramienta o comando";"Resultado esperado";"Resultado obtenido";"Estado";"Evidencia";"Incidente"
+"EJ-001";"2026-12-01";"Carla";"SEG-19";"Configuración segura (OWASP A02)";"Seguridad: revisión de configuración";"docker compose ps";"Puertos publicados solo en 127.0.0.1; BD no expuesta fuera del host";"Los 3 servicios en 0.0.0.0 y [::] (3334, 4445 y 15443), incluida la BD";"Fallido";"evidencias/20261201_P3_puertos.txt";"INC-01"

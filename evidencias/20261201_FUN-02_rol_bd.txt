@@ -1,0 +1,5 @@
+ id | nombre_usuario |   rol    | paciente_id |    rut     
+----+----------------+----------+-------------+------------
+  4 | qa_paciente_b  | paciente |          21 | 22222222-2
+(1 row)
+

@@ -22,7 +22,7 @@
 | Usuarios semilla `admin`, `medico` y `paciente` (uno por rol) | Dump `BACKEND/sql/dump-cuidarteplus.sql` | Pruebas por rol |
 | Paciente A: Juan Pérez, RUT 11111111-1, vinculado al usuario `paciente` | Dump | Dueño de los exámenes de prueba |
 | Paciente B, ficticio | Se crea en FUN-02 (autorregistro) y FUN-03 (registro por el médico) | Casos cruzados (IDOR) |
-| Examen con documento PDF ficticio, perteneciente al paciente A | Se crea en FUN-05 y FUN-06 | SEG-11, SEG-12 y CP-11 |
+| Examen con documento PDF ficticio, perteneciente al paciente A | Se crea en FUN-05 y FUN-06 | FUN-08, SEG-11, SEG-12 y CP-11 |
 
 Por eso el orden de ejecución parte con FUN-02, FUN-03, FUN-05 y FUN-06, que generan los datos que necesitan los casos de autorización.
 
@@ -121,13 +121,15 @@ Por eso el orden de ejecución parte con FUN-02, FUN-03, FUN-05 y FUN-06, que ge
 | SEG-22 | Análisis estático y de dependencias | Seguridad (SAST/SCA) | NFR-SEG-5 | Alto | Nuevo | P13 | `npm audit`, Semgrep | Carlos |
 | SEG-23 | Logs sin contraseñas ni tokens | Seguridad | NFR-SEG-6 | Medio | Nuevo | — | `docker compose logs` | Carla |
 | SEG-24 | Respaldo y restauración de la BD | Seguridad, fiabilidad | NFR-SEG-7 | Medio | Nuevo | — | `pg_dump` y restauración | Carla |
-| FUN-01 | Recorrido de la interfaz en el navegador | Funcional | RF-2, RF-3, NFR-USAB-4 | Alto | Reutilizado | — | Script de navegador | Carla |
+| SEG-25 | Lista de verificación de cumplimiento normativo (leyes 19.628, 21.719, 20.584 y 21.663), contrastada con los resultados de los demás casos | Normativo | NFR-SEG-8 | **Alto** | Nuevo | — | Lista de verificación | Carla |
+| FUN-01 | Recorrido de la interfaz en el navegador, incluidas la página de ayuda y los mensajes de error | Funcional | RF-2, RF-3, NFR-USAB-3, NFR-USAB-4 | Alto | Reutilizado | — | Script de navegador | Carla |
 | FUN-02 | Autorregistro con rol paciente por defecto | Funcional | RF-2.1 | Alto | Nuevo | — | Navegador y API | Carla |
 | FUN-03 | Búsqueda por RUT, registro, edición y visualización de pacientes | Funcional | RF-2.2 a 2.5 | Alto | Nuevo | — | Navegador y API | Carla |
 | FUN-04 | Gestión de usuarios por el administrador (listar, editar roles, eliminar) | Funcional | RF-2.6 a 2.8 | Alto | Regresión | — | Navegador y API | Carla |
 | FUN-05 | Ciclo de vida de un examen médico | Funcional | RF-3.1 a 3.3 | Alto | Nuevo + regresión | P10 | Navegador y BD | Carla |
 | FUN-06 | Carga de varios archivos y formatos permitidos | Funcional | RF-4.3, RF-4.4 | Medio | Regresión | P11 | Navegador y API | Carla |
 | FUN-07 | Registro de auditoría de acciones críticas | Funcional, normativo | RF-5.1 | Alto | Nuevo | — | API y BD | Carla |
+| FUN-08 | El paciente visualiza, busca y descarga sus propios exámenes (panel, últimos exámenes cargados y buscador) | Funcional | RF-4.1, RF-4.2, NFR-USAB-2 | Alto | Nuevo | — | Navegador | Carla |
 | CP-10 | Contrato de la API (OpenAPI) | Funcional | ERS 3.1.2 | Bajo | Reutilizado | — | Swagger `/docs` | Carla |
 | CP-01 | Latencia de inicio de sesión < 300 ms | Rendimiento | NFR-PERF-1 | Medio | Regresión | — | Script de API | Carla |
 | CP-07 | Carga CRUD con 200 usuarios concurrentes | Carga | NFR-PERF-1, 3 | Medio | Reutilizado | — | k6 | Carlos |
@@ -136,9 +138,51 @@ Por eso el orden de ejecución parte con FUN-02, FUN-03, FUN-05 y FUN-06, que ge
 | CP-09 | Compatibilidad de navegadores (Chrome y Firefox) | Compatibilidad | NFR-COMPAT-1 | Bajo | Reutilizado | — | Manual | Carlos |
 | CP-08 | Usabilidad con adultos mayores | Usabilidad | NFR-USAB | — | Reutilizado | — | **Fuera de alcance** (recorte, ver apartado 3) | — |
 
-**Total:** 38 casos: 24 de seguridad, 7 funcionales, 1 de contrato de la API y 6 no funcionales. Del total, 5 son críticos y 1 queda fuera de alcance de forma justificada.
+**Total:** 40 casos: 25 de seguridad, 8 funcionales, 1 de contrato de la API y 6 no funcionales. Del total, 5 son críticos y 1 queda fuera de alcance de forma justificada.
 
-## 4.5 Trazabilidad de las hipótesis iniciales
+## 4.5 Matriz de trazabilidad: requerimiento → casos
+
+Comprueba que todos los requerimientos del ERS tengan al menos un caso. Los funcionales se cubren desde dos lados: que la función opere (FUN) y que no pueda usarla quien no corresponde (SEG).
+
+| Requerimiento | Casos |
+|---|---|
+| RF-1.1 | SEG-01, SEG-02, SEG-17 |
+| RF-1.2 | SEG-06 |
+| RF-2.1 | FUN-02, SEG-16 |
+| RF-2.2 a RF-2.5 | FUN-03, FUN-01, SEG-08 (y SEG-10 para RF-2.5) |
+| RF-2.6 a RF-2.8 | FUN-04, SEG-09 |
+| RF-3.1 a RF-3.3 | FUN-05, FUN-01, SEG-08 |
+| RF-4.1 | FUN-08, SEG-10 |
+| RF-4.2 | FUN-08, SEG-11, SEG-12 |
+| RF-4.3 | FUN-06 |
+| RF-4.4 | FUN-06, SEG-12, CP-11 |
+| RF-5.1 | FUN-07 |
+| NFR-SEG-1 | SEG-18, SEG-13 |
+| NFR-SEG-2 | SEG-15 |
+| NFR-SEG-3 | SEG-20 |
+| NFR-SEG-4 | SEG-04, SEG-10, SEG-11, SEG-12 |
+| NFR-SEG-5 | SEG-03, SEG-14, SEG-21, SEG-22 |
+| NFR-SEG-6 | SEG-23 |
+| NFR-SEG-7 | SEG-24 |
+| NFR-SEG-8 | SEG-25 |
+| NFR-SEG-9 | SEG-05, SEG-06, SEG-19 |
+| NFR-PERF-1 | CP-01, CP-07 |
+| NFR-PERF-2 | CP-12 |
+| NFR-PERF-3 | CP-07 |
+| NFR-USAB-1 | CP-12 |
+| NFR-USAB-2 | FUN-08 |
+| NFR-USAB-3 | FUN-01 |
+| NFR-USAB-4 | FUN-01 |
+| NFR-DIS-1 y NFR-DIS-2 | **Fuera de alcance** (apartado 3.2); se abordan en el plan de mantenimiento |
+| NFR-COMPAT-1 | CP-09 |
+| NFR-COMPAT-2 | CP-12 |
+| RB-1 | SEG-07 |
+| RB-2 | SEG-09 |
+| RB-3 | SEG-08 |
+| Restricción: política de contraseñas | SEG-16 |
+| Interfaz del backend (ERS 3.1.2) | CP-10 |
+
+## 4.6 Trazabilidad de las hipótesis iniciales
 
 Hipótesis surgidas de la lectura inicial del código. Cada una se confirma o descarta **solo** con la herramienta del caso indicado.
 

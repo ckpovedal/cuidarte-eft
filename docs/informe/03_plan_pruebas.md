@@ -30,7 +30,7 @@ El plan de la EP3 validó una versión anterior de Cuidarte+ que tenía proxy HT
 |---|---|---|---|
 | Sistema bajo prueba | Versión anterior, con Caddy y HTTPS | Versión nueva, publicada por HTTP directo (puertos 3334, 4445 y 15443) | Código nuevo entregado para el EFT |
 | Requerimientos | ERS anterior | ERS 2.0: registro RF-2.1 a 2.8, varios archivos por examen, acceso al examen a través del paciente y usuarios por empresa | Cambio de alcance del área de negocios (ERS v2.0, 24-06-2026) |
-| Casos | 23 casos | 38 casos: 18 reutilizados, 7 de regresión y 13 nuevos (apartado 4) | Cubrir las funciones nuevas y la regresión |
+| Casos | 23 casos | 40 casos: 18 reutilizados, 7 de regresión y 15 nuevos (apartado 4) | Cubrir las funciones nuevas y la regresión |
 | Rutas en los scripts | Prefijo `/api` | Sin prefijo (`/autenticacion`, `/pacientes`…) | Estructura de la API nueva |
 | Regresión | No aplicaba | Cada incidente de la EP3 se vuelve a probar con su caso | CreaLab declara haber corregido vulnerabilidades |
 | Pruebas unitarias | 4 pruebas propias (`node:test`) | Se reemplazan por análisis estático y de dependencias (SEG-22) | El código nuevo no trae pruebas unitarias; probar internamente un código ajeno tiene poco valor en el plazo |
@@ -79,7 +79,7 @@ Se mantiene una **estrategia mixta basada en riesgo**. Lo repetible (API, autori
 
 | Tipo | Propósito | Aplicación en Cuidarte+ EFT | Casos |
 |---|---|---|---|
-| Funcional | Verificar que cada operación produce el resultado especificado | Registro, pacientes, exámenes, documentos, usuarios y auditoría | FUN-01 a 07, CP-10 |
+| Funcional | Verificar que cada operación produce el resultado especificado | Registro, pacientes, exámenes, documentos, usuarios y auditoría | FUN-01 a 08, CP-10 |
 | Seguridad: autorización y sesión (caja negra) | Atacar el control de acceso desde fuera, como un usuario malicioso | Pacientes que piden datos ajenos, tokens falsos o revocados, roles sin permiso | SEG-01 a 12, 16 y 17 |
 | Seguridad: configuración y almacenamiento | Detectar configuraciones inseguras y datos sensibles sin proteger | Puertos, secretos por defecto, TLS, cabeceras, hash de contraseñas y cifrado | SEG-15, 18 a 20, 23 y 24 |
 | Seguridad: SAST y SCA (caja blanca) | Encontrar patrones inseguros en el código y dependencias vulnerables sin ejecutarlo | Semgrep sobre el backend y el frontend; `npm audit` sobre ambos | SEG-22 |
@@ -87,6 +87,7 @@ Se mantiene una **estrategia mixta basada en riesgo**. Lo repetible (API, autori
 | Rendimiento y carga | Medir tiempos y estabilidad frente a los umbrales del ERS | Login, CRUD con 200 usuarios, subida y descarga, carga móvil | CP-01, 07, 11 y 12 |
 | Usabilidad y accesibilidad | Evaluar si el público objetivo puede usar la interfaz | Auditoría de accesibilidad con Lighthouse (contraste, etiquetas y tamaños) | CP-12 (CP-08 fuera de alcance) |
 | Compatibilidad | Verificar el comportamiento en navegadores y pantallas | Chrome y Firefox; móvil y escritorio | CP-09, CP-12 |
+| Cumplimiento normativo | Verificar que el tratamiento de datos de salud cumple la ley | Lista de verificación de las leyes 19.628, 21.719, 20.584 y 21.663, contrastada con los resultados de los demás casos | SEG-25 |
 | Regresión | Confirmar si los defectos de la versión anterior fueron corregidos | Incidentes de la EP3, cada uno asociado a un caso | Casos marcados como "Regresión" en el apartado 4 |
 
 ### 3.5.1 Pruebas no funcionales: propósito y contexto
@@ -127,7 +128,7 @@ Un caso se considera **aprobado** cuando se cumplen todos los criterios que le a
 | OWASP ZAP (imagen Docker) | DAST, caja negra | Analiza respuestas HTTP reales: cabeceras, cookies, inyección y divulgación de información | SEG-13 y 14 | Carla |
 | k6 | Carga y rendimiento | Detecta degradación, errores o caídas bajo concurrencia | CP-07 | Carlos |
 | Lighthouse (Chrome DevTools) | Rendimiento y accesibilidad | Mide la carga móvil, el contraste, las etiquetas y la vista responsiva | CP-12 | Carlos |
-| Navegador (Chrome y Firefox) | Funcional y compatibilidad | Detecta errores visibles y fallas del flujo | FUN-01 a 07, CP-09 | Carla y Carlos |
+| Navegador (Chrome y Firefox) | Funcional y compatibilidad | Detecta errores visibles y fallas del flujo | FUN-01 a 08, CP-09 | Carla y Carlos |
 
 La versión de cada herramienta se registra al ejecutarla.
 
@@ -155,8 +156,8 @@ La versión de cada herramienta se registra al ejecutarla.
 | Mar 1-12 | Levantar el ambiente; clasificación de requerimientos; diseño de casos; ajuste del plan | Carla |
 | Mié 2-12 | Preparación de datos (FUN-02, 03, 05 y 06); SEG-12, 15, 17, 18 y 19; SAST/SCA (SEG-22) | Carla / Carlos |
 | Jue 3-12 | Scripts de autorización (SEG-01 a 11, 16 y 21) y CP-01; k6 (CP-07); Lighthouse (CP-12) | Carla / Carlos |
-| Vie 4-12 | ZAP pasivo y activo (SEG-13 y 14); FUN-01, 04 y 07; SEG-20, 23 y 24; CP-11; CP-09 | Carla / Carlos |
-| Sáb 5-12 | Resultados, comparación con la EP3, mejora, mantenimiento y conclusiones; armado del informe | Ambos |
+| Vie 4-12 | ZAP pasivo y activo (SEG-13 y 14); FUN-01, 04, 07 y 08; SEG-20, 23 y 24; CP-11; CP-09 | Carla / Carlos |
+| Sáb 5-12 | Lista de verificación normativa (SEG-25); resultados, comparación con la EP3, mejora, mantenimiento y conclusiones; armado del informe | Ambos |
 | Dom 6-12 | Presentación, guiones individuales y ensayo | Ambos |
 | Lun 7-12 | Presentación del examen | Ambos |
 

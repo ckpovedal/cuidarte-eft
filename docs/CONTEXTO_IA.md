@@ -1,0 +1,99 @@
+# Contexto para asistentes de IA — Examen Final Transversal (EFT) ISY1102, Caso B Cuidarte+
+
+> **Lee solo este archivo para empezar.** No releas los PDF de `docs/` salvo que una tarea lo requiera; su contenido relevante está resumido aquí.
+> Actualizado: 2026-12-01.
+
+## 1. Equipo y plazo
+
+- Integrantes: Carla Poveda L. y Carlos Guerrero U. Sección 003V, docente Mauricio Velasquez Silva, carrera Ingeniería en Informática.
+- **Presentación: lunes 7-12-2026.** Verificar en AVA la hora límite de subida del PDF, que puede ser anterior.
+- Entrega: PDF `ET_SECCION_GRUPO_X.pdf` por AVA.
+
+## 2. Qué se evalúa
+
+- Encargo (informe) grupal: 8 %. Presentación individual: **32 %**. Son 10 minutos por grupo, **expone cada integrante**, y luego hay 5 minutos de preguntas. La nota de la presentación depende de lo que cada uno demuestre.
+- Los indicadores y pesos son iguales en el encargo y la presentación:
+
+| Indicador | Peso |
+|---|---|
+| Plan de pruebas (introducción, alcance, objetivos, estrategia, recursos, cronograma) vinculado a requerimientos y normativa | **24 %** |
+| Tipos de prueba (funcionales, no funcionales, seguridad, rendimiento…) y su propósito | 19 % |
+| Enfoques y herramientas de prueba de seguridad y su función en la detección de vulnerabilidades | 19 % |
+| Importancia de la calidad, la seguridad y el cumplimiento legal, con ejemplos | 14 % |
+| Cumplimiento legal y normativo dentro del proceso de desarrollo | 12 % |
+| Plan de mantenimiento (continuidad de calidad, seguridad y cumplimiento) | 12 % |
+
+**Conclusión:** cerca del 62 % es documental. Priorizar plan, clasificación y tipos de prueba por sobre la automatización.
+
+### Apartados obligatorios del informe
+
+1. Introducción y contexto (empresa CreaLab, objetivos, arquitectura).
+2. Clasificación de requerimientos (funcionales, no funcionales, seguridad, normativos).
+3. Ajustes del plan de pruebas (estrategia, tipos, criterios de aceptación, herramientas).
+4. Diseño de casos de prueba (entradas, salidas esperadas, resultados).
+5. Ejecución de pruebas (diseñadas y automatizadas, con registro de resultados).
+6. Resultados, evidencias y capturas, con análisis de hallazgos.
+7. Propuesta de mejora.
+8. Conclusiones sobre calidad, seguridad y cumplimiento normativo.
+9. Anexos.
+
+Formato: títulos Arial **14**, cuerpo Arial 11, interlineado 1,5, márgenes normales. Portada con nombres completos, carrera, sección, docente y fecha. Lenguaje formal técnico.
+
+### Contenidos de la presentación
+
+Introducción; reajustes de la estrategia y del enfoque del plan; reajustes de las pruebas efectuadas; incidentes funcionales, no funcionales, normativos y legales; resumen de las propuestas de mejora.
+
+## 3. El sistema (código nuevo, no es el de la EP3)
+
+- Stack: React + Vite + Tailwind (servido por nginx) → API Express → PostgreSQL 15, cargado desde `BACKEND/sql/dump-cuidarteplus.sql`.
+- Levantar: `docker compose up -d` desde la raíz. Contenedores `cuidarteplus-postgres-et`, `cuidarteplus-backend-et` y `cuidarteplus-frontend-et`.
+- URL: frontend `http://localhost:3333`; API `http://localhost:4445` (Swagger en `/docs`); BD `localhost:15443`. Los puertos se configuran en `.env`.
+- Rutas de la API, **sin prefijo `/api`**: `/autenticacion`, `/usuarios`, `/pacientes`, `/examenes`, `/documentos`, `/tipo-examen`, `/auditoria`, `/roles`. Además se sirven archivos estáticos en `/files/documentos`.
+- Roles (ERS): Administrador, Médico, Paciente y visitante anónimo (solo registro). **Cada usuario pertenece a una o más empresas.**
+- Novedades según el ERS: registro de usuarios RF-2.1 a RF-2.8, varios archivos por examen, navegación de exámenes a través del paciente y control de acceso por rol más estricto. El curso indica que se **corrigieron vulnerabilidades** de la versión anterior.
+- Requerimientos: RF-1 (autenticación y sesión), RF-2 (registro), RF-3 (exámenes), RF-4 (visualización), RF-5 (auditoría); NFR-SEG-1 a 9, NFR-PERF-1 a 3, NFR-USAB-1 a 4, NFR-DIS-1 y 2, NFR-COMPAT-1 y 2; RB-1 a RB-3. Restricciones: contraseña de 12 caracteres configurable, bcrypt, TLS en todo y documentos fuertemente controlados.
+
+## 4. Hallazgos preliminares (solo lectura de código y configuración; **por verificar**)
+
+| # | Hallazgo | Requerimiento afectado |
+|---|---|---|
+| P1 | **`/files/documentos` sirve los documentos clínicos como estáticos, aparentemente sin autenticación** | NFR-SEG-4, Ley 19.628 y 20.584 — posible **crítico** |
+| P2 | Todo funciona sobre HTTP, sin TLS | NFR-SEG-1 |
+| P3 | Puertos publicados en todas las interfaces, incluida la BD (15443) | Configuración segura (OWASP A02) |
+| P4 | `JWT_SECRET` con valor por defecto en `docker-compose.yml` | NFR-SEG-9, OWASP A02/A04 |
+| P5 | Sin Helmet (cabeceras de seguridad) y `cors()` abierto a cualquier origen | NFR-SEG-5, OWASP A02 |
+| P6 | Sin límite de intentos visible en el login | OWASP A07 |
+
+## 5. Qué se reutiliza de la EP3
+
+Todo está copiado en este repositorio, en la carpeta `referencia_ep3/`:
+
+- `referencia_ep3/EP3_Informe_final.pdf` y `EP3_Presentacion_final.pptx`: **metodología y textos** reutilizables (criterios ISO/IEC 25010, OWASP Top 10:2025, leyes 19.628, 20.584, 21.663 y 21.719 —vigente desde el 1-12-2026—, escala de criticidad, estrategia por riesgo, diagrama de 10 controles y plan de mantenimiento).
+- `referencia_ep3/tests/`: **scripts que hay que adaptar** a las rutas nuevas. `api.test.js` y `api-complemento.test.js` (autorización AUT-01 a AUT-11), `cp07-crud-load.k6.js` (carga) y `browser.smoke.mjs` (navegador).
+- `referencia_ep3/PROCEDIMIENTO_ZAP.md`: **procedimiento de ZAP** (pasivo y activo autenticado) con las diferencias para el EFT. Los reportes de la EP3 están en `referencia_ep3/zap/`.
+- `referencia_ep3/matriz_incidentes_EP2_EP3.csv`: incidentes de la evaluación anterior.
+- **Incidentes de la EP3 que hay que volver a probar** (¿siguen en el código nuevo?): pérdida de la nota clínica al editar, datos personales sin cifrar, tramos sin TLS, login sobre 300 ms, autorregistro sin correo, edición limitada de usuarios, validación de archivos DOC/PPT, largo de contraseña fijo, privilegios de BD compartidos, CSP permisiva y error 500 ante entradas malformadas.
+- Retroalimentación de la EP2 que sigue vigente: relacionar cada prueba no funcional con su propósito y contexto, y dar ejemplos concretos al explicar la estrategia.
+
+## 6. Plan y división
+
+| Día | Carla | Carlos |
+|---|---|---|
+| Mar 1-12 | Repositorio, este archivo, levantar la aplicación | Levantar la aplicación |
+| Mié 2-12 | Clasificación de requerimientos y ajuste del plan de pruebas | Análisis estático: `npm audit` + ESLint de seguridad o Semgrep |
+| Jue 3-12 | Diseño de casos; adaptar y ejecutar autorización/API | k6 CRUD; Lighthouse en escritorio y móvil |
+| Vie 4-12 | ZAP pasivo y activo; regresión de incidentes de la EP3 | Tablas de resultados de sus pruebas |
+| Sáb 5-12 | Armar el informe (una sola vez, con las tablas) | Mejora, mantenimiento y conclusiones |
+| Dom 6-12 | Presentación, guion individual y ensayo | Igual |
+
+Recortes deliberados: sin matriz completa de compatibilidad ni pruebas con usuarios reales; Lighthouse cubre rendimiento, accesibilidad y responsividad.
+
+## 7. Reglas para cualquier IA en este proyecto
+
+1. **Sin ejecución no hay resultado.** No presentar como ejecutado nada sin log o captura. Distinguir siempre entre ejecutado, parcial y pendiente. En la EP2 una IA inventó resultados; esto no puede repetirse.
+2. **Límite de 45 minutos por herramienta.** Si no funciona, se documenta como limitación y se sigue. Nada de "etapas" de preparación sin fin.
+3. **La persona ejecuta y pega solo resúmenes** (`head -40`, conteos). Si Carla pide el paso a paso, entregar los comandos explicados sin ejecutarlos.
+4. **No instalar herramientas sin autorización** de la persona.
+5. **Secretos:** los `.env` no se versionan (están en `.gitignore`; usar `.env.example`). No escribir credenciales en código, logs ni evidencias.
+6. Las pruebas se ejecutan solo contra la instalación local con datos de prueba. Puertos locales, nunca servicios externos.
+7. Las evidencias van en `evidencias/` con fecha en el nombre; los scripts, en `qa/`.

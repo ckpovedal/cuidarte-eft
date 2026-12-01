@@ -1,7 +1,7 @@
 # Contexto para asistentes de IA — Examen Final Transversal (EFT) ISY1102, Caso B Cuidarte+
 
 > **Lee solo este archivo para empezar.** No releas los PDF de `docs/` salvo que una tarea lo requiera; su contenido relevante está resumido aquí.
-> Actualizado: 2026-12-01.
+> Actualizado: 2026-12-01 (P7 y P8 agregados; puerto del frontend corregido a 3334; estado de verificación).
 
 ## 1. Equipo y plazo
 
@@ -46,8 +46,8 @@ Introducción; reajustes de la estrategia y del enfoque del plan; reajustes de l
 ## 3. El sistema (código nuevo, no es el de la EP3)
 
 - Stack: React + Vite + Tailwind (servido por nginx) → API Express → PostgreSQL 15, cargado desde `BACKEND/sql/dump-cuidarteplus.sql`.
-- Levantar: `docker compose up -d` desde la raíz. Contenedores `cuidarteplus-postgres-et`, `cuidarteplus-backend-et` y `cuidarteplus-frontend-et`.
-- URL: frontend `http://localhost:3333`; API `http://localhost:4445` (Swagger en `/docs`); BD `localhost:15443`. Los puertos se configuran en `.env`.
+- Levantar según la guía oficial (`docs/1. EFT_Estudiante Levantamiento imágenes en docker`): con Docker iniciado, `docker compose up -d` (o `docker-compose up -d`) desde la raíz, comprobar en Docker Desktop los 3 contenedores y abrir el frontend y `/docs`. Los puertos reales están en el `.env` raíz, no en los valores por defecto del compose. Contenedores `cuidarteplus-postgres-et`, `cuidarteplus-backend-et` y `cuidarteplus-frontend-et`.
+- URL: frontend `http://localhost:3334`; API `http://localhost:4445` (Swagger en `/docs`); BD `localhost:15443`. Los puertos se configuran en `.env`.
 - Rutas de la API, **sin prefijo `/api`**: `/autenticacion`, `/usuarios`, `/pacientes`, `/examenes`, `/documentos`, `/tipo-examen`, `/auditoria`, `/roles`. Además se sirven archivos estáticos en `/files/documentos`.
 - Roles (ERS): Administrador, Médico, Paciente y visitante anónimo (solo registro). **Cada usuario pertenece a una o más empresas.**
 - Novedades según el ERS: registro de usuarios RF-2.1 a RF-2.8, varios archivos por examen, navegación de exámenes a través del paciente y control de acceso por rol más estricto. El curso indica que se **corrigieron vulnerabilidades** de la versión anterior.
@@ -63,6 +63,21 @@ Introducción; reajustes de la estrategia y del enfoque del plan; reajustes de l
 | P4 | `JWT_SECRET` con valor por defecto en `docker-compose.yml` | NFR-SEG-9, OWASP A02/A04 |
 | P5 | Sin Helmet (cabeceras de seguridad) y `cors()` abierto a cualquier origen | NFR-SEG-5, OWASP A02 |
 | P6 | Sin límite de intentos visible en el login | OWASP A07 |
+| P7 | **Contraseñas sin hash**: el login compara en texto plano (`BACKEND/src/routes/auth.js`, `user.contrasena !== password`) y no hay bcrypt en el backend; `/usuarios` recibe `contrasena_hash` del cliente y lo guarda tal cual | Restricción bcrypt del ERS, NFR-SEG, OWASP A04/A07, Ley 19.628 — posible **crítico** |
+| P8 | La BD usa `postgres/postgres` por defecto: el `.env` raíz no define `POSTGRES_PASSWORD` y el README la publica | OWASP A02/A07; agrava P3 |
+
+### Estado de verificación (actualizar al ejecutar)
+
+| # | Estado | Evidencia |
+|---|---|---|
+| P1 | Pendiente (requiere subir un PDF como médico) | — |
+| P2 | Pendiente | — |
+| P3 | Pendiente | — |
+| P4 | Pendiente | — |
+| P5 | Pendiente | — |
+| P6 | Pendiente | — |
+| P7 | Pendiente (confirmado en código; falta la BD) | — |
+| P8 | Pendiente | — |
 
 ## 5. Qué se reutiliza de la EP3
 
@@ -97,3 +112,4 @@ Recortes deliberados: sin matriz completa de compatibilidad ni pruebas con usuar
 5. **Secretos:** los `.env` no se versionan (están en `.gitignore`; usar `.env.example`). No escribir credenciales en código, logs ni evidencias.
 6. Las pruebas se ejecutan solo contra la instalación local con datos de prueba. Puertos locales, nunca servicios externos.
 7. Las evidencias van en `evidencias/` con fecha en el nombre; los scripts, en `qa/`.
+8. `git status` muestra unos 31 archivos modificados que solo difieren en los saltos de línea (CRLF/LF). No commitearlos; se resolverá con un `.gitattributes`.

@@ -126,9 +126,9 @@ Orden de trabajo: clasificación (apartado 2) → ajustes del plan (3) → dise�
 | T4 | Ajustes del plan de pruebas | 3 | Carla + IA | Borrador IA 01-12, en revisión por Carla | `docs/informe/03_plan_pruebas.md` |
 | T5 | Diseño de casos | 4 | Carla + IA | Aprobado por Carla 01-12 (40 casos; se agregaron FUN-08 y SEG-25 tras la revisión de trazabilidad) | `docs/informe/04_diseno_casos.md` |
 | T6 | Análisis estático (`npm audit`, Semgrep) | 5–6 | Carlos | **Hecho** 01-12: SEG-22 Fallido (EJ-003 a 005; INC-02 a 04) | `evidencias/20261201_SEG-22_*`, `qa/SEG-22_sast_sca.ps1` |
-| T7 | Autorización/API (adaptar scripts de la EP3) | 5–6 | Carla | Pendiente | `qa/` |
+| T7 | Autorización/API (adaptar scripts de la EP3) | 5–6 | Carla | Script listo (01-12, sin ejecutar); requiere FUN-05 y 06 | `qa/api-autorizacion.test.mjs`, `qa/T7_T9_comandos.md` |
 | T8 | k6 y Lighthouse | 5–6 | Carlos | Pendiente (confirmar con él) | `qa/`, `evidencias/` |
-| T9 | ZAP pasivo y activo; regresión de la EP3 | 5–6 | Carla | Pendiente | `evidencias/` |
+| T9 | ZAP pasivo y activo; regresión de la EP3 | 5–6 | Carla | Comandos listos (01-12, sin ejecutar) | `qa/T7_T9_comandos.md` §4 |
 | T10 | Mejora, mantenimiento y conclusiones | 7–8 | Carlos | En curso: borrador IA de 07 (01-12), con `[COMPLETAR]` por resultados; 08 pendiente | `docs/informe/07_mejora_mantenimiento.md` |
 | T13 | Introducción y contexto | 1 | Carlos + IA | Borrador IA 01-12, en revisión | `docs/informe/01_introduccion.md` |
 | T11 | Armar el informe (Word → PDF) | todos | Carla | Pendiente | — |

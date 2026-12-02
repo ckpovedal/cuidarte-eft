@@ -101,4 +101,22 @@ Formato de cada entrada:
 - Los diagramas están en Mermaid; para Word hay que exportarlos como imagen.
 - Verificar en BCN las afirmaciones legales del §7.2.5 (Ley 21.719: notificación a la Agencia; Ley 21.663: reporte al CSIRT Nacional).
 
+---
+
+## 2026-12-01 — Preparación de T7 (autorización/API) y T9 (ZAP) (Carlos, para Carla)
+**Tareas:** T7, T9 (preparación; **nada ejecutado**)
+
+**Hecho:**
+- `qa/api-autorizacion.test.mjs`: une los dos scripts de la EP3, adaptados a la API nueva. Cubre SEG-01 a 11, SEG-16, SEG-21 y CP-01, con un subtest por caso: una falla no detiene los demás.
+  - Estados: Aprobado, Fallido, Parcial o Bloqueado.
+  - Guarda su evidencia en `evidencias/AAAAMMDD_T7_api_autorizacion.json`, sin tokens ni datos clínicos.
+  - Credenciales en `qa/.env`, ignorado por git. Hay un `qa/.env.example` como plantilla.
+  - Validado: compila y, si faltan credenciales, aborta sin enviar solicitudes.
+- `qa/T7_T9_comandos.md`: pasos de T7, SEG-12 y SEG-17 con curl, y ZAP pasivo (SEG-13) y activo autenticado (SEG-14) en PowerShell. ZAP llega a la aplicación por `host.docker.internal`, sin conectarse a la red de la aplicación. Incluye respaldo previo de la BD y revisión de tokens antes de versionar.
+- La imagen de ZAP ya está en el equipo de Carlos, con el mismo digest verificado en la EP3.
+
+**Problemas / decisiones:**
+- La especificación OpenAPI no declara una ruta de logout. SEG-06 prueba `POST /autenticacion/logout` y el resultado real decide.
+- SEG-10 y SEG-11 necesitan que FUN-05 y FUN-06 creen un examen con PDF para el paciente A.
+
 **Próximo paso (Jue 3-12):** antes de CP-07 y CP-12, detener los contenedores de otros proyectos y levantar Cuidarte+ con `docker compose up -d`. Luego adaptar el script k6 de la EP3 (CP-07) a las rutas sin `/api`.

@@ -31,4 +31,6 @@ Formato de cada entrada:
 - El README decía "Caso A" y frontend en 3333; lo correcto es Caso B y 3334. Carlos ya corrigió "Caso B" en `README.md` (cambio local, sin commitear); el puerto 3333 sigue igual. No es un hallazgo de prueba, solo una inconsistencia de la documentación.
 - Falta confirmar con Carla la asignación de T6, T8 y T10 (figura "Pendiente (confirmar con él)").
 
+**Sincronización con el equipo:** bitácora, programa y corrección del README subidos a `main` (commit 6c0738b, tras integrar el commit de Carla 0f03753). Programa actualizado con sus cambios: 40 casos (se agregaron FUN-08 y SEG-25, la lista de verificación normativa) y FUN-02 aprobado (EJ-002).
+
 **Próximo paso (Mié 2-12):** verificar versiones de Node/npm, k6 y Semgrep; luego ejecutar SEG-22 (`npm audit` + Semgrep).

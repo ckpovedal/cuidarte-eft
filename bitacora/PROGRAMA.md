@@ -31,10 +31,10 @@ Actualizar la columna **Estado** al cerrar cada tarea: Pendiente / En curso / He
 | ID | Tarea | Casos | Herramienta | Responsable | Estado | Entregable |
 |---|---|---|---|---|---|---|
 | T1 | Levantar la aplicación | — | Docker Compose | Carla | Hecho 01-12 | — |
-| T2 | Ejecución de casos de Carla (preparación de datos → SEG → FUN → CP) | FUN-01 a 07; SEG-01 a 21, 23 y 24; CP-01, CP-11 | Scripts de API, curl, psql, navegador | Carla | En curso (SEG-19 = EJ-001) | Filas EJ/INC + evidencias |
+| T2 | Ejecución de casos de Carla (preparación de datos → SEG → FUN → CP) | FUN-01 a 08; SEG-01 a 21, 23 a 25; CP-01, CP-11 | Scripts de API, curl, psql, navegador | Carla | En curso (SEG-19 = EJ-001; FUN-02 aprobado = EJ-002; sigue FUN-03) | Filas EJ/INC + evidencias |
 | T3 | Clasificación de requerimientos | — | — | Carla | Borrador, en revisión | `docs/informe/02_clasificacion_requerimientos.md` |
 | T4 | Ajustes del plan de pruebas | — | — | Carla | Borrador, en revisión | `docs/informe/03_plan_pruebas.md` |
-| T5 | Diseño de casos (38) | — | — | Carla | Aprobado 01-12 | `docs/informe/04_diseno_casos.md` |
+| T5 | Diseño de casos (40: se agregaron FUN-08 y SEG-25) | — | — | Carla | Aprobado 01-12 | `docs/informe/04_diseno_casos.md` |
 | T6 | Análisis estático y de dependencias | SEG-22 | `npm audit`, Semgrep | Carlos | Pendiente | `evidencias/2026120X_SEG-22_*.txt` |
 | T7 | Autorización/API (adaptar scripts de la EP3 a rutas sin `/api`) | SEG-01 a 11, 16, 21; CP-01 | `node:test` + fetch | Carla | Pendiente | `qa/` |
 | T8a | Carga CRUD con 200 usuarios | CP-07 | k6 (adaptar `referencia_ep3/tests/cp07-crud-load.k6.js`) | Carlos | Pendiente | `qa/` + resumen en `evidencias/` |
@@ -52,8 +52,8 @@ Actualizar la columna **Estado** al cerrar cada tarea: Pendiente / En curso / He
 | **Mar 1-12** | Levantar el ambiente, clasificación, plan y diseño de casos | Revisar el código, programa y bitácora | ✔ |
 | **Mié 2-12** | Preparación de datos (FUN-02, 03, 05, 06); SEG-12, 15, 17, 18, 19 | Verificar herramientas (Node/npm, k6, Semgrep; **pedir autorización antes de instalar**) y ejecutar **SEG-22** | Filas EJ e INC registradas |
 | **Jue 3-12** | Scripts de autorización (SEG-01 a 11, 16, 21) y CP-01 | **CP-07** k6 (prueba de humo → 200 VU) y **CP-12** Lighthouse | Resúmenes y reportes guardados |
-| **Vie 4-12** | ZAP (SEG-13, 14); FUN-01, 04, 07; SEG-20, 23, 24; CP-11 | **CP-09**; tablas de resultados de sus casos | Tablas listas para el apartado 6 |
-| **Sáb 5-12** | Resultados, comparación con la EP3, armado del informe | **Mejora, mantenimiento y conclusiones** (apartados 7 y 8) | Informe completo |
+| **Vie 4-12** | ZAP (SEG-13, 14); FUN-01, 04, 07, 08; SEG-20, 23, 24; CP-11 | **CP-09**; tablas de resultados de sus casos | Tablas listas para el apartado 6 |
+| **Sáb 5-12** | Lista de verificación normativa (SEG-25); resultados, comparación con la EP3, armado del informe | **Mejora, mantenimiento y conclusiones** (apartados 7 y 8) | Informe completo |
 | **Dom 6-12** | Presentación, guion y ensayo | Igual | Guiones cronometrados |
 | **Lun 7-12** | Presentación del examen | Presentación del examen | — |
 

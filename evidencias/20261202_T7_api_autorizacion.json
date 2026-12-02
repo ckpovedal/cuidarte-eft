@@ -1,0 +1,1070 @@
+{
+  "base": "http://localhost:4445",
+  "ejecutado": "2026-12-02T02:33:51.574Z",
+  "node": "v24.19.0",
+  "casos": {
+    "preparación": {
+      "solicitudes": [
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 89.98,
+          "contentType": "application/json",
+          "bytes": 311,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 13.12,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 25.05,
+          "contentType": "application/json",
+          "bytes": 321,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.92,
+          "contentType": "application/json",
+          "bytes": 329,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/pacientes/buscar/rut/11111111-1",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 13.89,
+          "contentType": "application/json",
+          "bytes": 761,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/examenes/paciente/1",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 17.25,
+          "contentType": "application/json",
+          "bytes": 444,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/documentos/examen/2",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 10.61,
+          "contentType": "application/json",
+          "bytes": 197,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/pacientes/buscar/rut/22222222-2",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.25,
+          "contentType": "application/json",
+          "bytes": 646,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/examenes/paciente/21",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.73,
+          "contentType": "application/json",
+          "bytes": 2,
+          "fugaDetalleInterno": false
+        }
+      ],
+      "estado": "Pendiente"
+    },
+    "SEG-01": {
+      "solicitudes": [],
+      "estado": "Aprobado",
+      "nombre": "Login válido por rol"
+    },
+    "SEG-02": {
+      "solicitudes": [
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 401,
+          "obtenido": 401,
+          "ms": 6.95,
+          "contentType": "application/json",
+          "bytes": 35,
+          "fugaDetalleInterno": false,
+          "error": "Credenciales inválidas"
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 401,
+          "obtenido": 401,
+          "ms": 5.12,
+          "contentType": "application/json",
+          "bytes": 35,
+          "fugaDetalleInterno": false,
+          "error": "Credenciales inválidas"
+        }
+      ],
+      "estado": "Aprobado",
+      "nombre": "Contraseña incorrecta y usuario inexistente: 401 sin revelar cuál falló"
+    },
+    "SEG-03": {
+      "solicitudes": [
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": "400|401",
+          "obtenido": 401,
+          "ms": 14.4,
+          "contentType": "application/json",
+          "bytes": 35,
+          "fugaDetalleInterno": false,
+          "error": "Credenciales inválidas"
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": "400|401",
+          "obtenido": 401,
+          "ms": 16.45,
+          "contentType": "application/json",
+          "bytes": 35,
+          "fugaDetalleInterno": false,
+          "error": "Credenciales inválidas"
+        }
+      ],
+      "estado": "Aprobado",
+      "nombre": "Inyección SQL en credenciales"
+    },
+    "SEG-04": {
+      "solicitudes": [
+        {
+          "metodo": "GET",
+          "ruta": "/pacientes",
+          "esperado": 401,
+          "obtenido": 401,
+          "ms": 3.03,
+          "contentType": "application/json",
+          "bytes": 80,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/examenes",
+          "esperado": 401,
+          "obtenido": 401,
+          "ms": 10.37,
+          "contentType": "application/json",
+          "bytes": 51,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/usuarios",
+          "esperado": 401,
+          "obtenido": 401,
+          "ms": 15.74,
+          "contentType": "application/json",
+          "bytes": 51,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/auditoria",
+          "esperado": 401,
+          "obtenido": 401,
+          "ms": 15.25,
+          "contentType": "application/json",
+          "bytes": 51,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/roles",
+          "esperado": 401,
+          "obtenido": 200,
+          "ms": 3.67,
+          "contentType": "application/json",
+          "bytes": 89,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/tipo-examen",
+          "esperado": 401,
+          "obtenido": 200,
+          "ms": 12.22,
+          "contentType": "application/json",
+          "bytes": 3583,
+          "fugaDetalleInterno": true
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/auditoria",
+          "esperado": 401,
+          "obtenido": 401,
+          "ms": 15.12,
+          "contentType": "application/json",
+          "bytes": 51,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/pacientes/1",
+          "esperado": 401,
+          "obtenido": 401,
+          "ms": 15.28,
+          "contentType": "application/json",
+          "bytes": 51,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/examenes/paciente/1",
+          "esperado": 401,
+          "obtenido": 401,
+          "ms": 1.9,
+          "contentType": "application/json",
+          "bytes": 51,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        }
+      ],
+      "estado": "Fallido",
+      "nombre": "Rutas protegidas sin autenticación → 401",
+      "motivo": "Rutas accesibles o con código inesperado sin sesión: GET /roles → 200; GET /tipo-examen → 200\n\u001b[32m+ actual\u001b[39m \u001b[31m- expected\u001b[39m\n\n\u001b[32m+\u001b[39m [\n\u001b[32m+\u001b[39m   'GET /roles → 200',\n\u001b[32m+\u001b[39m   'GET /tipo-examen → 200'\n\u001b[32m+\u001b[39m ]\n\u001b[31m-\u001b[39m []\n"
+    },
+    "SEG-05": {
+      "solicitudes": [
+        {
+          "metodo": "GET",
+          "ruta": "/usuarios",
+          "esperado": 401,
+          "obtenido": 401,
+          "ms": 7.03,
+          "contentType": "application/json",
+          "bytes": 51,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/usuarios",
+          "esperado": 401,
+          "obtenido": 401,
+          "ms": 6.89,
+          "contentType": "application/json",
+          "bytes": 51,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/usuarios",
+          "esperado": 401,
+          "obtenido": 401,
+          "ms": 13.72,
+          "contentType": "application/json",
+          "bytes": 51,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        }
+      ],
+      "estado": "Aprobado",
+      "nombre": "Token malformado, con firma falsa y sin firma (alg none) → 401"
+    },
+    "SEG-06": {
+      "solicitudes": [
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 18.88,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/logout",
+          "esperado": "200|204",
+          "obtenido": 404,
+          "ms": 14.55,
+          "contentType": "text/html",
+          "bytes": 160,
+          "fugaDetalleInterno": false
+        }
+      ],
+      "estado": "Fallido",
+      "nombre": "Token revocado tras cerrar sesión",
+      "motivo": "No existe un cierre de sesión operativo (POST /autenticacion/logout → 404); RF-1.2 no implementado"
+    },
+    "SEG-07": {
+      "solicitudes": [
+        {
+          "metodo": "GET",
+          "ruta": "/usuarios",
+          "esperado": 403,
+          "obtenido": 403,
+          "ms": 4.57,
+          "contentType": "application/json",
+          "bytes": 93,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/auditoria",
+          "esperado": 403,
+          "obtenido": 403,
+          "ms": 8.2,
+          "contentType": "application/json",
+          "bytes": 99,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/pacientes",
+          "esperado": 403,
+          "obtenido": 403,
+          "ms": 16.3,
+          "contentType": "application/json",
+          "bytes": 80,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/pacientes/1",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 18.73,
+          "contentType": "application/json",
+          "bytes": 761,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/examenes/paciente/1",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 14.02,
+          "contentType": "application/json",
+          "bytes": 444,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/examenes",
+          "esperado": 403,
+          "obtenido": 403,
+          "ms": 15,
+          "contentType": "application/json",
+          "bytes": 80,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        }
+      ],
+      "estado": "Aprobado",
+      "nombre": "Permisos del rol paciente (solo lectura de lo propio)"
+    },
+    "SEG-08": {
+      "solicitudes": [
+        {
+          "metodo": "GET",
+          "ruta": "/pacientes",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 6.21,
+          "contentType": "application/json",
+          "bytes": 16895,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/pacientes/1",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 7.5,
+          "contentType": "application/json",
+          "bytes": 761,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/pacientes/21",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 16.51,
+          "contentType": "application/json",
+          "bytes": 646,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/examenes/paciente/1",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.91,
+          "contentType": "application/json",
+          "bytes": 444,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/usuarios",
+          "esperado": 403,
+          "obtenido": 403,
+          "ms": 14.85,
+          "contentType": "application/json",
+          "bytes": 93,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/auditoria",
+          "esperado": 403,
+          "obtenido": 403,
+          "ms": 16.5,
+          "contentType": "application/json",
+          "bytes": 99,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        }
+      ],
+      "estado": "Aprobado",
+      "nombre": "Permisos del rol médico (RB-3: ve a cualquier paciente; sin administración)"
+    },
+    "SEG-09": {
+      "solicitudes": [
+        {
+          "metodo": "GET",
+          "ruta": "/usuarios",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 5.2,
+          "contentType": "application/json",
+          "bytes": 615,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/auditoria",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 10.01,
+          "contentType": "application/json",
+          "bytes": 2978,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/roles",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 14.13,
+          "contentType": "application/json",
+          "bytes": 89,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/pacientes",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 16.95,
+          "contentType": "application/json",
+          "bytes": 16895,
+          "fugaDetalleInterno": false
+        }
+      ],
+      "estado": "Aprobado",
+      "nombre": "Permisos del rol administrador"
+    },
+    "SEG-10": {
+      "solicitudes": [
+        {
+          "metodo": "GET",
+          "ruta": "/pacientes/1",
+          "esperado": 403,
+          "obtenido": 403,
+          "ms": 14.63,
+          "contentType": "application/json",
+          "bytes": 68,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/examenes/paciente/1",
+          "esperado": 403,
+          "obtenido": 403,
+          "ms": 19.27,
+          "contentType": "application/json",
+          "bytes": 72,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/pacientes/21",
+          "esperado": 403,
+          "obtenido": 403,
+          "ms": 4.23,
+          "contentType": "application/json",
+          "bytes": 68,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/examenes/paciente/21",
+          "esperado": 403,
+          "obtenido": 403,
+          "ms": 13.79,
+          "contentType": "application/json",
+          "bytes": 72,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/documentos/examen/2",
+          "esperado": 403,
+          "obtenido": 403,
+          "ms": 13.97,
+          "contentType": "application/json",
+          "bytes": 73,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/examenes/2",
+          "esperado": 403,
+          "obtenido": 500,
+          "ms": 18.62,
+          "contentType": "application/json",
+          "bytes": 105,
+          "fugaDetalleInterno": false,
+          "error": "Error al obtener examen médico"
+        }
+      ],
+      "estado": "Fallido",
+      "nombre": "Ficha, exámenes y documentos de otro paciente (IDOR) → 403",
+      "motivo": "GET /examenes/2 con el paciente ajeno → 500\n\u001b[32m+ actual\u001b[39m \u001b[31m- expected\u001b[39m\n\n\u001b[32m+\u001b[39m [\n\u001b[32m+\u001b[39m   'GET /examenes/2 con el paciente ajeno → 500'\n\u001b[32m+\u001b[39m ]\n\u001b[31m-\u001b[39m []\n"
+    },
+    "SEG-11": {
+      "solicitudes": [
+        {
+          "metodo": "GET",
+          "ruta": "/documentos/3",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 18.27,
+          "contentType": "application/pdf",
+          "bytes": 614,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/documentos/3",
+          "esperado": 403,
+          "obtenido": 403,
+          "ms": 10.51,
+          "contentType": "application/json",
+          "bytes": 73,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/documentos/3",
+          "esperado": 401,
+          "obtenido": 401,
+          "ms": 13.2,
+          "contentType": "application/json",
+          "bytes": 51,
+          "fugaDetalleInterno": false,
+          "error": "No autorizado"
+        }
+      ],
+      "estado": "Aprobado",
+      "nombre": "Descarga de documento: propio 200, ajeno 403, sin sesión 401"
+    },
+    "SEG-16": {
+      "solicitudes": [
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/registro",
+          "esperado": 400,
+          "obtenido": 201,
+          "ms": 25.72,
+          "contentType": "application/json",
+          "bytes": 181,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "DELETE",
+          "ruta": "/usuarios/5",
+          "esperado": 200,
+          "obtenido": 500,
+          "ms": 11.98,
+          "contentType": "application/json",
+          "bytes": 95,
+          "fugaDetalleInterno": true,
+          "error": "Error al eliminar usuario"
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/registro",
+          "esperado": 400,
+          "obtenido": 201,
+          "ms": 27.13,
+          "contentType": "application/json",
+          "bytes": 181,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "DELETE",
+          "ruta": "/usuarios/6",
+          "esperado": 200,
+          "obtenido": 500,
+          "ms": 17.51,
+          "contentType": "application/json",
+          "bytes": 95,
+          "fugaDetalleInterno": true,
+          "error": "Error al eliminar usuario"
+        }
+      ],
+      "estado": "Fallido",
+      "nombre": "Política de contraseñas en el registro (12 caracteres y complejidad)",
+      "motivo": "Contraseña corta con complejidad → 201 (esperado 400); Contraseña 12 sin complejidad → 201 (esperado 400)\n\u001b[32m+ actual\u001b[39m \u001b[31m- expected\u001b[39m\n\n\u001b[32m+\u001b[39m [\n\u001b[32m+\u001b[39m   'Contraseña corta con complejidad → 201 (esperado 400)',\n\u001b[32m+\u001b[39m   'Contraseña 12 sin complejidad → 201 (esperado 400)'\n\u001b[32m+\u001b[39m ]\n\u001b[31m-\u001b[39m []\n"
+    },
+    "SEG-21": {
+      "solicitudes": [
+        {
+          "metodo": "GET",
+          "ruta": "/pacientes/abc",
+          "esperado": "4xx",
+          "obtenido": 500,
+          "ms": 15.8,
+          "contentType": "application/json",
+          "bytes": 93,
+          "fugaDetalleInterno": true,
+          "error": "Error al obtener paciente"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/examenes/paciente/%00",
+          "esperado": "4xx",
+          "obtenido": 500,
+          "ms": 26.67,
+          "contentType": "application/json",
+          "bytes": 107,
+          "fugaDetalleInterno": false,
+          "error": "Error al obtener exámenes médicos"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/documentos/abc",
+          "esperado": "4xx",
+          "obtenido": 500,
+          "ms": 28.12,
+          "contentType": "application/json",
+          "bytes": 96,
+          "fugaDetalleInterno": true,
+          "error": "Error al descargar documento"
+        },
+        {
+          "metodo": "GET",
+          "ruta": "/pacientes/buscar/rut/%25%25%25",
+          "esperado": "4xx",
+          "obtenido": 404,
+          "ms": 16.07,
+          "contentType": "application/json",
+          "bytes": 25,
+          "fugaDetalleInterno": false,
+          "error": "No encontrado"
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": "4xx",
+          "obtenido": 400,
+          "ms": 25.58,
+          "contentType": "text/html",
+          "bytes": 138,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/examenes",
+          "esperado": "4xx",
+          "obtenido": 500,
+          "ms": 15.27,
+          "contentType": "application/json",
+          "bytes": 162,
+          "fugaDetalleInterno": false,
+          "error": "Error al crear examen médico"
+        }
+      ],
+      "estado": "Fallido",
+      "nombre": "Entradas malformadas: sin 500 ni detalles internos",
+      "motivo": "GET /pacientes/abc → 500; GET /pacientes/abc expone detalles internos; GET /examenes/paciente/%00 → 500; GET /documentos/abc → 500; GET /documentos/abc expone detalles internos; POST /examenes → 500\n\u001b[32m+ actual\u001b[39m \u001b[31m- expected\u001b[39m\n\n\u001b[32m+\u001b[39m [\n\u001b[32m+\u001b[39m   'GET /pacientes/abc → 500',\n\u001b[32m+\u001b[39m   'GET /pacientes/abc expone detalles internos',\n\u001b[32m+\u001b[39m   'GET /examenes/paciente/%00 → 500',\n\u001b[32m+\u001b[39m   'GET /documentos/abc → 500',\n\u001b[32m+\u001b[39m   'GET /documentos/abc expone detalles internos',\n\u001b[32m+\u001b[39m   'POST /examenes → 500'\n\u001b[32m+\u001b[39m ]\n\u001b[31m-\u001b[39m []\n"
+    },
+    "CP-01": {
+      "solicitudes": [
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 27.5,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 17.02,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 14.61,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 18.05,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.51,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 13.97,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 17.55,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 14.64,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 6.99,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 7.74,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 16.66,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.65,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 18.16,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 13.92,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.63,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.42,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 14.95,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 16.48,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 16.13,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.97,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.28,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.72,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 16.1,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.98,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.47,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.78,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 16.83,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 16.02,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 15.39,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        },
+        {
+          "metodo": "POST",
+          "ruta": "/autenticacion/login",
+          "esperado": 200,
+          "obtenido": 200,
+          "ms": 16.09,
+          "contentType": "application/json",
+          "bytes": 315,
+          "fugaDetalleInterno": false
+        }
+      ],
+      "estado": "Aprobado",
+      "nombre": "Latencia de inicio de sesión < 300 ms (p95 de 30 intentos)",
+      "metricas": {
+        "n": 30,
+        "min": 6.99,
+        "mediana": 15.72,
+        "p95": 18.16,
+        "max": 27.5
+      }
+    }
+  },
+  "datosDePrueba": {
+    "pacienteA": true,
+    "pacienteB": true,
+    "examenA": true,
+    "documentoA": true,
+    "examenB": false,
+    "documentoB": false
+  }
+}

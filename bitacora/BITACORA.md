@@ -120,3 +120,29 @@ Formato de cada entrada:
 - SEG-10 y SEG-11 necesitan que FUN-05 y FUN-06 creen un examen con PDF para el paciente A.
 
 **Próximo paso (Jue 3-12):** antes de CP-07 y CP-12, detener los contenedores de otros proyectos y levantar Cuidarte+ con `docker compose up -d`. Luego adaptar el script k6 de la EP3 (CP-07) a las rutas sin `/api`.
+
+---
+
+## 2026-12-01 — Plan, diseño y primera ronda de ejecución (Carla)
+**Tareas:** T1, T2, T3, T4, T5, T7
+
+**Hecho:**
+- Ambiente levantado según la guía oficial (WSL, `docker compose up -d`): frontend en 3334, API en 4445 y BD en 15443.
+- Borradores de los apartados 2 (clasificación de requerimientos), 3 (plan ajustado respecto de la EP3) y 4 (40 casos, con matriz de trazabilidad requerimiento → casos). FUN-08 y SEG-25 se agregaron al revisar la trazabilidad.
+- Preparación de datos: paciente B (`qa_paciente_b`, id 21), paciente C (id 22), examen id 2 del paciente A con 2 PDF ficticios (documentos 2 y 3). Archivos de prueba en `qa/datos/`.
+- Ejecutados por navegador, DevTools, Swagger y psql: SEG-19, FUN-02, FUN-03, FUN-05, FUN-06 y FUN-08.
+- Ejecutado el script de Carlos `qa/api-autorizacion.test.mjs` (Node v24 de Windows, desde cmd): 14 casos en 1,5 s.
+- Registros separados por persona (`evidencias/*_carla.csv` / `*_carlos.csv`, IDs con iniciales) y script `qa/consolidar_registros.py` para unificarlos al armar el informe.
+
+**Resultados / evidencias:**
+- 20 ejecuciones: 10 aprobadas y 10 fallidas (EJ-001, 002, 006, 007 y EJ-CP-008 a 023). Detalle en `evidencias/registro_ejecuciones_carla.csv`.
+- 16 incidentes (INC-01, INC-05 a 10, INC-CP-11 a 19). Los altos: INC-01 (puertos expuestos), INC-10 (borrado físico de exámenes), INC-CP-16 (sin cierre de sesión) e INC-CP-17 (sin política de contraseñas).
+- Lo que funciona bien: el control de acceso entre pacientes (SEG-07, 10 y 11 sin exposición de datos), login, inyección SQL y tokens falsos rechazados, y CP-01 con p95 de 18 ms.
+- Regresiones de la EP3: la pérdida de la nota clínica al editar **está corregida** (FUN-05); siguen la validación de formatos de archivo (INC-CP-11), el largo de contraseña (INC-CP-17) y los errores 500 ante entradas malformadas (INC-CP-15).
+
+**Problemas / decisiones:**
+- Choque de IDs con los registros de Carlos al trabajar en paralelo: se renumeraron los de Carla y se separaron los registros por persona.
+- La limpieza de SEG-16 no pudo borrar los usuarios 5 y 6 (DELETE /usuarios → 500, INC-CP-18). Quedan en la BD y se reutilizan en FUN-04.
+- No se guardan capturas que muestren tokens (bloque Curl de Swagger) ni carpetas personales.
+
+**Próximo paso (Mié 2-12):** `docker compose up -d` y bloque rápido: SEG-15 y SEG-12 (críticos), SEG-17, 18, 20, 23 y 24 y CP-11. Después FUN-01, 04 y 07, CP-10 y ZAP (SEG-13 y 14). Avance del equipo: 21 de 39 casos (54 %).

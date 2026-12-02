@@ -33,4 +33,11 @@ Formato de cada entrada:
 
 **Sincronización con el equipo:** bitácora, programa y corrección del README subidos a `main` (commit 6c0738b, tras integrar el commit de Carla 0f03753). Programa actualizado con sus cambios: 40 casos (se agregaron FUN-08 y SEG-25, la lista de verificación normativa) y FUN-02 aprobado (EJ-002).
 
+**Preparación de SEG-22:** se revisaron las herramientas: Node v26.13.1, npm 11.19.1, Docker 29.7.2 y k6 instalados; Semgrep **no** está instalado, así que se usará la imagen Docker `semgrep/semgrep` si Carlos lo autoriza. Script listo en `qa/SEG-22_sast_sca.ps1` (todavía no ejecutado).
+
+**Revisión de recursos de Docker (equipo de Carlos):**
+- Disco: 149 GB libres en C:, y el disco virtual de Docker usa 27 GB de 1 TB. Las pruebas necesitan alrededor de 3 GB (imagen de Semgrep y build de los 3 contenedores de Cuidarte+). ZAP (3,75 GB) e `grafana/k6` ya están descargados. **Espacio suficiente.**
+- RAM: Docker tiene 11,6 GB y 8 CPU. Hay **33 contenedores de otros proyectos encendidos** que usan unos 6,9 GB; pueden distorsionar las mediciones de rendimiento (CP-07, CP-12).
+- Los contenedores de Cuidarte+ EFT todavía no existen en este equipo. Hay que levantarlos con `docker compose up -d` antes de CP-07, CP-12 y CP-09; SEG-22 no los necesita.
+
 **Próximo paso (Mié 2-12):** verificar versiones de Node/npm, k6 y Semgrep; luego ejecutar SEG-22 (`npm audit` + Semgrep).

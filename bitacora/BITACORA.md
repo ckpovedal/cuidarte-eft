@@ -61,4 +61,26 @@ Formato de cada entrada:
 - Severidades propuestas según la escala del apartado 2: INC-02 Alto (afecta la verificación de los tokens de autenticación), INC-03 Medio (frontend, sin acceso directo a datos) e INC-04 Medio, a revisar tras SEG-15.
 - Se actualizó el tablero (T6) y el estado de P7 en `docs/CONTEXTO_IA.md`.
 
+---
+
+## 2026-12-01 — Preparación de CP-07 (Carlos)
+**Tareas:** T8a
+
+**Hecho:**
+- Se adaptó el script k6 de la EP3 a la API del EFT: `qa/cp07-crud-load.k6.js`, con el ejecutor `qa/CP-07_carga.ps1`. Se validó con `k6 inspect` (compila; el perfil de carga suma 198 lectores y 2 escritores, 200 en total). **No se ejecutó carga.**
+- Cambios respecto de la EP3:
+  - Rutas sin `/api`.
+  - Login con `nombre_usuario`.
+  - Health en `GET /`.
+  - Alta en `POST /examenes`.
+  - Baja **solo por admin**, con respuesta 200 (antes 204 con baja lógica).
+  - Paciente ficticio `99999999-9`, que se crea si no existe.
+  - Meseta de 5 min en vez de 15.
+  - Verificación de restos al final (`teardown`).
+- k6 v2.4.0. No existe `.env` en el equipo de Carlos: hay que crearlo desde `.env.example` antes de levantar.
+
+**Problemas / decisiones:**
+- La baja de exámenes es física (`DELETE FROM`) y no lógica; eso es materia de FUN-05/P10 (Carla). CP-07 solo mide tiempos.
+- Limitación a declarar: k6 se ejecuta en el mismo equipo que los contenedores, así que comparten CPU.
+
 **Próximo paso (Jue 3-12):** antes de CP-07 y CP-12, detener los contenedores de otros proyectos y levantar Cuidarte+ con `docker compose up -d`. Luego adaptar el script k6 de la EP3 (CP-07) a las rutas sin `/api`.

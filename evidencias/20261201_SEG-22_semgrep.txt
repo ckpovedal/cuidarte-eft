@@ -1,0 +1,37 @@
+                   
+                   
+┌─────────────────┐
+│ 2 Code Findings │
+└─────────────────┘
+                              
+    BACKEND/src/routes/auth.js
+    ❯❱ ajinabraham.njsscan.crypto.timing_attack_node.node_timing_attack
+          ❰❰ Blocking ❱❱
+          String comparisons using '===', '!==', '!=' and '==' is vulnerable to timing attacks. A timing      
+          attack allows the attacker to learn potentially sensitive information by, for example, measuring how
+          long it takes for the application to respond to a request.  More info:                              
+          https://nodejs.org/en/learn/getting-started/security-best-practices#information-exposure-through-   
+          timing-attacks-cwe-208                                                                              
+          Details: https://sg.run/BDR2                                                                        
+                                                                                                              
+           21┆ if (user.contrasena !== password) {
+           22┆   return res.status(401).json({ error: "Credenciales inválidas" });
+           23┆ }
+                                    
+    BACKEND/src/routes/documentos.js
+   ❯❯❱ ajinabraham.njsscan.xss.xss_node.express_xss
+          ❰❰ Blocking ❱❱
+          Untrusted User Input in Response will result in Reflected Cross Site Scripting Vulnerability.
+          Details: https://sg.run/WxE4                                                                 
+                                                                                                       
+          201┆ const docResult = await pool.query(
+          202┆   `SELECT de.*, em.paciente_id, p.usuario_id
+          203┆    FROM documentos_examen de
+          204┆    JOIN examen_medico em ON em.id = de.examen_medico_id
+          205┆    JOIN pacientes p ON p.id = em.paciente_id
+          206┆    WHERE de.id = $1`,
+          207┆   [req.params.id]
+          208┆ );
+          209┆
+          210┆ if (docResult.rows.length === 0) {
+             [hid 27 additional lines, adjust with --max-lines-per-finding] 

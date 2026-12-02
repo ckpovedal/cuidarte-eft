@@ -84,7 +84,7 @@ Introducción; reajustes de la estrategia y del enfoque del plan; reajustes de l
 | P4 | Pendiente | — |
 | P5 | Pendiente | — |
 | P6 | Pendiente | — |
-| P7 | Pendiente (confirmado en código; falta la BD) | — |
+| P7 | Pendiente (Semgrep detecta la comparación con `!==` en `auth.js:21`; falta confirmar en la BD con SEG-15) | EJ-005, INC-04 |
 | P8 | Pendiente | — |
 | P9 | Pendiente | — |
 | P10 | Pendiente | — |
@@ -121,15 +121,16 @@ Orden de trabajo: clasificación (apartado 2) → ajustes del plan (3) → dise�
 | # | Tarea | Apartado del informe | Responsable | Estado | Archivo |
 |---|---|---|---|---|---|
 | T1 | Levantar la aplicación | — | Carla | **Hecho** 01-12 | — |
-| T2 | Ejecución de los casos de Carla (preparación de datos → SEG → FUN → CP) | 5–6 | Carla (ejecuta), IA (comandos y registro) | En curso: EJ-001 SEG-19 (fallido), EJ-002 FUN-02 (aprobado), EJ-003 FUN-03 (fallido), EJ-004 FUN-05 (fallido); INC-01 a INC-07; sigue FUN-06 | `evidencias/registro_ejecuciones.csv` |
+| T2 | Ejecución de los casos de Carla (preparación de datos → SEG → FUN → CP) | 5–6 | Carla (ejecuta), IA (comandos y registro) | En curso: EJ-001 SEG-19 (fallido), EJ-002 FUN-02 (aprobado), EJ-006 FUN-03 (fallido; INC-05 a 08), EJ-007 FUN-05 (fallido; INC-09 y 10); FUN-06 ejecutándose | `evidencias/registro_ejecuciones.csv` |
 | T3 | Clasificación de requerimientos | 2 | Carla + IA | Borrador IA 01-12, falta revisión de Carla | `docs/informe/02_clasificacion_requerimientos.md` |
 | T4 | Ajustes del plan de pruebas | 3 | Carla + IA | Borrador IA 01-12, en revisión por Carla | `docs/informe/03_plan_pruebas.md` |
 | T5 | Diseño de casos | 4 | Carla + IA | Aprobado por Carla 01-12 (40 casos; se agregaron FUN-08 y SEG-25 tras la revisión de trazabilidad) | `docs/informe/04_diseno_casos.md` |
-| T6 | Análisis estático (`npm audit`, Semgrep) | 5–6 | Carlos | Pendiente (confirmar con él) | `evidencias/` |
-| T7 | Autorización/API (adaptar scripts de la EP3) | 5–6 | Carla | Pendiente | `qa/` |
+| T6 | Análisis estático (`npm audit`, Semgrep) | 5–6 | Carlos | **Hecho** 01-12: SEG-22 Fallido (EJ-003 a 005; INC-02 a 04) | `evidencias/20261201_SEG-22_*`, `qa/SEG-22_sast_sca.ps1` |
+| T7 | Autorización/API (adaptar scripts de la EP3) | 5–6 | Carla | Script listo (01-12, sin ejecutar); requiere FUN-05 y 06 | `qa/api-autorizacion.test.mjs`, `qa/T7_T9_comandos.md` |
 | T8 | k6 y Lighthouse | 5–6 | Carlos | Pendiente (confirmar con él) | `qa/`, `evidencias/` |
-| T9 | ZAP pasivo y activo; regresión de la EP3 | 5–6 | Carla | Pendiente | `evidencias/` |
-| T10 | Mejora, mantenimiento y conclusiones | 7–8 | Carlos | Pendiente (confirmar con él) | `docs/informe/` |
+| T9 | ZAP pasivo y activo; regresión de la EP3 | 5–6 | Carla | Comandos listos (01-12, sin ejecutar) | `qa/T7_T9_comandos.md` §4 |
+| T10 | Mejora, mantenimiento y conclusiones | 7–8 | Carlos | En curso: borrador IA de 07 (01-12), con `[COMPLETAR]` por resultados; 08 pendiente | `docs/informe/07_mejora_mantenimiento.md` |
+| T13 | Introducción y contexto | 1 | Carlos + IA | Borrador IA 01-12, en revisión | `docs/informe/01_introduccion.md` |
 | T11 | Armar el informe (Word → PDF) | todos | Carla | Pendiente | — |
 | T12 | Presentación y guiones individuales | — | Ambos | Pendiente | — |
 
@@ -145,6 +146,7 @@ Recortes deliberados: sin matriz completa de compatibilidad ni pruebas con usuar
 6. Las pruebas se ejecutan solo contra la instalación local con datos de prueba. Puertos locales, nunca servicios externos.
 7. **Registro de resultados** (fuente única para los apartados 5 y 6 del informe; nada se informa si no está aquí):
    - `evidencias/registro_ejecuciones.csv`: **una fila por ejecución** (EJ-001, EJ-002…), con caso, requerimiento, tipo de prueba, herramienta, resultado esperado y obtenido, estado, ruta de la evidencia e incidente asociado.
+   - **Antes de registrar, hacer `git pull`** y tomar el siguiente ID libre de la versión más reciente. El 01-12 Carla y Carlos usaron los mismos IDs en paralelo y hubo que renumerar (los de Carla pasaron a EJ-006/007 e INC-05 a 10).
    - `evidencias/incidentes.csv`: **una fila por incidente** (INC-01…), con severidad (Crítico/Alto/Medio/Bajo), origen (nuevo del EFT o regresión de la EP3), recomendación y estado (Abierto/Corregido/Aceptado).
    - Estados de una ejecución: **Aprobado** (el sistema cumple), **Fallido** (no cumple; genera o actualiza un INC), **Parcial**, **Bloqueado** (no se pudo ejecutar; se anota el motivo) y **Pendiente**.
    - Archivos crudos en `evidencias/` con el nombre `AAAAMMDD_<caso>_<descripción>.<ext>`; capturas en `evidencias/capturas/` con el mismo patrón; scripts en `qa/`.

@@ -1,0 +1,122 @@
+# Bitácora — Carlos Guerrero y Carla Poveda (EFT ISY1102, Caso B Cuidarte+)
+
+> Bitácora del equipo, compartida en el repositorio para que el equipo vea los cambios realizados. Se registra cada sesión de trabajo: lo que se hizo, los resultados con su evidencia, los problemas y lo que sigue.
+> El plan está en `bitacora/PROGRAMA.md`. Los resultados oficiales del informe van en `evidencias/registro_ejecuciones.csv` y `evidencias/incidentes.csv`; esta bitácora solo los referencia.
+
+Formato de cada entrada:
+
+```
+## AAAA-MM-DD — <título> (<Carlos | Carla>)
+**Tareas:** T?
+**Hecho:**
+**Resultados / evidencias:** (EJ-xxx, INC-xx, ruta)
+**Problemas / decisiones:**
+**Próximo paso:**
+```
+
+---
+
+## 2026-12-01 — Revisión inicial y programa de trabajo (Carlos)
+**Tareas:** preparación
+
+**Hecho:**
+- Revisión del repositorio: Cuidarte+ (React/Vite + nginx → API Express → PostgreSQL 15, con Docker Compose y puertos 3334, 4445 y 15443).
+- Lectura de la rúbrica (`docs/1. EFT_Estudiante Caso_B Encargo.pdf`): 9 apartados obligatorios; indicadores IE7 24 %, IE5 19 %, IE9 19 %, IE3 14 %, IE1 12 % e IE11 12 %.
+- Lectura de `docs/informe/03_plan_pruebas.md` y del apartado 4 (38 casos). Mis casos son SEG-22, CP-07, CP-12 y CP-09, más T10 (mejora, mantenimiento y conclusiones).
+- Creados `bitacora/PROGRAMA.md` y esta bitácora.
+
+**Resultados / evidencias:** ninguno todavía. El equipo lleva EJ-001 / INC-01 (P3, puertos expuestos), ejecutado por Carla.
+
+**Problemas / decisiones:**
+- El README decía "Caso A" y frontend en 3333; lo correcto es Caso B y 3334. Carlos ya corrigió "Caso B" en `README.md` (cambio local, sin commitear); el puerto 3333 sigue igual. No es un hallazgo de prueba, solo una inconsistencia de la documentación.
+- Falta confirmar con Carla la asignación de T6, T8 y T10 (figura "Pendiente (confirmar con él)").
+
+**Sincronización con el equipo:** bitácora, programa y corrección del README subidos a `main` (commit 6c0738b, tras integrar el commit de Carla 0f03753). Programa actualizado con sus cambios: 40 casos (se agregaron FUN-08 y SEG-25, la lista de verificación normativa) y FUN-02 aprobado (EJ-002).
+
+**Preparación de SEG-22:** se revisaron las herramientas: Node v26.13.1, npm 11.19.1, Docker 29.7.2 y k6 instalados; Semgrep **no** está instalado, así que se usará la imagen Docker `semgrep/semgrep` si Carlos lo autoriza. Script listo en `qa/SEG-22_sast_sca.ps1` (todavía no ejecutado).
+
+**Revisión de recursos de Docker (equipo de Carlos):**
+- Disco: 149 GB libres en C:, y el disco virtual de Docker usa 27 GB de 1 TB. Las pruebas necesitan alrededor de 3 GB (imagen de Semgrep y build de los 3 contenedores de Cuidarte+). ZAP (3,75 GB) e `grafana/k6` ya están descargados. **Espacio suficiente.**
+- RAM: Docker tiene 11,6 GB y 8 CPU. Hay **33 contenedores de otros proyectos encendidos** que usan unos 6,9 GB; pueden distorsionar las mediciones de rendimiento (CP-07, CP-12).
+- Los contenedores de Cuidarte+ EFT todavía no existen en este equipo. Hay que levantarlos con `docker compose up -d` antes de CP-07, CP-12 y CP-09; SEG-22 no los necesita.
+
+---
+
+## 2026-12-01 — SEG-22: análisis estático y de dependencias (Carlos)
+**Tareas:** T6
+
+**Hecho:**
+- Carlos autorizó la imagen Docker de Semgrep. Se ejecutó `qa/SEG-22_sast_sca.ps1` completo (21:59). Herramientas: npm 11.19.1, Semgrep 1.186.0 (224 reglas sobre 61 archivos).
+
+**Resultados / evidencias:** SEG-22 **Fallido**.
+- **EJ-003, npm audit del BACKEND:** 10 vulnerabilidades (1 crítica, 7 altas, 2 moderadas); 7 de ellas en producción. Entre las de producción está `jws`, que usa `jsonwebtoken` para verificar los tokens → **INC-02 (Alto)**.
+- **EJ-004, npm audit del FRONTEND:** 25 vulnerabilidades; 8 en producción (6 altas). La crítica (`cross-spawn`) es solo de desarrollo → **INC-03 (Medio)**.
+- **EJ-005, Semgrep:** 2 hallazgos.
+  - XSS en `documentos.js:201`: **falso positivo** tras revisarlo (consulta parametrizada; la respuesta es un PDF descargable).
+  - Comparación de la contraseña con `!==` en `auth.js:21` → **INC-04 (Medio)**. Se cruza con P7; falta confirmarlo en la BD con SEG-15 (Carla).
+  - `p/secrets` sin hallazgos. P13 no es detectable con estas reglas (limitación).
+- Las evidencias están en `evidencias/20261201_SEG-22_*` y se revisaron: no contienen secretos.
+
+**Problemas / decisiones:**
+- Severidades propuestas según la escala del apartado 2: INC-02 Alto (afecta la verificación de los tokens de autenticación), INC-03 Medio (frontend, sin acceso directo a datos) e INC-04 Medio, a revisar tras SEG-15.
+- Se actualizó el tablero (T6) y el estado de P7 en `docs/CONTEXTO_IA.md`.
+
+---
+
+## 2026-12-01 — Preparación de CP-07 (Carlos)
+**Tareas:** T8a
+
+**Hecho:**
+- Se adaptó el script k6 de la EP3 a la API del EFT: `qa/cp07-crud-load.k6.js`, con el ejecutor `qa/CP-07_carga.ps1`. Se validó con `k6 inspect` (compila; el perfil de carga suma 198 lectores y 2 escritores, 200 en total). **No se ejecutó carga.**
+- Cambios respecto de la EP3:
+  - Rutas sin `/api`.
+  - Login con `nombre_usuario`.
+  - Health en `GET /`.
+  - Alta en `POST /examenes`.
+  - Baja **solo por admin**, con respuesta 200 (antes 204 con baja lógica).
+  - Paciente ficticio `99999999-9`, que se crea si no existe.
+  - Meseta de 5 min en vez de 15.
+  - Verificación de restos al final (`teardown`).
+- k6 v2.4.0. No existe `.env` en el equipo de Carlos: hay que crearlo desde `.env.example` antes de levantar.
+
+**Problemas / decisiones:**
+- La baja de exámenes es física (`DELETE FROM`) y no lógica; eso es materia de FUN-05/P10 (Carla). CP-07 solo mide tiempos.
+- Limitación a declarar: k6 se ejecuta en el mismo equipo que los contenedores, así que comparten CPU.
+
+---
+
+## 2026-12-01 — Borradores: introducción y plan de mantenimiento (Carlos)
+**Tareas:** T10 (adelanto) y apartado 1 (sin dueño)
+
+**Hecho:**
+- `docs/informe/01_introduccion.md`: empresa y sistema, objetivos (ERS v2.0), tabla de módulos y riesgos, arquitectura especificada y entregada (diagrama Mermaid) y tabla de diferencias a verificar (SEG-18, 19 y 12).
+- `docs/informe/07_mejora_mantenimiento.md`:
+  - 7.1 Mejora: INC-01 a 04.
+  - 7.2 Plan de mantenimiento: tipos de mantenimiento con ejemplos, actividades con criterio de bloqueo, plazos según severidad, análisis de continuidad y evaluación de limitaciones.
+  - 7.3 Diagrama de 11 controles con criterios de bloqueo (Mermaid) y su estado en esta iteración.
+- Base: EP3 (§3.5 y cap. 7) y ERS v2.0.
+
+**Problemas / decisiones:**
+- Solo se citan incidentes registrados. Lo que depende de pruebas pendientes queda marcado `[COMPLETAR: …]`.
+- Los diagramas están en Mermaid; para Word hay que exportarlos como imagen.
+- Verificar en BCN las afirmaciones legales del §7.2.5 (Ley 21.719: notificación a la Agencia; Ley 21.663: reporte al CSIRT Nacional).
+
+---
+
+## 2026-12-01 — Preparación de T7 (autorización/API) y T9 (ZAP) (Carlos, para Carla)
+**Tareas:** T7, T9 (preparación; **nada ejecutado**)
+
+**Hecho:**
+- `qa/api-autorizacion.test.mjs`: une los dos scripts de la EP3, adaptados a la API nueva. Cubre SEG-01 a 11, SEG-16, SEG-21 y CP-01, con un subtest por caso: una falla no detiene los demás.
+  - Estados: Aprobado, Fallido, Parcial o Bloqueado.
+  - Guarda su evidencia en `evidencias/AAAAMMDD_T7_api_autorizacion.json`, sin tokens ni datos clínicos.
+  - Credenciales en `qa/.env`, ignorado por git. Hay un `qa/.env.example` como plantilla.
+  - Validado: compila y, si faltan credenciales, aborta sin enviar solicitudes.
+- `qa/T7_T9_comandos.md`: pasos de T7, SEG-12 y SEG-17 con curl, y ZAP pasivo (SEG-13) y activo autenticado (SEG-14) en PowerShell. ZAP llega a la aplicación por `host.docker.internal`, sin conectarse a la red de la aplicación. Incluye respaldo previo de la BD y revisión de tokens antes de versionar.
+- La imagen de ZAP ya está en el equipo de Carlos, con el mismo digest verificado en la EP3.
+
+**Problemas / decisiones:**
+- La especificación OpenAPI no declara una ruta de logout. SEG-06 prueba `POST /autenticacion/logout` y el resultado real decide.
+- SEG-10 y SEG-11 necesitan que FUN-05 y FUN-06 creen un examen con PDF para el paciente A.
+
+**Próximo paso (Jue 3-12):** antes de CP-07 y CP-12, detener los contenedores de otros proyectos y levantar Cuidarte+ con `docker compose up -d`. Luego adaptar el script k6 de la EP3 (CP-07) a las rutas sin `/api`.

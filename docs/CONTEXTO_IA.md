@@ -84,7 +84,7 @@ Introducción; reajustes de la estrategia y del enfoque del plan; reajustes de l
 | P4 | Pendiente | — |
 | P5 | Pendiente | — |
 | P6 | Pendiente | — |
-| P7 | Pendiente (confirmado en código; falta la BD) | — |
+| P7 | Pendiente (Semgrep detecta la comparación con `!==` en `auth.js:21`; falta confirmar en la BD con SEG-15) | EJ-005, INC-04 |
 | P8 | Pendiente | — |
 | P9 | Pendiente | — |
 | P10 | Pendiente | — |
@@ -125,7 +125,7 @@ Orden de trabajo: clasificación (apartado 2) → ajustes del plan (3) → dise�
 | T3 | Clasificación de requerimientos | 2 | Carla + IA | Borrador IA 01-12, falta revisión de Carla | `docs/informe/02_clasificacion_requerimientos.md` |
 | T4 | Ajustes del plan de pruebas | 3 | Carla + IA | Borrador IA 01-12, en revisión por Carla | `docs/informe/03_plan_pruebas.md` |
 | T5 | Diseño de casos | 4 | Carla + IA | Aprobado por Carla 01-12 (40 casos; se agregaron FUN-08 y SEG-25 tras la revisión de trazabilidad) | `docs/informe/04_diseno_casos.md` |
-| T6 | Análisis estático (`npm audit`, Semgrep) | 5–6 | Carlos | Pendiente (confirmar con él) | `evidencias/` |
+| T6 | Análisis estático (`npm audit`, Semgrep) | 5–6 | Carlos | **Hecho** 01-12: SEG-22 Fallido (EJ-003 a 005; INC-02 a 04) | `evidencias/20261201_SEG-22_*`, `qa/SEG-22_sast_sca.ps1` |
 | T7 | Autorización/API (adaptar scripts de la EP3) | 5–6 | Carla | Pendiente | `qa/` |
 | T8 | k6 y Lighthouse | 5–6 | Carlos | Pendiente (confirmar con él) | `qa/`, `evidencias/` |
 | T9 | ZAP pasivo y activo; regresión de la EP3 | 5–6 | Carla | Pendiente | `evidencias/` |

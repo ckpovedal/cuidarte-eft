@@ -40,4 +40,25 @@ Formato de cada entrada:
 - RAM: Docker tiene 11,6 GB y 8 CPU. Hay **33 contenedores de otros proyectos encendidos** que usan unos 6,9 GB; pueden distorsionar las mediciones de rendimiento (CP-07, CP-12).
 - Los contenedores de Cuidarte+ EFT todavía no existen en este equipo. Hay que levantarlos con `docker compose up -d` antes de CP-07, CP-12 y CP-09; SEG-22 no los necesita.
 
-**Próximo paso (Mié 2-12):** verificar versiones de Node/npm, k6 y Semgrep; luego ejecutar SEG-22 (`npm audit` + Semgrep).
+---
+
+## 2026-12-01 — SEG-22: análisis estático y de dependencias (Carlos)
+**Tareas:** T6
+
+**Hecho:**
+- Carlos autorizó la imagen Docker de Semgrep. Se ejecutó `qa/SEG-22_sast_sca.ps1` completo (21:59). Herramientas: npm 11.19.1, Semgrep 1.186.0 (224 reglas sobre 61 archivos).
+
+**Resultados / evidencias:** SEG-22 **Fallido**.
+- **EJ-003, npm audit del BACKEND:** 10 vulnerabilidades (1 crítica, 7 altas, 2 moderadas); 7 de ellas en producción. Entre las de producción está `jws`, que usa `jsonwebtoken` para verificar los tokens → **INC-02 (Alto)**.
+- **EJ-004, npm audit del FRONTEND:** 25 vulnerabilidades; 8 en producción (6 altas). La crítica (`cross-spawn`) es solo de desarrollo → **INC-03 (Medio)**.
+- **EJ-005, Semgrep:** 2 hallazgos.
+  - XSS en `documentos.js:201`: **falso positivo** tras revisarlo (consulta parametrizada; la respuesta es un PDF descargable).
+  - Comparación de la contraseña con `!==` en `auth.js:21` → **INC-04 (Medio)**. Se cruza con P7; falta confirmarlo en la BD con SEG-15 (Carla).
+  - `p/secrets` sin hallazgos. P13 no es detectable con estas reglas (limitación).
+- Las evidencias están en `evidencias/20261201_SEG-22_*` y se revisaron: no contienen secretos.
+
+**Problemas / decisiones:**
+- Severidades propuestas según la escala del apartado 2: INC-02 Alto (afecta la verificación de los tokens de autenticación), INC-03 Medio (frontend, sin acceso directo a datos) e INC-04 Medio, a revisar tras SEG-15.
+- Se actualizó el tablero (T6) y el estado de P7 en `docs/CONTEXTO_IA.md`.
+
+**Próximo paso (Jue 3-12):** antes de CP-07 y CP-12, detener los contenedores de otros proyectos y levantar Cuidarte+ con `docker compose up -d`. Luego adaptar el script k6 de la EP3 (CP-07) a las rutas sin `/api`.

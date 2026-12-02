@@ -35,7 +35,7 @@ Actualizar la columna **Estado** al cerrar cada tarea: Pendiente / En curso / He
 | T3 | Clasificación de requerimientos | — | — | Carla | Borrador, en revisión | `docs/informe/02_clasificacion_requerimientos.md` |
 | T4 | Ajustes del plan de pruebas | — | — | Carla | Borrador, en revisión | `docs/informe/03_plan_pruebas.md` |
 | T5 | Diseño de casos (40: se agregaron FUN-08 y SEG-25) | — | — | Carla | Aprobado 01-12 | `docs/informe/04_diseno_casos.md` |
-| T6 | Análisis estático y de dependencias | SEG-22 | `npm audit`, Semgrep | Carlos | Pendiente | `evidencias/2026120X_SEG-22_*.txt` |
+| T6 | Análisis estático y de dependencias | SEG-22 | `npm audit`, Semgrep | Carlos | **Hecho 01-12** (EJ-003 a 005; INC-02 a 04) | `evidencias/20261201_SEG-22_*` |
 | T7 | Autorización/API (adaptar scripts de la EP3 a rutas sin `/api`) | SEG-01 a 11, 16, 21; CP-01 | `node:test` + fetch | Carla | Pendiente | `qa/` |
 | T8a | Carga CRUD con 200 usuarios | CP-07 | k6 (adaptar `referencia_ep3/tests/cp07-crud-load.k6.js`) | Carlos | Pendiente | `qa/` + resumen en `evidencias/` |
 | T8b | Carga móvil, accesibilidad, responsividad | CP-12 | Lighthouse | Carlos | Pendiente | Reportes + capturas |

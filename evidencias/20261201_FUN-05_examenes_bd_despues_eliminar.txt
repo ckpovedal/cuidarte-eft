@@ -1,0 +1,5 @@
+ id | paciente_id |        diagnosis         |        notas        
+----+-------------+--------------------------+---------------------
+  2 |           1 | QA diagnóstico 1 editado |  QA nota clínica 1 
+(1 row)
+

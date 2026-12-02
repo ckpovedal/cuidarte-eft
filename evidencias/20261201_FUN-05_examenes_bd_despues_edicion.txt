@@ -1,0 +1,6 @@
+ id | paciente_id | tipo_examen_medico_id |        diagnosis         |        notas        |          created_at           
+----+-------------+-----------------------+--------------------------+---------------------+-------------------------------
+  2 |           1 |                    37 | QA diagnóstico 1 editado |  QA nota clínica 1  | 2026-12-02 00:49:27.751272+00
+  3 |           1 |                    65 | QA examen a eliminar     | agua                | 2026-12-02 00:58:39.576819+00
+(2 rows)
+

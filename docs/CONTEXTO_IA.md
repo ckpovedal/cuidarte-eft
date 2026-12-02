@@ -121,7 +121,7 @@ Orden de trabajo: clasificación (apartado 2) → ajustes del plan (3) → dise�
 | # | Tarea | Apartado del informe | Responsable | Estado | Archivo |
 |---|---|---|---|---|---|
 | T1 | Levantar la aplicación | — | Carla | **Hecho** 01-12 | — |
-| T2 | Ejecución de los casos de Carla (preparación de datos → SEG → FUN → CP) | 5–6 | Carla (ejecuta), IA (comandos y registro) | En curso: SEG-19 (EJ-001, INC-01) y FUN-02 aprobado (EJ-002); sigue FUN-03 | `evidencias/registro_ejecuciones.csv` |
+| T2 | Ejecución de los casos de Carla (preparación de datos → SEG → FUN → CP) | 5–6 | Carla (ejecuta), IA (comandos y registro) | En curso: EJ-001 SEG-19 (fallido), EJ-002 FUN-02 (aprobado), EJ-003 FUN-03 (fallido), EJ-004 FUN-05 (fallido); INC-01 a INC-07; sigue FUN-06 | `evidencias/registro_ejecuciones.csv` |
 | T3 | Clasificación de requerimientos | 2 | Carla + IA | Borrador IA 01-12, falta revisión de Carla | `docs/informe/02_clasificacion_requerimientos.md` |
 | T4 | Ajustes del plan de pruebas | 3 | Carla + IA | Borrador IA 01-12, en revisión por Carla | `docs/informe/03_plan_pruebas.md` |
 | T5 | Diseño de casos | 4 | Carla + IA | Aprobado por Carla 01-12 (40 casos; se agregaron FUN-08 y SEG-25 tras la revisión de trazabilidad) | `docs/informe/04_diseno_casos.md` |

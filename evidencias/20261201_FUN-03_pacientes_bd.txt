@@ -1,0 +1,7 @@
+ id |    rut     | primer_nombre | apellido_paterno | fecha_nacimiento | estado_civil | grupo_sanguineo |   telefono   | usuario_id 
+----+------------+---------------+------------------+------------------+--------------+-----------------+--------------+------------
+ 22 | 33333333-3 | Paciente      | Prueba C         | 2021-06-09       | soltero      | A+              | 9999999      |           
+ 23 | 12345678-0 | Paciente 2    | Paciente 5       | 2026-09-09       | soltero      | B-              | 6513521351   |           
+ 21 | 22222222-2 | qa_paciente_b | Prueba B         | 2000-01-01       | soltero      | B+              | +56900000000 |          4
+(3 rows)
+

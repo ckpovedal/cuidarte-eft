@@ -1,0 +1,4 @@
+ id | paciente_id | tipo_examen_medico_id | diagnosis | notas | created_at 
+----+-------------+-----------------------+-----------+-------+------------
+(0 rows)
+

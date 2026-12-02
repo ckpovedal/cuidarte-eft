@@ -83,4 +83,22 @@ Formato de cada entrada:
 - La baja de exámenes es física (`DELETE FROM`) y no lógica; eso es materia de FUN-05/P10 (Carla). CP-07 solo mide tiempos.
 - Limitación a declarar: k6 se ejecuta en el mismo equipo que los contenedores, así que comparten CPU.
 
+---
+
+## 2026-12-01 — Borradores: introducción y plan de mantenimiento (Carlos)
+**Tareas:** T10 (adelanto) y apartado 1 (sin dueño)
+
+**Hecho:**
+- `docs/informe/01_introduccion.md`: empresa y sistema, objetivos (ERS v2.0), tabla de módulos y riesgos, arquitectura especificada y entregada (diagrama Mermaid) y tabla de diferencias a verificar (SEG-18, 19 y 12).
+- `docs/informe/07_mejora_mantenimiento.md`:
+  - 7.1 Mejora: INC-01 a 04.
+  - 7.2 Plan de mantenimiento: tipos de mantenimiento con ejemplos, actividades con criterio de bloqueo, plazos según severidad, análisis de continuidad y evaluación de limitaciones.
+  - 7.3 Diagrama de 11 controles con criterios de bloqueo (Mermaid) y su estado en esta iteración.
+- Base: EP3 (§3.5 y cap. 7) y ERS v2.0.
+
+**Problemas / decisiones:**
+- Solo se citan incidentes registrados. Lo que depende de pruebas pendientes queda marcado `[COMPLETAR: …]`.
+- Los diagramas están en Mermaid; para Word hay que exportarlos como imagen.
+- Verificar en BCN las afirmaciones legales del §7.2.5 (Ley 21.719: notificación a la Agencia; Ley 21.663: reporte al CSIRT Nacional).
+
 **Próximo paso (Jue 3-12):** antes de CP-07 y CP-12, detener los contenedores de otros proyectos y levantar Cuidarte+ con `docker compose up -d`. Luego adaptar el script k6 de la EP3 (CP-07) a las rutas sin `/api`.

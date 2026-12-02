@@ -129,7 +129,8 @@ Orden de trabajo: clasificación (apartado 2) → ajustes del plan (3) → dise�
 | T7 | Autorización/API (adaptar scripts de la EP3) | 5–6 | Carla | Pendiente | `qa/` |
 | T8 | k6 y Lighthouse | 5–6 | Carlos | Pendiente (confirmar con él) | `qa/`, `evidencias/` |
 | T9 | ZAP pasivo y activo; regresión de la EP3 | 5–6 | Carla | Pendiente | `evidencias/` |
-| T10 | Mejora, mantenimiento y conclusiones | 7–8 | Carlos | Pendiente (confirmar con él) | `docs/informe/` |
+| T10 | Mejora, mantenimiento y conclusiones | 7–8 | Carlos | En curso: borrador IA de 07 (01-12), con `[COMPLETAR]` por resultados; 08 pendiente | `docs/informe/07_mejora_mantenimiento.md` |
+| T13 | Introducción y contexto | 1 | Carlos + IA | Borrador IA 01-12, en revisión | `docs/informe/01_introduccion.md` |
 | T11 | Armar el informe (Word → PDF) | todos | Carla | Pendiente | — |
 | T12 | Presentación y guiones individuales | — | Ambos | Pendiente | — |
 

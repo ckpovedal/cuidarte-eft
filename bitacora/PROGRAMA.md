@@ -41,7 +41,8 @@ Actualizar la columna **Estado** al cerrar cada tarea: Pendiente / En curso / He
 | T8b | Carga móvil, accesibilidad, responsividad | CP-12 | Lighthouse | Carlos | Pendiente | Reportes + capturas |
 | T8c | Compatibilidad de navegadores | CP-09 | Chrome y Firefox | Carlos | Pendiente | `evidencias/capturas/` |
 | T9 | ZAP pasivo y activo; regresión de la EP3 | SEG-13, 14 | OWASP ZAP (Docker) | Carla | Pendiente | `evidencias/` |
-| T10 | Propuesta de mejora, plan de mantenimiento y conclusiones | — | Base de la EP3 | Carlos | Pendiente | `docs/informe/07_*.md`, `08_*.md` |
+| T10 | Propuesta de mejora, plan de mantenimiento y conclusiones | — | Base de la EP3 | Carlos | En curso: borrador de 07 listo (01-12); faltan resultados y 08 | `docs/informe/07_mejora_mantenimiento.md`, `08_*.md` |
+| — | Introducción y contexto (apartado 1) | — | ERS v2.0 | Carlos | Borrador 01-12, en revisión | `docs/informe/01_introduccion.md` |
 | T11 | Armar el informe (Word → PDF) | — | — | Carla | Pendiente | `ET_SECCION_GRUPO_X.pdf` |
 | T12 | Presentación y guiones individuales | — | — | Ambos | Pendiente | Diapositivas + guiones |
 

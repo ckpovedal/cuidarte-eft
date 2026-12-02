@@ -146,3 +146,42 @@ Formato de cada entrada:
 - No se guardan capturas que muestren tokens (bloque Curl de Swagger) ni carpetas personales.
 
 **Próximo paso (Mié 2-12):** `docker compose up -d` y bloque rápido: SEG-15 y SEG-12 (críticos), SEG-17, 18, 20, 23 y 24 y CP-11. Después FUN-01, 04 y 07, CP-10 y ZAP (SEG-13 y 14). Avance del equipo: 21 de 39 casos (54 %).
+
+---
+
+## 2026-12-02 — Segunda ronda de ejecución (Carla)
+**Tareas:** T2
+
+**Hecho:**
+- Bloque de seguridad con curl, psql y Docker CLI: SEG-15, 12, 17, 18, 20, 23 y 24. Rendimiento: CP-11.
+- FUN-01 automatizado con **Playwright** (`qa/navegador.test.mjs`, adaptado de `browser.smoke.mjs` de la EP3). Recorre la interfaz como paciente, médico y admin, entra por URL a las pantallas no permitidas y revisa los mensajes de error del login. Usa el Chrome del equipo en modo headless y se ejecuta desde cmd con `node --env-file=qa/.env --test qa/navegador.test.mjs`. Hicieron falta 3 corridas de ajuste del script por falsos positivos de los selectores.
+- `@playwright/test` quedó instalado en `qa/` (`qa/package.json` y `qa/package-lock.json`; `qa/node_modules` está ignorado). Se agregó Playwright a la tabla 3.7 del plan y al listado 4.4.
+- Se corrigió el paso 2 de la ficha de SEG-15: citaba `POST /usuarios`, que no existe; el registro es `POST /autenticacion/registro`.
+- Se actualizó el estado de las hipótesis P1 a P14 en `docs/CONTEXTO_IA.md`.
+
+**Resultados / evidencias:**
+- 9 ejecuciones: EJ-CP-024 a 032, con 4 aprobadas (SEG-12, SEG-23, SEG-24 y CP-11) y 5 fallidas (SEG-15, 17, 18 y 20, y FUN-01).
+- 7 incidentes nuevos, INC-CP-20 a 26:
+  - **INC-CP-20 (Crítico):** contraseñas en texto plano.
+  - **Altos:** INC-CP-21 (sin límite de intentos de login), INC-CP-22 (sin TLS; regresión de la INC-02 de la EP3) e INC-CP-24 (datos de salud y PDF sin cifrar en la BD; regresión de la INC-04 de la EP3).
+  - **Medio:** INC-CP-23 (sin cabeceras de seguridad y CORS `*`).
+  - **Bajos:** INC-CP-25 (el paciente ve `/pacientes` al entrar por URL; la API sí bloquea) e INC-CP-26 (el enlace de inicio se anuncia como "Ir a undefined").
+- Aprobados con observaciones:
+  - SEG-12: la ruta `/files/documentos` sigue montada sin autenticación, aunque está vacía.
+  - SEG-24: no hay respaldo automático y el respaldo queda sin cifrar.
+  - CP-11: la subida y la descarga de 9,5 MB toman 0,2 s, pero en un ambiente local.
+- Los respaldos de SEG-24 y el PDF de 9,5 MB de CP-11 no se guardaron en el repositorio. El documento 4 quedó agregado al examen 2.
+- Avance del equipo: **30 de 39 casos (77 %)**, 14 aprobados y 16 fallidos, con 26 incidentes.
+
+**Problemas / decisiones:**
+- SEG-17: el primer intento se corrió contra un usuario que aún no existía. Se usó la cuenta `qa_seg17b` (id 8); `qa_seg17` (id 7) quedó sin usar.
+- Los usuarios 5 y 6 de SEG-16 ya no están en la BD, y las cuentas nuevas recibieron los id 7 y 8. El `DELETE /usuarios` probablemente sí borró aunque respondió 500. Quedó anotado en INC-CP-18 y se confirma en FUN-04.
+- SEG-19 (01-12) solo cubrió los puertos (P3). Faltan P4 (`JWT_SECRET` por defecto) y P8 (contraseña por defecto de la BD).
+- npm se instaló por error en la raíz porque `qa/` no tenía `package.json`. Se corrigió y la raíz quedó como estaba.
+
+**Para Carlos:**
+- SEG-15 confirma la sospecha de Semgrep de tu **INC-04** (comparación con `!==` en `auth.js:21`). Recomendación: mantener INC-04 como incidente propio (Medio, ataque de tiempo) y completar su columna "Seguimiento" en `evidencias/incidentes_carlos.csv` con "Confirmado con SEG-15 (EJ-CP-024, INC-CP-20)". En el informe sirve como ejemplo de triangulación: el SAST lo detecta en el código y la prueba sobre la BD lo confirma.
+- En `07_mejora_mantenimiento.md` ya se pueden llenar los `[COMPLETAR]` de INC-04 (severidad tras SEG-15), de SEG-18 (fila 4 · Configuración: Fallido, INC-CP-22 y 23) y de T7 (fila 6 · Autorización), con los incidentes INC-CP-11 a 26.
+- Siguen sin registro CP-07 (k6), CP-12 (Lighthouse) y CP-09 (navegadores). Son los únicos casos pendientes de tu parte.
+
+**Próximo paso (Jue 3-12):** `docker compose up -d`; FUN-04 (admin, confirma INC-CP-18), FUN-07 (auditoría), CP-10 (Swagger), completar SEG-19 (P4 y P8) y ZAP (SEG-13 y 14). SEG-25 el sábado.

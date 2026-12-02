@@ -1,0 +1,12 @@
+== cuidarteplus ==
+usuarios|6
+pacientes|24
+examen_medico|1
+documentos_examen|2
+md5_documentos|6f1957e13f5cdc7c7b79e733128c457c
+== cuidarteplus_restore ==
+usuarios|6
+pacientes|24
+examen_medico|1
+documentos_examen|2
+md5_documentos|6f1957e13f5cdc7c7b79e733128c457c

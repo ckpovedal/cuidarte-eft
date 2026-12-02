@@ -1,0 +1,6 @@
+== subida (medico) ==
+HTTP 201 | 9501049 bytes | 0.204683 s
+== descarga (paciente A), documento 4 ==
+descarga 1: HTTP 200 | 9500614 bytes | 0.212403 s
+descarga 2: HTTP 200 | 9500614 bytes | 0.154230 s
+descarga 3: HTTP 200 | 9500614 bytes | 0.121493 s

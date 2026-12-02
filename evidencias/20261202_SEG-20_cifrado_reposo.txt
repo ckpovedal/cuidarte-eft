@@ -1,0 +1,21 @@
+ extname 
+---------
+ plpgsql
+(1 row)
+
+ id | rut_legible | tiene_datos_salud | tipo_columna_salud 
+----+-------------+-------------------+--------------------
+  1 | t           | t                 | text
+(1 row)
+
+ id | pdf_sin_cifrar | bytes 
+----+----------------+-------
+  2 | t              |   614
+  3 | t              |   614
+(2 rows)
+
+ id | tiene_diagnostico | tipo 
+----+-------------------+------
+  2 | t                 | text
+(1 row)
+

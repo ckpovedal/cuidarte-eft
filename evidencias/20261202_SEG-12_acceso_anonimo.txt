@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot GET /files/documentos/</pre>
+</body>
+</html>
+
+/files/documentos/ -> 404
+/files/documentos/documento.pdf -> 404

@@ -1,0 +1,35 @@
+== 1. TLS (API y frontend por https) ==
+https API -> 000
+https API: sin TLS (curl 35)
+https frontend -> 000
+https frontend: sin TLS (curl 35)
+
+== 2. Cabeceras API ==
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 89
+ETag: W/"59-KYgVhZonAlMUJlSmHl8BwwxqC7A"
+Date: Wed, 02 Dec 2026 19:14:39 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+== 2. Cabeceras frontend ==
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Wed, 02 Dec 2026 19:14:39 GMT
+Content-Type: text/html
+Content-Length: 1012
+Last-Modified: Tue, 01 Dec 2026 17:49:52 GMT
+Connection: keep-alive
+ETag: "6b0f08c0-3f4"
+Accept-Ranges: bytes
+
+== 3. CORS con origen ajeno (GET) ==
+Access-Control-Allow-Origin: *
+== 3. CORS preflight login ==
+HTTP/1.1 204 No Content
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET,HEAD,PUT,PATCH,POST,DELETE
+Vary: Access-Control-Request-Headers

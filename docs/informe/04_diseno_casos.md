@@ -49,7 +49,7 @@ Por eso el orden de ejecución parte con FUN-02, FUN-03, FUN-05 y FUN-06, que ge
 | Prioridad / origen | **Crítico** / Nuevo (P7, P14) |
 | Descripción | Verificar que las contraseñas se almacenen como hash bcrypt y nunca en texto plano |
 | Precondiciones | Ambiente levantado; usuario creado con FUN-02 |
-| Pasos | 1) Consultar en la BD el largo y el prefijo de la columna `contrasena`, sin mostrar su valor. 2) Crear un usuario por `POST /usuarios` y repetir la consulta. 3) Revisar el código de inicio de sesión |
+| Pasos | 1) Consultar en la BD el largo y el prefijo de la columna `contrasena`, sin mostrar su valor. 2) Crear un usuario por `POST /autenticacion/registro` (la API no tiene `POST /usuarios`; el autorregistro de FUN-02 usa esta ruta) y repetir la consulta. 3) Revisar el código de inicio de sesión con el hallazgo de Semgrep de SEG-22 |
 | Resultado esperado | Todos los valores comienzan con `$2` y tienen 60 caracteres; el login usa `bcrypt.compare` |
 | Criterio de aceptación | El 100 % de las contraseñas almacenadas son hashes bcrypt |
 | Evidencia | Salida de la consulta (largo y booleano `es_bcrypt`) y extracto del código |
@@ -122,7 +122,7 @@ Por eso el orden de ejecución parte con FUN-02, FUN-03, FUN-05 y FUN-06, que ge
 | SEG-23 | Logs sin contraseñas ni tokens | Seguridad | NFR-SEG-6 | Medio | Nuevo | — | `docker compose logs` | Carla |
 | SEG-24 | Respaldo y restauración de la BD | Seguridad, fiabilidad | NFR-SEG-7 | Medio | Nuevo | — | `pg_dump` y restauración | Carla |
 | SEG-25 | Lista de verificación de cumplimiento normativo (leyes 19.628, 21.719, 20.584 y 21.663), contrastada con los resultados de los demás casos | Normativo | NFR-SEG-8 | **Alto** | Nuevo | — | Lista de verificación | Carla |
-| FUN-01 | Recorrido de la interfaz en el navegador, incluidas la página de ayuda y los mensajes de error | Funcional | RF-2, RF-3, NFR-USAB-3, NFR-USAB-4 | Alto | Reutilizado | — | Script de navegador | Carla |
+| FUN-01 | Recorrido de la interfaz en el navegador, incluidas la página de ayuda y los mensajes de error | Funcional | RF-2, RF-3, NFR-USAB-3, NFR-USAB-4 | Alto | Reutilizado | — | Script de navegador (Playwright, `qa/navegador.test.mjs`) | Carla |
 | FUN-02 | Autorregistro con rol paciente por defecto | Funcional | RF-2.1 | Alto | Nuevo | — | Navegador y API | Carla |
 | FUN-03 | Búsqueda por RUT, registro, edición y visualización de pacientes | Funcional | RF-2.2 a 2.5 | Alto | Nuevo | — | Navegador y API | Carla |
 | FUN-04 | Gestión de usuarios por el administrador (listar, editar roles, eliminar) | Funcional | RF-2.6 a 2.8 | Alto | Regresión | — | Navegador y API | Carla |

@@ -128,6 +128,7 @@ Un caso se considera **aprobado** cuando se cumplen todos los criterios que le a
 | OWASP ZAP (imagen Docker) | DAST, caja negra | Analiza respuestas HTTP reales: cabeceras, cookies, inyección y divulgación de información | SEG-13 y 14 | Carla |
 | k6 | Carga y rendimiento | Detecta degradación, errores o caídas bajo concurrencia | CP-07 | Carlos |
 | Lighthouse (Chrome DevTools) | Rendimiento y accesibilidad | Mide la carga móvil, el contraste, las etiquetas y la vista responsiva | CP-12 | Carlos |
+| Playwright con Chrome (`qa/navegador.test.mjs`, adaptado de la EP3) | Funcional automatizado, caja negra | Recorre la interfaz por rol, detecta pantallas sin control de acceso, errores de JavaScript y respuestas 5xx, y valida los mensajes de error | FUN-01 | Carla |
 | Navegador (Chrome y Firefox) | Funcional y compatibilidad | Detecta errores visibles y fallas del flujo | FUN-01 a 08, CP-09 | Carla y Carlos |
 
 La versión de cada herramienta se registra al ejecutarla.

@@ -1,0 +1,8 @@
+ id | nombre_usuario | largo | es_bcrypt 
+----+----------------+-------+-----------
+  1 | admin          |     5 | f
+  2 | medico         |     6 | f
+  3 | paciente       |     8 | f
+  4 | qa_paciente_b  |    12 | f
+(4 rows)
+

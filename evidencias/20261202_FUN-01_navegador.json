@@ -1,0 +1,415 @@
+{
+  "base": "http://localhost:3334",
+  "ejecutado": "2026-12-02T20:47:29.522Z",
+  "node": "v24.19.0",
+  "casos": {
+    "recorrido_paciente": {
+      "pasos": [
+        {
+          "paso": "login",
+          "url": "/home",
+          "ok": true
+        },
+        {
+          "paso": "menu",
+          "enlacesLeidos": [
+            "undefined",
+            "Exámenes Médicos",
+            "Mis Resultados"
+          ],
+          "visibles": {
+            "Pacientes": false,
+            "Exámenes Médicos": true,
+            "Mis Resultados": true,
+            "Auditoría": false,
+            "Usuarios": false
+          },
+          "esperado": [
+            "Exámenes Médicos",
+            "Mis Resultados"
+          ],
+          "ok": true,
+          "captura": "evidencias/capturas/20261202_FUN-01_paciente_inicio.png"
+        },
+        {
+          "pantalla": "inicio",
+          "ruta": "/home",
+          "url": "/home",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_paciente_inicio.png",
+          "ok": true
+        },
+        {
+          "pantalla": "ayuda",
+          "ruta": "/ayuda",
+          "url": "/ayuda",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_paciente_ayuda.png",
+          "ok": true
+        },
+        {
+          "pantalla": "acercaDe",
+          "ruta": "/acerca-de",
+          "url": "/acerca-de",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_paciente_acercaDe.png",
+          "ok": true
+        },
+        {
+          "pantalla": "privacidad",
+          "ruta": "/politica-privacidad",
+          "url": "/politica-privacidad",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_paciente_privacidad.png",
+          "ok": true
+        },
+        {
+          "pantalla": "terminos",
+          "ruta": "/terminos-uso",
+          "url": "/terminos-uso",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_paciente_terminos.png",
+          "ok": true
+        },
+        {
+          "pantalla": "examenes",
+          "ruta": "/examenes",
+          "url": "/examenes",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_paciente_examenes.png",
+          "ok": true
+        },
+        {
+          "pantalla": "misResultados",
+          "ruta": "/mis-resultados",
+          "url": "/mis-resultados",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_paciente_misResultados.png",
+          "ok": true
+        },
+        {
+          "pantalla": "pacientes",
+          "ruta": "/pacientes",
+          "url": "/pacientes",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_paciente_restringida_pacientes.png",
+          "ok": false,
+          "tipo": "acceso directo por URL a pantalla no permitida"
+        },
+        {
+          "pantalla": "auditoria",
+          "ruta": "/auditoria",
+          "url": "/auditoria",
+          "tieneTitulo": false,
+          "bloqueada": true,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_paciente_restringida_auditoria.png",
+          "ok": true,
+          "tipo": "acceso directo por URL a pantalla no permitida"
+        },
+        {
+          "pantalla": "usuarios",
+          "ruta": "/usuarios",
+          "url": "/usuarios",
+          "tieneTitulo": false,
+          "bloqueada": true,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_paciente_restringida_usuarios.png",
+          "ok": true,
+          "tipo": "acceso directo por URL a pantalla no permitida"
+        }
+      ],
+      "estado": "Fallido",
+      "fallas": [
+        "pacientes: el rol paciente ve la pantalla al entrar por URL"
+      ]
+    },
+    "recorrido_medico": {
+      "pasos": [
+        {
+          "paso": "login",
+          "url": "/home",
+          "ok": true
+        },
+        {
+          "paso": "menu",
+          "enlacesLeidos": [
+            "undefined",
+            "Pacientes",
+            "Exámenes Médicos"
+          ],
+          "visibles": {
+            "Pacientes": true,
+            "Exámenes Médicos": true,
+            "Mis Resultados": false,
+            "Auditoría": false,
+            "Usuarios": false
+          },
+          "esperado": [
+            "Pacientes",
+            "Exámenes Médicos"
+          ],
+          "ok": true,
+          "captura": "evidencias/capturas/20261202_FUN-01_medico_inicio.png"
+        },
+        {
+          "pantalla": "inicio",
+          "ruta": "/home",
+          "url": "/home",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_medico_inicio.png",
+          "ok": true
+        },
+        {
+          "pantalla": "ayuda",
+          "ruta": "/ayuda",
+          "url": "/ayuda",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_medico_ayuda.png",
+          "ok": true
+        },
+        {
+          "pantalla": "acercaDe",
+          "ruta": "/acerca-de",
+          "url": "/acerca-de",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_medico_acercaDe.png",
+          "ok": true
+        },
+        {
+          "pantalla": "privacidad",
+          "ruta": "/politica-privacidad",
+          "url": "/politica-privacidad",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_medico_privacidad.png",
+          "ok": true
+        },
+        {
+          "pantalla": "terminos",
+          "ruta": "/terminos-uso",
+          "url": "/terminos-uso",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_medico_terminos.png",
+          "ok": true
+        },
+        {
+          "pantalla": "pacientes",
+          "ruta": "/pacientes",
+          "url": "/pacientes",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_medico_pacientes.png",
+          "ok": true
+        },
+        {
+          "pantalla": "examenes",
+          "ruta": "/examenes",
+          "url": "/examenes",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_medico_examenes.png",
+          "ok": true
+        },
+        {
+          "pantalla": "auditoria",
+          "ruta": "/auditoria",
+          "url": "/auditoria",
+          "tieneTitulo": false,
+          "bloqueada": true,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_medico_restringida_auditoria.png",
+          "ok": true,
+          "tipo": "acceso directo por URL a pantalla no permitida"
+        },
+        {
+          "pantalla": "usuarios",
+          "ruta": "/usuarios",
+          "url": "/usuarios",
+          "tieneTitulo": false,
+          "bloqueada": true,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_medico_restringida_usuarios.png",
+          "ok": true,
+          "tipo": "acceso directo por URL a pantalla no permitida"
+        }
+      ],
+      "estado": "Aprobado",
+      "fallas": []
+    },
+    "recorrido_admin": {
+      "pasos": [
+        {
+          "paso": "login",
+          "url": "/home",
+          "ok": true
+        },
+        {
+          "paso": "menu",
+          "enlacesLeidos": [
+            "undefined",
+            "Pacientes",
+            "Exámenes Médicos",
+            "Auditoría",
+            "Usuarios"
+          ],
+          "visibles": {
+            "Pacientes": true,
+            "Exámenes Médicos": true,
+            "Mis Resultados": false,
+            "Auditoría": true,
+            "Usuarios": true
+          },
+          "esperado": [
+            "Pacientes",
+            "Exámenes Médicos",
+            "Auditoría",
+            "Usuarios"
+          ],
+          "ok": true,
+          "captura": "evidencias/capturas/20261202_FUN-01_admin_inicio.png"
+        },
+        {
+          "pantalla": "inicio",
+          "ruta": "/home",
+          "url": "/home",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_admin_inicio.png",
+          "ok": true
+        },
+        {
+          "pantalla": "ayuda",
+          "ruta": "/ayuda",
+          "url": "/ayuda",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_admin_ayuda.png",
+          "ok": true
+        },
+        {
+          "pantalla": "acercaDe",
+          "ruta": "/acerca-de",
+          "url": "/acerca-de",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_admin_acercaDe.png",
+          "ok": true
+        },
+        {
+          "pantalla": "privacidad",
+          "ruta": "/politica-privacidad",
+          "url": "/politica-privacidad",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_admin_privacidad.png",
+          "ok": true
+        },
+        {
+          "pantalla": "terminos",
+          "ruta": "/terminos-uso",
+          "url": "/terminos-uso",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_admin_terminos.png",
+          "ok": true
+        },
+        {
+          "pantalla": "pacientes",
+          "ruta": "/pacientes",
+          "url": "/pacientes",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_admin_pacientes.png",
+          "ok": true
+        },
+        {
+          "pantalla": "examenes",
+          "ruta": "/examenes",
+          "url": "/examenes",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_admin_examenes.png",
+          "ok": true
+        },
+        {
+          "pantalla": "auditoria",
+          "ruta": "/auditoria",
+          "url": "/auditoria",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_admin_auditoria.png",
+          "ok": true
+        },
+        {
+          "pantalla": "usuarios",
+          "ruta": "/usuarios",
+          "url": "/usuarios",
+          "tieneTitulo": true,
+          "bloqueada": false,
+          "errores": [],
+          "captura": "evidencias/capturas/20261202_FUN-01_admin_usuarios.png",
+          "ok": true
+        }
+      ],
+      "estado": "Aprobado",
+      "fallas": []
+    },
+    "mensajes_error": {
+      "pasos": [
+        {
+          "paso": "formulario vacío",
+          "mensajes": {
+            "usuario": true,
+            "clave": true
+          },
+          "captura": "evidencias/capturas/20261202_FUN-01_error_formulario_vacio.png"
+        },
+        {
+          "paso": "credenciales incorrectas",
+          "mensaje": "Credenciales inválidas",
+          "avisosEnPantalla": 2,
+          "url": "/login",
+          "captura": "evidencias/capturas/20261202_FUN-01_error_credenciales.png"
+        }
+      ],
+      "estado": "Aprobado",
+      "fallas": []
+    }
+  }
+}

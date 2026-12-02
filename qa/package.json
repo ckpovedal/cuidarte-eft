@@ -1,0 +1,8 @@
+{
+  "name": "cuidarteplus-qa",
+  "private": true,
+  "description": "Scripts de prueba del EFT (no forman parte de la aplicación)",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

@@ -2,7 +2,7 @@
 
 > **Borrador de trabajo (IA, 01-12-2026). Pendiente de revisión por Carlos.**
 > Base: plan de mantenimiento y Figura 1 de la EP3 (`referencia_ep3/EP3_Informe_final.pdf`, §3.5 y cap. 7), actualizados con las herramientas del EFT y los resultados ya registrados (SEG-19 y SEG-22).
-> **Regla:** solo se citan incidentes que figuran en `evidencias/incidentes.csv`. Las marcas `[COMPLETAR: …]` se llenan cuando existan los resultados correspondientes.
+> **Regla:** solo se citan incidentes que figuran en `evidencias/incidentes_<persona>.csv`. Las marcas `[COMPLETAR: …]` se llenan cuando existan los resultados correspondientes.
 
 ## 7.1 Propuesta de mejora
 
@@ -46,7 +46,7 @@ Cuidarte+ seguirá cambiando: CreaLab agregará funciones y corregirá defectos,
 | Respaldo y prueba de restauración | Respaldo diario; restauración de prueba trimestral | Infraestructura | Restauración completa y verificada | Registro con hash y resultado | NFR-SEG-7; ISO/IEC 27001 A.8.13; Ley 20.584 (ficha íntegra) |
 | Rotación de secretos (`JWT_SECRET`, clave de BD) | Semestral o ante un incidente | Seguridad | Secretos nuevos y distintos de los valores por defecto | Registro de rotación | ISO/IEC 27001 A.8.24 |
 | Revisión de auditoría, accesos y retención | Mensual | Administrador / encargado de datos | Accesos revisados; cuentas sin uso desactivadas | Informe de revisión | Ley 20.584; Ley 21.719; ISO/IEC 27001 A.5.18 |
-| Regresión de incidentes corregidos | Cada corrección | QA | El caso que originó el incidente aprueba | `incidentes.csv` actualizado | ISO/IEC/IEEE 29119-3 |
+| Regresión de incidentes corregidos | Cada corrección | QA | El caso que originó el incidente aprueba | `incidentes_<persona>.csv` actualizado | ISO/IEC/IEEE 29119-3 |
 | Revisión normativa | Anual y ante cambios legales | Equipo y asesoría legal | Brechas de cumplimiento identificadas y planificadas | Acta de revisión | Leyes 19.628, 21.719, 20.584 y 21.663 |
 
 ### 7.2.4 Plazos de corrección según severidad
@@ -92,7 +92,7 @@ flowchart TB
     C7["7 · Funcional y compatibilidad<br/>navegador Chrome y Firefox<br/><i>ISO 25010 · NFR-COMPAT</i>"]
     C8["8 · Rendimiento y accesibilidad<br/>k6 · Lighthouse<br/>⛔ p95 ≥ 300 ms o error ≥ 1 %<br/><i>NFR-PERF · WCAG 2.2</i>"]
     C9["9 · DAST: OWASP ZAP<br/>pasivo y activo autenticado<br/>⛔ alertas altas<br/><i>OWASP A02 · A05 · A10</i>"]
-    C10["10 · Registro de resultados<br/>registro_ejecuciones.csv · incidentes.csv<br/><i>ISO/IEC/IEEE 29119-3 · RF-5.1</i>"]
+    C10["10 · Registro de resultados<br/>registro_ejecuciones_*.csv · incidentes_*.csv<br/><i>ISO/IEC/IEEE 29119-3 · RF-5.1</i>"]
     C11["11 · Corrección y regresión<br/>plazo según severidad<br/><i>ISO 25010 · Ley 21.719</i>"]
     OK(["Versión apta para producción"])
 

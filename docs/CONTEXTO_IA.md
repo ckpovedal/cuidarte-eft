@@ -121,7 +121,7 @@ Orden de trabajo: clasificación (apartado 2) → ajustes del plan (3) → dise�
 | # | Tarea | Apartado del informe | Responsable | Estado | Archivo |
 |---|---|---|---|---|---|
 | T1 | Levantar la aplicación | — | Carla | **Hecho** 01-12 | — |
-| T2 | Ejecución de los casos de Carla (preparación de datos → SEG → FUN → CP) | 5–6 | Carla (ejecuta), IA (comandos y registro) | En curso: EJ-001 SEG-19 (fallido), EJ-002 FUN-02 (aprobado), EJ-006 FUN-03 (fallido; INC-05 a 08), EJ-007 FUN-05 (fallido; INC-09 y 10); FUN-06 ejecutándose | `evidencias/registro_ejecuciones.csv` |
+| T2 | Ejecución de los casos de Carla (preparación de datos → SEG → FUN → CP) | 5–6 | Carla (ejecuta), IA (comandos y registro) | En curso: EJ-001 SEG-19 (fallido), EJ-002 FUN-02 (aprobado), EJ-006 FUN-03 (fallido; INC-05 a 08), EJ-007 FUN-05 (fallido; INC-09 y 10); FUN-06 ejecutándose | `evidencias/registro_ejecuciones_<persona>.csv` |
 | T3 | Clasificación de requerimientos | 2 | Carla + IA | Borrador IA 01-12, falta revisión de Carla | `docs/informe/02_clasificacion_requerimientos.md` |
 | T4 | Ajustes del plan de pruebas | 3 | Carla + IA | Borrador IA 01-12, en revisión por Carla | `docs/informe/03_plan_pruebas.md` |
 | T5 | Diseño de casos | 4 | Carla + IA | Aprobado por Carla 01-12 (40 casos; se agregaron FUN-08 y SEG-25 tras la revisión de trazabilidad) | `docs/informe/04_diseno_casos.md` |
@@ -145,9 +145,11 @@ Recortes deliberados: sin matriz completa de compatibilidad ni pruebas con usuar
 5. **Secretos:** los `.env` no se versionan (están en `.gitignore`; usar `.env.example`). No escribir credenciales en código, logs ni evidencias.
 6. Las pruebas se ejecutan solo contra la instalación local con datos de prueba. Puertos locales, nunca servicios externos.
 7. **Registro de resultados** (fuente única para los apartados 5 y 6 del informe; nada se informa si no está aquí):
-   - `evidencias/registro_ejecuciones.csv`: **una fila por ejecución** (EJ-001, EJ-002…), con caso, requerimiento, tipo de prueba, herramienta, resultado esperado y obtenido, estado, ruta de la evidencia e incidente asociado.
-   - **Antes de registrar, hacer `git pull`** y tomar el siguiente ID libre de la versión más reciente. El 01-12 Carla y Carlos usaron los mismos IDs en paralelo y hubo que renumerar (los de Carla pasaron a EJ-006/007 e INC-05 a 10).
-   - `evidencias/incidentes.csv`: **una fila por incidente** (INC-01…), con severidad (Crítico/Alto/Medio/Bajo), origen (nuevo del EFT o regresión de la EP3), recomendación y estado (Abierto/Corregido/Aceptado).
+   - **Un registro por persona; cada uno escribe solo en los suyos** (así no hay conflictos en git):
+     - `evidencias/registro_ejecuciones_carla.csv` y `evidencias/registro_ejecuciones_carlos.csv`: **una fila por ejecución**, con caso, requerimiento, tipo de prueba, herramienta, resultado esperado y obtenido, estado, ruta de la evidencia e incidente asociado.
+     - `evidencias/incidentes_carla.csv` y `evidencias/incidentes_carlos.csv`: **una fila por incidente**, con severidad (Crítico/Alto/Medio/Bajo), origen (nuevo del EFT o regresión de la EP3), recomendación y estado (Abierto/Corregido/Aceptado).
+   - **IDs nuevos con iniciales:** Carla `EJ-CP-008`, `INC-CP-11`…; Carlos `EJ-CG-006`, `INC-CG-05`… (cada uno continúa su propia numeración). Los IDs anteriores al 01-12 (EJ-001 a 007, INC-01 a 10) se conservan sin cambios.
+   - **Consolidación para el informe:** `python3 qa/consolidar_registros.py` une los archivos y genera `evidencias/registro_consolidado.csv` e `incidentes_consolidado.csv`, con los incidentes renumerados por severidad (INC-01 el más grave) y la columna "ID de trabajo" para la trazabilidad. Se ejecuta una sola vez, al armar el informe; los consolidados no se editan a mano.
    - Estados de una ejecución: **Aprobado** (el sistema cumple), **Fallido** (no cumple; genera o actualiza un INC), **Parcial**, **Bloqueado** (no se pudo ejecutar; se anota el motivo) y **Pendiente**.
    - Archivos crudos en `evidencias/` con el nombre `AAAAMMDD_<caso>_<descripción>.<ext>`; capturas en `evidencias/capturas/` con el mismo patrón; scripts en `qa/`.
    - CSV separados por `;` y con BOM UTF-8, para abrirlos en Excel. Antes de versionar una evidencia, revisar que no contenga tokens ni contraseñas.

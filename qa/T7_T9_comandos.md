@@ -1,7 +1,7 @@
 # T7 y T9 · Comandos de ejecución (autorización/API y OWASP ZAP)
 
 > Preparado el 01-12-2026. Todavía no se ha ejecutado nada. Los comandos son de **PowerShell** y se ejecutan desde la raíz del repositorio, con Cuidarte+ levantado (`docker compose up -d`).
-> Al terminar cada caso: guardar la evidencia en `evidencias/`, agregar la fila EJ en `registro_ejecuciones.csv` (y un INC si corresponde) y escribir la entrada en `bitacora/BITACORA.md`.
+> Al terminar cada caso: guardar la evidencia en `evidencias/`, agregar la fila EJ en `registro_ejecuciones_<persona>.csv` (y un INC si corresponde) y escribir la entrada en `bitacora/BITACORA.md`.
 
 ## 0. Requisitos previos
 

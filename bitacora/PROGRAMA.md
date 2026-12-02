@@ -7,7 +7,7 @@
 
 1. Lee la **última entrada** de `bitacora/BITACORA.md`, sobre todo su "Próximo paso".
 2. Revisa en la tabla de tareas (§2) cuáles están **En curso** o **Pendiente**.
-3. Mira las últimas filas de `evidencias/registro_ejecuciones.csv` y `evidencias/incidentes.csv`: indican qué caso se ejecutó y con qué resultado.
+3. Mira las últimas filas de `evidencias/registro_ejecuciones_<persona>.csv` y `evidencias/incidentes_<persona>.csv`: indican qué caso se ejecutó y con qué resultado.
 4. Antes de ejecutar, haz `git pull`. Al terminar, agrega tu entrada en la bitácora (con tu nombre), actualiza el estado en §2 y haz commit y push.
 5. Si dejas algo a medias, escribe en la bitácora **exactamente** dónde quedó: el comando, el archivo y el error.
 
@@ -62,7 +62,7 @@ Actualizar la columna **Estado** al cerrar cada tarea: Pendiente / En curso / He
 
 ## 4. Reglas del equipo (de `docs/CONTEXTO_IA.md` §7)
 
-1. **Sin ejecución no hay resultado.** Todo lo que se informe debe tener una evidencia en `evidencias/` y una fila en `registro_ejecuciones.csv`.
+1. **Sin ejecución no hay resultado.** Todo lo que se informe debe tener una evidencia en `evidencias/` y una fila en `registro_ejecuciones_<persona>.csv`.
 2. **45 minutos como máximo por herramienta.** Si no funciona, se documenta como limitación y se pasa a lo siguiente.
 3. **La persona ejecuta los comandos** y pega solo resúmenes. La IA prepara los comandos y lleva el registro.
 4. **No instalar nada sin autorización.**

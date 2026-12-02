@@ -1,7 +1,7 @@
 # Bitácora — Carlos Guerrero y Carla Poveda (EFT ISY1102, Caso B Cuidarte+)
 
 > Bitácora del equipo, compartida en el repositorio para que el equipo vea los cambios realizados. Se registra cada sesión de trabajo: lo que se hizo, los resultados con su evidencia, los problemas y lo que sigue.
-> El plan está en `bitacora/PROGRAMA.md`. Los resultados oficiales del informe van en `evidencias/registro_ejecuciones.csv` y `evidencias/incidentes.csv`; esta bitácora solo los referencia.
+> El plan está en `bitacora/PROGRAMA.md`. Los resultados oficiales del informe van en `evidencias/registro_ejecuciones_<persona>.csv` y `evidencias/incidentes_<persona>.csv`; esta bitácora solo los referencia.
 
 Formato de cada entrada:
 

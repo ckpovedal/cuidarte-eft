@@ -1,7 +1,7 @@
 # 4. Diseño de casos de prueba
 
 > **Borrador de trabajo (IA, 01-12-2026). Pendiente de revisión por Carla.**
-> Los resultados esperados salen del ERS v2.0 y de la clasificación del apartado 2. Los **resultados obtenidos** se registran solo al ejecutar, en `evidencias/registro_ejecuciones.csv`.
+> Los resultados esperados salen del ERS v2.0 y de la clasificación del apartado 2. Los **resultados obtenidos** se registran solo al ejecutar, en `evidencias/registro_ejecuciones_<persona>.csv`.
 
 ## 4.1 Criterios de diseño
 

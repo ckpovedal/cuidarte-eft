@@ -77,4 +77,4 @@ Actualizar la columna **Estado** al cerrar cada tarea: Pendiente / En curso / He
 - **Carlos:**
   - **Enfoques de seguridad (IE9):** SAST (Semgrep, caja blanca), SCA (`npm audit`, dependencias con CVE) y DAST (ZAP). Qué encuentra cada uno y qué no, con un ejemplo real de los resultados.
   - **Pruebas no funcionales (IE5):** propósito y contexto de cada una. Ejemplo: los adultos mayores entran desde el celular, por eso Lighthouse con un umbral de 2 s.
-  - **Mantenimiento (IE11):** controles automatizados en el pipeline (diagrama de 10 controles de la EP3) y cómo mantienen el cumplimiento de la Ley 21.719, vigente desde el 1-12-2026.
+  - **Mantenimiento (IE11):** controles automatizados en el pipeline (diagrama de 10 controles de la EP3) y cómo mantienen el cumplimiento de la Ley 21.719, que entra en vigencia el 15-10-2027 (Ley 21.855).

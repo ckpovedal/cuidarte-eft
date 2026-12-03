@@ -1,7 +1,7 @@
 # 7. Propuesta de mejora y plan de mantenimiento
 
-> **Borrador de trabajo (IA, 01-12-2026). Pendiente de revisión por Carlos.**
-> Base: plan de mantenimiento y Figura 1 de la EP3 (`referencia_ep3/EP3_Informe_final.pdf`, §3.5 y cap. 7), actualizados con las herramientas del EFT y los resultados ya registrados (SEG-19 y SEG-22).
+> **Borrador de trabajo (IA, 01-12-2026). Carla revisó y aprobó el 03-12-2026 lo redactado hasta hoy. Pendiente: Carlos completa las marcas `[COMPLETAR]` y lo revisa; lo que agregue debe volver a pasar por Carla.**
+> Base: plan de mantenimiento y Figura 1 del ciclo de pruebas anterior (`referencia_ep3/EP3_Informe_final.pdf`, §3.5 y cap. 7), actualizados con las herramientas de la versión 2.0 y los resultados ya registrados (SEG-19 y SEG-22).
 > **Regla:** solo se citan incidentes que figuran en `evidencias/incidentes_<persona>.csv`. Las marcas `[COMPLETAR: …]` se llenan cuando existan los resultados correspondientes.
 
 ## 7.1 Propuesta de mejora
@@ -21,7 +21,7 @@ Las propuestas se ordenan por severidad. Cada corrección debe validarse con la 
 
 ### 7.2.1 Objetivo
 
-Cuidarte+ seguirá cambiando: CreaLab agregará funciones y corregirá defectos, sus dependencias publicarán nuevas vulnerabilidades y la normativa evolucionará. La Ley 21.719, vigente desde el 1-12-2026, es el ejemplo más reciente. El plan busca que el nivel de calidad, seguridad y cumplimiento alcanzado **no se degrade entre versiones**. Para eso, la verificación pasa de ser una actividad puntual a un conjunto de controles **automáticos, periódicos y con criterios de bloqueo explícitos**.
+Cuidarte+ seguirá cambiando: CreaLab agregará funciones y corregirá defectos, sus dependencias publicarán nuevas vulnerabilidades y la normativa evolucionará. Por ejemplo, la Ley 21.719 de protección de datos personales entra en vigencia el 15-10-2027 y eleva las exigencias de seguridad para los datos de salud; las brechas detectadas en SEG-25 deben cerrarse antes de esa fecha mediante mantenimiento adaptativo. El plan busca que el nivel de calidad, seguridad y cumplimiento alcanzado **no se degrade entre versiones**. Para eso, la verificación pasa de ser una actividad puntual a un conjunto de controles **automáticos, periódicos y con criterios de bloqueo explícitos**.
 
 ### 7.2.2 Tipos de mantenimiento aplicados a Cuidarte+
 
@@ -62,9 +62,9 @@ Para que la severidad se traduzca en acción, cada nivel tiene un plazo máximo 
 
 ### 7.2.5 Análisis: cómo el plan sostiene la calidad, la seguridad y el cumplimiento
 
-- **Continuidad de la calidad.** Al automatizar las pruebas, volver a verificar después de un cambio tiene un costo casi nulo. En la EP3, las 46 solicitudes de autorización se ejecutaron en menos de 3 segundos, frente a unos 38 minutos estimados en forma manual. Por eso pueden ejecutarse en cada cambio, y no solo antes de una entrega. `[COMPLETAR: tiempos del EFT cuando se ejecuten T7 y CP-07.]`
+- **Continuidad de la calidad.** Al automatizar las pruebas, volver a verificar después de un cambio tiene un costo casi nulo. En el ciclo de pruebas anterior, las 46 solicitudes de autorización se ejecutaron en menos de 3 segundos, frente a unos 38 minutos estimados en forma manual. Por eso pueden ejecutarse en cada cambio, y no solo antes de una entrega. `[COMPLETAR: tiempos de la versión 2.0 cuando se ejecuten T7 y CP-07.]`
 - **Continuidad de la seguridad.** El resultado de SEG-22 justifica el control preventivo: el backend tiene 1 vulnerabilidad crítica y 4 altas en dependencias de producción (INC-02) que **no provienen del código de CreaLab**, sino de bibliotecas de terceros. Una de ellas (`jws`) está en el mecanismo que verifica los tokens de sesión. Sin una revisión periódica de dependencias, el sistema se degrada aunque nadie lo modifique.
-- **Continuidad del cumplimiento.** La Ley 21.719 eleva las exigencias desde el 1-12-2026: medidas de seguridad proporcionales al riesgo, deber de reportar brechas a la nueva Agencia de Protección de Datos Personales y sanciones más altas cuando se trata de datos sensibles. Por su parte, la Ley 21.663 obliga a los prestadores institucionales de salud, que son los clientes de CreaLab, a reportar incidentes de ciberseguridad al CSIRT Nacional. Para cumplir esas obligaciones, la revisión de auditoría, el respaldo con restauración probada y la revisión normativa anual son indispensables: sin trazabilidad no se puede saber qué datos fueron afectados en una brecha.
+- **Continuidad del cumplimiento.** La Ley 21.719, que entra en vigencia el 15-10-2027 (Ley 21.855), eleva las exigencias: medidas de seguridad proporcionales al riesgo, deber de reportar brechas a la nueva Agencia de Protección de Datos Personales y sanciones más altas cuando se trata de datos sensibles. Por su parte, la Ley 21.663 obliga a los prestadores institucionales de salud, que son los clientes de CreaLab, a reportar incidentes de ciberseguridad al CSIRT Nacional. Para cumplir esas obligaciones, la revisión de auditoría, el respaldo con restauración probada y la revisión normativa anual son indispensables: sin trazabilidad no se puede saber qué datos fueron afectados en una brecha.
 - **El juicio humano sigue siendo necesario.** En SEG-22, Semgrep reportó un XSS que, al revisarlo, resultó un falso positivo. Por eso el criterio de bloqueo de SAST exige **clasificar** cada hallazgo, en lugar de bloquear por cualquier alerta. Esto evita que el equipo termine ignorando la herramienta por exceso de ruido.
 
 ### 7.2.6 Evaluación del plan: limitaciones y condiciones
@@ -79,7 +79,7 @@ Para que la severidad se traduzca en acción, cada nivel tiene un plazo máximo 
 
 ## 7.3 Integración de controles de seguridad automatizados
 
-El diagrama muestra el ciclo de controles que debe recorrer cada cambio de Cuidarte+. Cada paso indica la herramienta, el **criterio de bloqueo** y la norma que lo respalda. Respecto de la EP3, se incorporan el SCA con `npm audit`, el SAST con Semgrep y la revisión de configuración, y cada etapa lleva un criterio de bloqueo explícito. El retorno desde la corrección al inicio representa la mejora continua: una corrección solo se cierra cuando vuelve a pasar todos los controles.
+El diagrama muestra el ciclo de controles que debe recorrer cada cambio de Cuidarte+. Cada paso indica la herramienta, el **criterio de bloqueo** y la norma que lo respalda. Respecto del ciclo de pruebas anterior, se incorporan el SCA con `npm audit`, el SAST con Semgrep y la revisión de configuración, y cada etapa lleva un criterio de bloqueo explícito. El retorno desde la corrección al inicio representa la mejora continua: una corrección solo se cierra cuando vuelve a pasar todos los controles.
 
 ```mermaid
 flowchart TB
@@ -104,7 +104,7 @@ flowchart TB
 
 *Figura X. Integración de controles de seguridad automatizados y su respaldo normativo. ⛔ = criterio que bloquea el avance. Para Word, exportar como imagen, por ejemplo desde mermaid.live.*
 
-| Control | Qué asegura | Herramienta en el EFT | Estado en esta iteración |
+| Control | Qué asegura | Herramienta en la versión 2.0 | Estado en esta iteración |
 |---|---|---|---|
 | 1 · Código y secretos | Que las credenciales no se filtren por el repositorio | `.gitignore`, `.env.example` | Aplicado |
 | 2 · SCA | Que no se despliegan dependencias con vulnerabilidades conocidas | `npm audit` | **Ejecutado:** EJ-003 y EJ-004 → INC-02 e INC-03 |

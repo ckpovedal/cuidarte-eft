@@ -1,49 +1,48 @@
 # 3. Ajustes del plan de pruebas
 
-> **Borrador de trabajo (IA, 01-12-2026). Pendiente de revisión por Carla.**
-> Base: el plan de pruebas de la EP3 (`referencia_ep3/EP3_Informe_final.pdf`, apartado 3), ajustado a la versión 2.0 del ERS y al código entregado para el EFT.
+> **Borrador de trabajo (IA, 01-12-2026). Aprobado por Carla el 03-12-2026. Pendiente: revisión de Carlos.**
+> Base: el plan del ciclo de pruebas anterior (`referencia_ep3/EP3_Informe_final.pdf`, apartado 3), ajustado a la versión 2.0 del ERS y al código entregado de la versión 2.0.
 
 ## 3.1 Introducción y objetivos
 
-El plan de la EP3 validó una versión anterior de Cuidarte+ que tenía proxy HTTPS, cifrado de datos en reposo y pruebas unitarias propias. CreaLab entregó una **versión nueva del código**, con funciones agregadas en el ERS 2.0, e informa que **corrigió vulnerabilidades** de la versión anterior. El plan se ajusta para responder dos preguntas: si la versión nueva cumple el ERS 2.0 y si los incidentes de la EP3 quedaron efectivamente corregidos.
+El plan del ciclo de pruebas anterior validó una versión anterior de Cuidarte+ que tenía proxy HTTPS, cifrado de datos en reposo y pruebas unitarias propias. CreaLab entregó una **versión nueva del código**, con funciones agregadas en el ERS 2.0, e informa que **corrigió vulnerabilidades** de la versión anterior. El plan se ajusta para responder dos preguntas: si la versión nueva cumple el ERS 2.0 y si los incidentes del ciclo de pruebas anterior quedaron efectivamente corregidos.
 
 **Objetivos:**
 1. Verificar los requerimientos funcionales RF-1 a RF-5, priorizando los que exponen datos de salud (apartado 2).
 2. Detectar vulnerabilidades con herramientas de seguridad estáticas (SAST/SCA) y dinámicas (DAST y pruebas de autorización), relacionándolas con OWASP Top 10:2025.
 3. Medir los umbrales no funcionales del ERS: 300 ms en operaciones CRUD, 200 usuarios concurrentes, carga móvil en menos de 2 s y subida o descarga en 10 s o menos.
-4. Comprobar por regresión si los 13 incidentes de la EP3 siguen presentes.
-5. Evaluar el cumplimiento de las leyes 19.628, 21.719 (vigente desde el 1-12-2026), 20.584 y 21.663.
+4. Comprobar por regresión si los 13 incidentes del ciclo de pruebas anterior siguen presentes.
+5. Evaluar el cumplimiento de las leyes vigentes 19.628, 20.584 y 21.663, y las brechas frente a la Ley 21.719, que entra en vigencia el 15-10-2027 (Ley 21.855).
 
 ## 3.2 Alcance
 
 | Dentro del alcance | Fuera del alcance (con justificación) |
 |---|---|
-| API REST: `/autenticacion`, `/usuarios`, `/pacientes`, `/examenes`, `/documentos`, `/tipo-examen`, `/auditoria`, `/roles` y archivos en `/files/documentos` | **Pruebas con 5 adultos mayores (CP-08):** requieren participantes reales y consentimiento; no son viables en el plazo. Se reemplazan parcialmente por la auditoría de accesibilidad de Lighthouse (CP-12) |
+| API REST: `/autenticacion`, `/usuarios`, `/pacientes`, `/examenes`, `/documentos`, `/tipo-examen`, `/auditoria`, `/roles` y archivos en `/files/documentos` | **Pruebas con 5 adultos mayores (CP-08):** requieren participantes reales y consentimiento; no son viables en el período de pruebas acordado (1 al 7 de diciembre). Se reemplazan parcialmente por la auditoría de accesibilidad de Lighthouse (CP-12) |
 | Interfaz React: login, registro, pacientes, exámenes, documentos, usuarios y auditoría | **Safari y Edge (NFR-COMPAT-1):** se prueban Chrome y Firefox, que cubren los motores Blink y Gecko |
-| Base de datos PostgreSQL 15: almacenamiento de contraseñas, cifrado y respaldo | **Disponibilidad de 99,5 % mensual (NFR-DIS-1):** no se puede medir en un ambiente local en una semana; se aborda en el plan de mantenimiento |
+| Base de datos PostgreSQL 15: almacenamiento de contraseñas, cifrado y respaldo | **Disponibilidad de 99,5 % mensual (NFR-DIS-1):** no se puede medir en un ambiente local durante el período de pruebas acordado; se aborda en el plan de mantenimiento |
 | Configuración de despliegue: `docker-compose.yml` y variables de entorno | **Corrección de los defectos:** el plan detecta y propone mitigaciones; la corrección es responsabilidad de CreaLab |
-| Regresión de los incidentes de la EP3 | Ambientes distintos del local y datos reales |
+| Regresión de los incidentes del ciclo de pruebas anterior | Ambientes distintos del local y datos reales |
 
-## 3.3 Ajustes respecto del plan de la EP3
+## 3.3 Ajustes respecto del plan del ciclo de pruebas anterior
 
-| Aspecto | Plan EP3 | Ajuste EFT | Motivo |
+| Aspecto | Ciclo de pruebas anterior | Ajuste en la versión 2.0 | Motivo |
 |---|---|---|---|
-| Sistema bajo prueba | Versión anterior, con Caddy y HTTPS | Versión nueva, publicada por HTTP directo (puertos 3334, 4445 y 15443) | Código nuevo entregado para el EFT |
+| Sistema bajo prueba | Versión anterior, con Caddy y HTTPS | Versión nueva, publicada por HTTP directo (puertos 3334, 4445 y 15443) | Código nuevo de la versión 2.0 |
 | Requerimientos | ERS anterior | ERS 2.0: registro RF-2.1 a 2.8, varios archivos por examen, acceso al examen a través del paciente y usuarios por empresa | Cambio de alcance del área de negocios (ERS v2.0, 24-06-2026) |
 | Casos | 23 casos | 40 casos: 18 reutilizados, 7 de regresión y 15 nuevos (apartado 4) | Cubrir las funciones nuevas y la regresión |
 | Rutas en los scripts | Prefijo `/api` | Sin prefijo (`/autenticacion`, `/pacientes`…) | Estructura de la API nueva |
-| Regresión | No aplicaba | Cada incidente de la EP3 se vuelve a probar con su caso | CreaLab declara haber corregido vulnerabilidades |
-| Pruebas unitarias | 4 pruebas propias (`node:test`) | Se reemplazan por análisis estático y de dependencias (SEG-22) | El código nuevo no trae pruebas unitarias; probar internamente un código ajeno tiene poco valor en el plazo |
+| Regresión | No aplicaba | Cada incidente del ciclo de pruebas anterior se vuelve a probar con su caso | CreaLab declara haber corregido vulnerabilidades |
+| Pruebas unitarias | 4 pruebas propias (`node:test`) | Se reemplazan por análisis estático y de dependencias (SEG-22) | El código nuevo no trae pruebas unitarias; probar internamente un código ajeno tiene poco valor en el período de pruebas acordado |
 | Análisis estático | Revisión por reglas y manual | Semgrep (SAST) y `npm audit` (SCA) | Detección con herramientas repetibles y con trazabilidad a OWASP |
 | Configuración de despliegue | Ambiente QA aislado en red interna | Se prueba la configuración tal como se entrega (SEG-19) | En la versión nueva, la configuración también es parte del producto que se evalúa |
 | Registro de resultados | Logs JSON y matriz de incidentes | Registro único de ejecuciones e incidentes (`evidencias/*.csv`), con ID de caso y evidencia por fila | Trazabilidad requisito → caso → ejecución → incidente |
-| Retroalimentación de la EP2 | Se agregó el propósito de las pruebas no funcionales | Se mantiene (§3.5) y cada prioridad de la estrategia lleva un ejemplo concreto (§3.4) | Sigue siendo un criterio de evaluación |
 
 ## 3.4 Estrategia de pruebas
 
 Se mantiene una **estrategia mixta basada en riesgo**. Lo repetible (API, autorización, carga y escaneos) se ejecuta con herramientas automatizadas; lo que requiere juicio (recorridos funcionales y revisión de resultados) se ejecuta de forma manual. El orden de prioridad responde al daño que cada falla puede causar sobre datos de salud:
 
-| Prioridad | Riesgo | Ejemplo concreto en la versión EFT | Casos | Justificación normativa |
+| Prioridad | Riesgo | Ejemplo concreto en la versión 2.0 | Casos | Justificación normativa |
 |---|---|---|---|---|
 | 1 | Acceso indebido a datos de salud | Un documento clínico pedido directamente por su URL, sin iniciar sesión, debe responder 401 | SEG-04, 10, 11 y 12 | Ley 20.584, arts. 12 y 13; Ley 19.628; OWASP A01 |
 | 2 | Credenciales y sesión | Una contraseña debe quedar guardada como hash bcrypt, nunca legible en la BD | SEG-01 a 06, 15 a 17 y 19 | NFR-SEG-2 y 9; Ley 21.719 (seguridad del tratamiento); OWASP A04 y A07 |
@@ -59,7 +58,7 @@ Se mantiene una **estrategia mixta basada en riesgo**. Lo repetible (API, autori
 5. Pruebas de rendimiento y carga.
 6. Análisis dinámico con ZAP (pasivo y activo autenticado).
 7. Registro de resultados e incidentes.
-8. Comparación con la EP3 y propuesta de mejora.
+8. Comparación con el ciclo de pruebas anterior y propuesta de mejora.
 
 **Criterios de entrada:**
 - Aplicación levantada desde el `docker-compose.yml` entregado, con los 3 contenedores en ejecución y la BD saludable.
@@ -77,7 +76,7 @@ Se mantiene una **estrategia mixta basada en riesgo**. Lo repetible (API, autori
 
 ## 3.5 Tipos de prueba y propósito
 
-| Tipo | Propósito | Aplicación en Cuidarte+ EFT | Casos |
+| Tipo | Propósito | Aplicación en Cuidarte+ 2.0 | Casos |
 |---|---|---|---|
 | Funcional | Verificar que cada operación produce el resultado especificado | Registro, pacientes, exámenes, documentos, usuarios y auditoría | FUN-01 a 08, CP-10 |
 | Seguridad: autorización y sesión (caja negra) | Atacar el control de acceso desde fuera, como un usuario malicioso | Pacientes que piden datos ajenos, tokens falsos o revocados, roles sin permiso | SEG-01 a 12, 16 y 17 |
@@ -88,14 +87,14 @@ Se mantiene una **estrategia mixta basada en riesgo**. Lo repetible (API, autori
 | Usabilidad y accesibilidad | Evaluar si el público objetivo puede usar la interfaz | Auditoría de accesibilidad con Lighthouse (contraste, etiquetas y tamaños) | CP-12 (CP-08 fuera de alcance) |
 | Compatibilidad | Verificar el comportamiento en navegadores y pantallas | Chrome y Firefox; móvil y escritorio | CP-09, CP-12 |
 | Cumplimiento normativo | Verificar que el tratamiento de datos de salud cumple la ley | Lista de verificación de las leyes 19.628, 21.719, 20.584 y 21.663, contrastada con los resultados de los demás casos | SEG-25 |
-| Regresión | Confirmar si los defectos de la versión anterior fueron corregidos | Incidentes de la EP3, cada uno asociado a un caso | Casos marcados como "Regresión" en el apartado 4 |
+| Regresión | Confirmar si los defectos de la versión anterior fueron corregidos | Incidentes del ciclo de pruebas anterior, cada uno asociado a un caso | Casos marcados como "Regresión" en el apartado 4 |
 
 ### 3.5.1 Pruebas no funcionales: propósito y contexto
 
 | Prueba | Propósito | Contexto en Cuidarte+ | Umbral |
 |---|---|---|---|
 | Carga | Verificar que el sistema mantiene tiempos y no falla con la concurrencia esperada | En horario de atención, médicos y pacientes consultan exámenes a la vez | 200 usuarios; p95 < 300 ms; error < 1 % |
-| Latencia | Medir el tiempo de cada operación frente a un umbral | Un login lento retrasa la atención; en la EP3 superó los 300 ms | < 300 ms (NFR-PERF-1) |
+| Latencia | Medir el tiempo de cada operación frente a un umbral | Un login lento retrasa la atención; en el ciclo de pruebas anterior superó los 300 ms | < 300 ms (NFR-PERF-1) |
 | Transferencia de documentos | Medir la subida y descarga de archivos clínicos | El médico adjunta resultados durante la consulta | ≤ 10 s (RF-4.4) |
 | Carga móvil y accesibilidad | Comprobar que la interfaz sirve al usuario objetivo en su dispositivo | Pacientes adultos mayores que entran desde el celular | < 2 s (NFR-PERF-2); sin fallas de contraste ni de etiquetas |
 | Seguridad | Comprobar la confidencialidad, la integridad y el control de acceso | Datos de salud, sensibles según la Ley 19.628 | 0 hallazgos críticos (criterio del ERS) |
@@ -122,13 +121,13 @@ Un caso se considera **aprobado** cuando se cumplen todos los criterios que le a
 |---|---|---|---|---|
 | Semgrep (reglas de Node.js, Express y OWASP) | SAST, caja blanca | Encuentra patrones inseguros en el código fuente sin ejecutarlo | SEG-22 | Carlos |
 | `npm audit` | SCA | Detecta dependencias con vulnerabilidades conocidas (CVE) | SEG-22 | Carlos |
-| Scripts de API (`node:test` + fetch, adaptados de la EP3) | Autorización, caja negra | Ataca el control de acceso y la sesión desde fuera, como un usuario malicioso | SEG-01 a 11, 16, 21 y CP-01 | Carla |
+| Scripts de API (`node:test` + fetch, adaptados del ciclo de pruebas anterior) | Autorización, caja negra | Ataca el control de acceso y la sesión desde fuera, como un usuario malicioso | SEG-01 a 11, 16, 21 y CP-01 | Carla |
 | curl | Configuración y transporte | Inspecciona cabeceras, CORS, TLS, códigos HTTP y tiempos de transferencia | SEG-12, 17, 18 y CP-11 | Carla |
 | psql y Docker CLI | Almacenamiento y configuración | Revisa el hash de las contraseñas, el cifrado, los puertos, los secretos y el respaldo | SEG-15, 19, 20, 23 y 24 | Carla |
 | OWASP ZAP (imagen Docker) | DAST, caja negra | Analiza respuestas HTTP reales: cabeceras, cookies, inyección y divulgación de información | SEG-13 y 14 | Carla |
 | k6 | Carga y rendimiento | Detecta degradación, errores o caídas bajo concurrencia | CP-07 | Carlos |
 | Lighthouse (Chrome DevTools) | Rendimiento y accesibilidad | Mide la carga móvil, el contraste, las etiquetas y la vista responsiva | CP-12 | Carlos |
-| Playwright con Chrome (`qa/navegador.test.mjs`, adaptado de la EP3) | Funcional automatizado, caja negra | Recorre la interfaz por rol, detecta pantallas sin control de acceso, errores de JavaScript y respuestas 5xx, y valida los mensajes de error | FUN-01 | Carla |
+| Playwright con Chrome (`qa/navegador.test.mjs`, adaptado del ciclo de pruebas anterior) | Funcional automatizado, caja negra | Recorre la interfaz por rol, detecta pantallas sin control de acceso, errores de JavaScript y respuestas 5xx, y valida los mensajes de error | FUN-01 | Carla |
 | Navegador (Chrome y Firefox) | Funcional y compatibilidad | Detecta errores visibles y fallas del flujo | FUN-01 a 08, CP-09 | Carla y Carlos |
 
 La versión de cada herramienta se registra al ejecutarla.
@@ -144,7 +143,7 @@ La versión de cada herramienta se registra al ejecutarla.
   - Imagen de OWASP ZAP (ya disponible).
   - Chrome y Firefox.
   - Node.js v24 en Windows (equipo de Carla), para los scripts de API. Solo usan módulos incluidos en Node (`node:test` y `fetch`), sin instalar dependencias.
-  - Equipo de Carlos: k6 (usado en la EP3) y Lighthouse (incluido en Chrome). *Por confirmar:* Semgrep, que no se usó en la EP3.
+  - Equipo de Carlos: k6 (usado en el ciclo de pruebas anterior), Lighthouse (incluido en Chrome) y Semgrep 1.186.
 - **Entorno:**
   - Instalación local desde el `docker-compose.yml` entregado, con datos semilla y ficticios.
   - Secretos en `.env` no versionados.
@@ -158,9 +157,9 @@ La versión de cada herramienta se registra al ejecutarla.
 | Mié 2-12 | Preparación de datos (FUN-02, 03, 05 y 06); SEG-12, 15, 17, 18 y 19; SAST/SCA (SEG-22) | Carla / Carlos |
 | Jue 3-12 | Scripts de autorización (SEG-01 a 11, 16 y 21) y CP-01; k6 (CP-07); Lighthouse (CP-12) | Carla / Carlos |
 | Vie 4-12 | ZAP pasivo y activo (SEG-13 y 14); FUN-01, 04, 07 y 08; SEG-20, 23 y 24; CP-11; CP-09 | Carla / Carlos |
-| Sáb 5-12 | Lista de verificación normativa (SEG-25); resultados, comparación con la EP3, mejora, mantenimiento y conclusiones; armado del informe | Ambos |
-| Dom 6-12 | Presentación, guiones individuales y ensayo | Ambos |
-| Lun 7-12 | Presentación del examen | Ambos |
+| Sáb 5-12 | Lista de verificación normativa (SEG-25); resultados, comparación con el ciclo de pruebas anterior, mejora, mantenimiento y conclusiones; armado del informe | Ambos |
+| Dom 6-12 | Preparación y ensayo de la presentación de resultados | Ambos |
+| Lun 7-12 | Presentación del informe de resultados a CreaLab | Ambos |
 
 ## 3.10 Supuestos y riesgos del plan
 
@@ -169,5 +168,3 @@ La versión de cada herramienta se registra al ejecutarla.
 | El ERS indica "un documento por examen" (RF-4.3), pero también "múltiples archivos" | Se prueban varios archivos, según la descripción general del producto |
 | El ERS no cuantifica la "corta vigencia" del JWT | Se toma como referencia 15 minutos o menos con refresh token (recomendación de OWASP) |
 | RB-3 permite que un médico vea a cualquier paciente; la Ley 20.584 restringe el acceso a quienes participan en la atención | Se prueba RB-3 tal como está escrita y se informa la diferencia como observación normativa |
-| Plazo de 6 días | Prioridad por riesgo, límite de 45 minutos por herramienta y recortes explícitos (§3.2) |
-| Semgrep sin confirmar en el equipo de Carlos | Confirmar el miércoles; alternativa sin instalar: imagen Docker oficial de Semgrep. Si falla, se documenta la limitación |

@@ -1,15 +1,15 @@
 # 4. Diseño de casos de prueba
 
-> **Borrador de trabajo (IA, 01-12-2026). Pendiente de revisión por Carla.**
+> **Borrador de trabajo (IA, 01-12-2026). Aprobado por Carla el 03-12-2026. Pendiente: revisión de Carlos.**
 > Los resultados esperados salen del ERS v2.0 y de la clasificación del apartado 2. Los **resultados obtenidos** se registran solo al ejecutar, en `evidencias/registro_ejecuciones_<persona>.csv`.
 
 ## 4.1 Criterios de diseño
 
-- **Continuidad con la EP3:** se conservan los identificadores de la EP3 cuando la prueba es la misma (SEG-01 a SEG-11, SEG-13, FUN-01, CP-01, CP-07 a CP-10), para comparar resultados entre versiones. Los casos nuevos continúan la numeración.
+- **Continuidad con el ciclo de pruebas anterior:** se conservan sus identificadores cuando la prueba es la misma (SEG-01 a SEG-11, SEG-13, FUN-01, CP-01, CP-07 a CP-10), para comparar resultados entre versiones. Los casos nuevos continúan la numeración.
 - **Prefijos:** SEG = seguridad; FUN = funcional; CP = no funcional (rendimiento, usabilidad y compatibilidad).
 - **Origen de cada caso:**
-  - **Reutilizado:** misma prueba de la EP3, adaptada a las rutas nuevas (sin prefijo `/api`).
-  - **Regresión:** comprueba si un incidente de la EP3 sigue presente.
+  - **Reutilizado:** misma prueba del ciclo de pruebas anterior, adaptada a las rutas nuevas (sin prefijo `/api`).
+  - **Regresión:** comprueba si un incidente del ciclo de pruebas anterior sigue presente.
   - **Nuevo:** cubre una funcionalidad nueva del ERS v2.0 o un hallazgo P del reconocimiento inicial.
 - **Cada caso se ejecuta con una herramienta** (columna "Herramienta"). Un hallazgo se informa solo si lo detecta y registra la herramienta en la ejecución. Las hipótesis P1 a P14 provienen de una lectura inicial del código; únicamente orientaron qué probar y no se informan como resultados.
 - **Prioridad:** igual al riesgo del requerimiento (apartado 2.1). Los casos críticos se ejecutan primero.
@@ -59,7 +59,7 @@ Por eso el orden de ejecución parte con FUN-02, FUN-03, FUN-05 y FUN-06, que ge
 | Campo | Contenido |
 |---|---|
 | Requerimiento | RF-4.1, RF-2.5, NFR-SEG-4, RB-1; Ley 20.584 |
-| Prioridad / origen | **Crítico** / Reutilizado (EP3) |
+| Prioridad / origen | **Crítico** / Reutilizado (ciclo anterior) |
 | Descripción | Verificar que un paciente no pueda consultar la ficha ni los exámenes de otro paciente cambiando el identificador |
 | Precondiciones | Pacientes A y B con cuentas activas; el paciente A tiene un examen |
 | Pasos | 1) Iniciar sesión como B. 2) Pedir `GET /pacientes/{id de A}`. 3) Pedir `GET /examenes/paciente/{id de A}`. 4) Pedir `GET /documentos/examen/{id del examen de A}` |
@@ -72,7 +72,7 @@ Por eso el orden de ejecución parte con FUN-02, FUN-03, FUN-05 y FUN-06, que ge
 | Campo | Contenido |
 |---|---|
 | Requerimiento | RF-1.2, NFR-SEG-9 |
-| Prioridad / origen | Alto / Reutilizado (EP3) + P9 |
+| Prioridad / origen | Alto / Reutilizado (ciclo anterior) + P9 |
 | Descripción | Verificar que, después de cerrar sesión, el token deje de ser aceptado |
 | Precondiciones | Usuario médico con sesión iniciada |
 | Pasos | 1) Iniciar sesión y guardar el token. 2) Cerrar sesión (endpoint de logout, si existe). 3) Reutilizar el token en `GET /pacientes` |
@@ -85,7 +85,7 @@ Por eso el orden de ejecución parte con FUN-02, FUN-03, FUN-05 y FUN-06, que ge
 | Campo | Contenido |
 |---|---|
 | Requerimiento | RF-3.1, RF-3.2, RF-3.3, NFR-USAB-4 |
-| Prioridad / origen | Alto / Nuevo + regresión EP3 (pérdida de la nota clínica) + P10 |
+| Prioridad / origen | Alto / Nuevo + regresión del ciclo anterior (pérdida de la nota clínica) + P10 |
 | Descripción | Verificar que el médico cree, edite y elimine un examen accediendo a través del paciente, sin pérdida de datos y con eliminación lógica |
 | Precondiciones | Sesión de médico; paciente A existente |
 | Pasos | 1) Desde la ficha del paciente A, crear un examen con nota clínica. 2) Editar solo el tipo o la fecha. 3) Revisar que la nota clínica se conserve. 4) Eliminar el examen. 5) Revisar que se pida confirmación. 6) Consultar en la BD si el registro persiste marcado como eliminado |

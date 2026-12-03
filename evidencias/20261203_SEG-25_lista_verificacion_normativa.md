@@ -4,6 +4,7 @@
 
 - **Caso:** SEG-25 (NFR-SEG-8), con prioridad Alta.
 - **Leyes en el alcance del caso:** 19.628, 21.719, 20.584 y 21.663.
+- **Vigencia (corrección del 03-12):** la Ley 21.719 está publicada, pero la Ley 21.855 (promulgada el 19-11-2026, artículo único, numeral 2) trasladó su entrada en vigencia al **15-10-2027**. Por eso, en la primera sección, los resultados se evalúan contra la **Ley 19.628, que rige hoy**, y frente a la 21.719 se leen como **brechas que deben cerrarse antes de esa fecha**.
 - **Método:** no es una prueba nueva. Cada exigencia se contrasta **solo** con los casos ejecutados y los incidentes registrados en `evidencias/registro_ejecuciones_*.csv` e `incidentes_*.csv`, con datos al 03-12-2026.
 - **Resultados posibles:**
   - **Cumple:** la evidencia muestra que la exigencia se satisface.
@@ -12,7 +13,7 @@
   - **No evaluado:** ningún caso la cubre.
 - **Límites:** es un análisis técnico de cumplimiento, no una opinión jurídica. Las exigencias están resumidas desde el marco normativo del apartado 2.2; los números de artículo deben verificarse en el texto oficial (BCN) antes de citarlos en el informe. Las obligaciones organizacionales, como la designación de responsables o la notificación a la Agencia, quedan fuera de la prueba: solo se evalúa si el sistema les da **soporte técnico**.
 
-## Ley 19.628 y Ley 21.719: protección de datos personales (los datos de salud son sensibles)
+## Ley 19.628 (vigente) y Ley 21.719 (vigencia el 15-10-2027): protección de datos personales (los datos de salud son sensibles)
 
 | # | Exigencia aplicable al sistema | Casos | Resultado propuesto | Evidencia |
 |---|---|---|---|---|
@@ -22,7 +23,7 @@
 | 4 | Acceso a los datos solo por su titular y el personal autorizado | SEG-04, 07, 08, 09, 10, 11, 12 | **Cumple, con observaciones** | La API impide que un paciente vea los datos o documentos de otro (SEG-07, 10 y 11 aprobados); sin token responde 401 (SEG-04); la ruta estática no expone archivos (SEG-12). Observaciones: la interfaz muestra `/pacientes` al paciente (INC-CP-25, sin datos); catálogos públicos sin datos personales (INC-CP-19) |
 | 5 | Autenticación y sesión seguras | SEG-01, 02, 03, 05, 06, 16, 17 | **Parcial** | Login, rechazo de inyección SQL y de tokens falsificados correctos (SEG-01, 02, 03 y 05). Fallan el cierre de sesión y la revocación (INC-CP-16), el límite de intentos (INC-CP-21) y la política de contraseñas (INC-CP-17) |
 | 6 | Minimización: no exponer más datos de los necesarios | SEG-21, FUN-04, FUN-07, SEG-23 | **Parcial** | Los logs no contienen contraseñas ni tokens (SEG-23 aprobado). Los errores exponen mensajes internos de PostgreSQL (INC-CP-14); la auditoría guarda el RUT en el texto de la acción (observación de EJ-CP-034) |
-| 7 | Soporte técnico para detectar y reportar vulneraciones (deber de informar brechas, Ley 21.719) | FUN-07, SEG-17, SEG-23 | **No cumple** | No se registran los intentos fallidos de login ni las descargas de documentos (INC-CP-27), y no hay límite ni alerta ante ataques de fuerza bruta (INC-CP-21): una brecha no dejaría rastro suficiente para informarla |
+| 7 | Soporte técnico para detectar y reportar vulneraciones (deber de informar brechas, Ley 21.719: exigible desde el 15-10-2027) | FUN-07, SEG-17, SEG-23 | **No cumple** | No se registran los intentos fallidos de login ni las descargas de documentos (INC-CP-27), y no hay límite ni alerta ante ataques de fuerza bruta (INC-CP-21): una brecha no dejaría rastro suficiente para informarla |
 
 ## Ley 20.584: derechos y deberes de los pacientes (ficha clínica)
 
@@ -56,4 +57,4 @@
 | 21.663 | 0 | 1 | 3 |
 | **Total (14 exigencias)** | **2** | **4** | **8** |
 
-**Conclusión propuesta:** el sistema **no cumple** la normativa de protección de datos ni la de ciberseguridad en su estado actual. Lo que funciona es la separación entre pacientes en la API. Lo más grave son las brechas en la protección de los datos sensibles: contraseñas en texto plano, ausencia de TLS y datos de salud sin cifrar. Le siguen la trazabilidad incompleta y la caída del servicio ante una solicitud malformada. Con la Ley 21.719 vigente desde el 1-12-2026, estas brechas exponen al responsable a sanciones elevadas por tratarse de datos sensibles de salud.
+**Conclusión:** el sistema **no cumple** la normativa de protección de datos ni la de ciberseguridad en su estado actual. Lo que funciona es la separación entre pacientes en la API. Lo más grave son las brechas en la protección de los datos sensibles: contraseñas en texto plano, ausencia de TLS y datos de salud sin cifrar. Le siguen la trazabilidad incompleta y la caída del servicio ante una solicitud malformada. Las brechas en la protección de los datos sensibles ya incumplen el deber de cuidado de la Ley 19.628, que rige hoy. Frente a la Ley 21.719, que entra en vigencia el 15-10-2027 (Ley 21.855), son además las brechas prioritarias que deben cerrarse antes de esa fecha, cuando la falta de medidas de seguridad sobre datos sensibles de salud quedará expuesta a sanciones elevadas.

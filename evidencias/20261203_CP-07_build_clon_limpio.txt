@@ -1,0 +1,15 @@
+﻿Fecha: 2026-12-03 19:14 | Equipo de Carlos, clon limpio en commit 54d05fb
+BACKEND/uploads existe: False | .gitignore: .gitignore:7:BACKEND/uploads/ BACKEND/uploads/x
+Dockerfile linea 14: COPY uploads/ ./uploads/
+--- docker compose build cuidarteplus-backend-et ---
+#11 ERROR: failed to calculate checksum of ref s94rcbuv8zabo6l0ggu3fpc1b::somhx3qove9rwbufj2eqojz8z: "/uploads": not found
+failed to solve: failed to compute cache key: failed to calculate checksum of ref s94rcbuv8zabo6l0ggu3fpc1b::somhx3qove9rwbufj2eqojz8z: "/uploads": not found
+Solucion local: se creo BACKEND/uploads/documentos vacia (ignorada por git) y el build continuo.
+
+--- Segundo problema: la BD se inicializa vacia ---
+git ls-files --eol: i/lf    w/crlf  attr/                 	BACKEND/sql/init-db.sh
+Log de cuidarteplus-postgres-et:
+/usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/init-db.sh
+/usr/local/bin/docker-entrypoint.sh: /docker-entrypoint-initdb.d/init-db.sh: /bin/bash^M: bad interpreter: No such file or directory
+Efecto: POST /autenticacion/login -> 500 (relation "usuarios" does not exist).
+Solucion local: convertir init-db.sh a LF en la copia de trabajo (el contenido versionado ya es LF) y recrear el volumen de la BD.

@@ -37,7 +37,7 @@ Actualizar la columna **Estado** al cerrar cada tarea: Pendiente / En curso / He
 | T5 | Diseño de casos (40: se agregaron FUN-08 y SEG-25) | — | — | Carla | Aprobado 01-12 | `docs/informe/04_diseno_casos.md` |
 | T6 | Análisis estático y de dependencias | SEG-22 | `npm audit`, Semgrep | Carlos | **Hecho 01-12** (EJ-003 a 005; INC-02 a 04) | `evidencias/20261201_SEG-22_*` |
 | T7 | Autorización/API (adaptar scripts de la EP3 a rutas sin `/api`) | SEG-01 a 11, 16, 21; CP-01 | `node:test` + fetch | Carla | Script listo, sin ejecutar (requiere FUN-05 y 06) | `qa/api-autorizacion.test.mjs` |
-| T8a | Carga CRUD con 200 usuarios | CP-07 | k6 (adaptar `referencia_ep3/tests/cp07-crud-load.k6.js`) | Carlos | Pendiente | `qa/` + resumen en `evidencias/` |
+| T8a | Carga CRUD con 200 usuarios | CP-07 | k6 (adaptar `referencia_ep3/tests/cp07-crud-load.k6.js`) | Carlos | **Hecho 03-12: Fallido** (EJ-CG-006 y 007; INC-CG-05 y 06) | `qa/cp07-crud-load.k6.js`, `evidencias/20261203_CP-07_*` |
 | T8b | Carga móvil, accesibilidad, responsividad | CP-12 | Lighthouse | Carlos | Pendiente | Reportes + capturas |
 | T8c | Compatibilidad de navegadores | CP-09 | Chrome y Firefox | Carlos | Pendiente | `evidencias/capturas/` |
 | T9 | ZAP pasivo y activo; regresión de la EP3 | SEG-13, 14 | OWASP ZAP (Docker) | Carla | Comandos listos, sin ejecutar | `qa/T7_T9_comandos.md` |

@@ -101,10 +101,12 @@ export function setup() {
     );
     paciente = json(r);
   }
-  if (!Number.isInteger(paciente?.id)) {
+  // PostgreSQL entrega los bigint como texto: se normalizan a número.
+  const pacienteId = Number(paciente?.id);
+  if (!Number.isInteger(pacienteId) || pacienteId <= 0) {
     throw new Error(`No se pudo obtener el paciente ficticio ${rutPaciente} (HTTP ${r.status}). Carga cancelada.`);
   }
-  return { medico, admin, pacienteId: paciente.id };
+  return { medico, admin, pacienteId };
 }
 
 export function readFlow(d) {
@@ -136,12 +138,14 @@ export function crudFlow(d) {
     { ...jsonMedico, tags: { operation: "exam_create" } },
   );
   const creado = json(alta);
-  if (!check(alta, { "alta responde 201 con id": (r) => r.status === 201 && Number.isInteger(creado?.id) })) {
+  const id = Number(creado?.id);
+  if (!check(alta, { "alta responde 201 con id": (r) => r.status === 201 && Number.isInteger(id) && id > 0 })) {
     sleep(writeInterval);
     return;
   }
-  const id = creado.id;
-  const listar = () => json(http.get(`${base}/examenes/paciente/${d.pacienteId}`, { ...auth(d.medico), tags: { operation: "exam_read" } })) || [];
+  const listar = () =>
+    (json(http.get(`${base}/examenes/paciente/${d.pacienteId}`, { ...auth(d.medico), tags: { operation: "exam_read" } })) || [])
+      .map((e) => ({ ...e, id: Number(e.id) }));
   const borrar = () => http.del(`${base}/examenes/${id}`, null, { ...auth(d.admin), tags: { operation: "exam_delete" } });
 
   // Consulta

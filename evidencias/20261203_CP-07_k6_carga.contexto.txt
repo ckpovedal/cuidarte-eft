@@ -1,0 +1,6 @@
+﻿Fecha: 2026-12-03 19:53 | perfil=carga usuarios=200 meseta=5m
+k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)
+Contenedores en ejecuciÃ³n: 3
+cuidarteplus-frontend-et
+cuidarteplus-backend-et
+cuidarteplus-postgres-et

@@ -233,3 +233,33 @@ Formato de cada entrada:
 - **Revisión de los apartados 1, 2, 3, 4 y 7 (pendiente tuya):** Carla aprobó el 03-12 los apartados 1 (introducción), 2 (clasificación) y 3 (plan), y la lista SEG-25. Después revisó y aprobó también el apartado 4 (diseño de casos) y lo redactado del apartado 7. **Solo falta tu revisión de los documentos existentes: apartados 1, 2, 3, 4 y 7** antes de armar el Word el sábado; el encabezado de cada archivo dice "Pendiente: revisión de Carlos". Cambios del 03-12 que conviene mirar: 1.4 "Propósito del informe" nuevo, 1.3 con los resultados de las pruebas, 2.6 reducida a 7 inconsistencias del ERS, el cronograma y los riesgos de 3.9 y 3.10, y en el 7 la §7.2.1 y la línea 67 (Ley 21.719) y §7.3 (vocabulario). Si estás de acuerdo, cambia el encabezado a "Aprobado por Carla y Carlos" y actualiza T3, T4, T5, T10 y T13 del tablero; si no, anota tus observaciones aquí.
 
 **Próximo paso (Vie 4-12 / Sáb 5-12):** Carlos ejecuta CP-07, CP-12 y CP-09. El sábado se consolidan los registros con `python3 qa/consolidar_registros.py` y se arma el informe en Word.
+
+---
+
+## 2026-12-03 — CP-07: carga con 200 usuarios (Carlos)
+**Tareas:** T8a
+
+**Hecho:**
+- Ambiente en el equipo de Carlos: `.env` creado con secretos aleatorios; los 33 contenedores de otros proyectos se detuvieron (lista en `%USERPROFILE%\contenedores_detenidos_20261203_1918.txt`) y quedaron solo los 3 de Cuidarte+.
+- Prueba de humo (5 usuarios, 30 s): 0 % de errores, p95 de 31,7 ms y 482 de 482 verificaciones.
+- Carga (200 usuarios: rampa de 1 min, meseta de 5 min y bajada de 30 s) con k6 v2.4.0.
+
+**Resultados / evidencias:**
+- **EJ-CG-006, CP-07 Fallido → INC-CG-06 (Medio).** 90.148 solicitudes, 0 % de errores y 100 % de verificaciones: el sistema es estable, pero el p95 global es de 1.030 ms.
+  - No cumplen el umbral de 300 ms: listado de pacientes (1.143 ms), exámenes del paciente (1.064 ms), alta de examen (1.346 ms) y consulta (425 ms).
+  - Cumplen: health (265 ms), actualización (228 ms) y baja (41 ms).
+  - Limpieza: 0 exámenes de prueba remanentes.
+- **EJ-CG-007 → INC-CG-05 (Bajo).** La versión no se puede levantar desde un clon limpio en Windows:
+  1. El Dockerfile copia `BACKEND/uploads/`, que git ignora, y el build falla.
+  2. `init-db.sh` queda con saltos CRLF, PostgreSQL no lo ejecuta y la BD se crea vacía (login con error 500).
+  - Se resolvió localmente sin tocar el código versionado.
+- Evidencias: `evidencias/20261203_CP-07_*`. Los tokens JWT que k6 guarda en `setup_data` se taparon, y `qa/CP-07_carga.ps1` ahora lo hace solo.
+- INC-04 se vinculó con INC-CP-20 en su columna "Seguimiento". En INC-02 se corrigió la referencia a la Ley 21.719.
+
+**Problemas / decisiones:**
+- Se corrigió `qa/cp07-crud-load.k6.js`: PostgreSQL entrega los identificadores `bigint` como texto. Era un error del script, no de la aplicación.
+- **No commitear `BACKEND/sql/init-db.sh`:** aparece modificado solo por la conversión local a LF.
+- Las contraseñas semilla son iguales al nombre de usuario (observado al revisar las evidencias; cruza con P14 y SEG-15/16 de Carla).
+- Limitación: k6 y los contenedores compartieron el mismo equipo.
+
+**Próximo paso:** CP-12 (Lighthouse) con Cuidarte+ todavía levantado; después CP-09 y volver a encender los otros contenedores.

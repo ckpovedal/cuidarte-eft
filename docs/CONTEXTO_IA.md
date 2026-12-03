@@ -97,7 +97,7 @@ Introducción; reajustes de la estrategia y del enfoque del plan; reajustes de l
 
 Todo está copiado en este repositorio, en la carpeta `referencia_ep3/`:
 
-- `referencia_ep3/EP3_Informe_final.pdf` y `EP3_Presentacion_final.pptx`: **metodología y textos** reutilizables (criterios ISO/IEC 25010, OWASP Top 10:2025, leyes 19.628, 20.584, 21.663 y 21.719 —vigente desde el 1-12-2026—, escala de criticidad, estrategia por riesgo, diagrama de 10 controles y plan de mantenimiento).
+- `referencia_ep3/EP3_Informe_final.pdf` y `EP3_Presentacion_final.pptx`: **metodología y textos** reutilizables (criterios ISO/IEC 25010, OWASP Top 10:2025, leyes 19.628, 20.584, 21.663 y 21.719 —publicada; entra en vigencia el 15-10-2027 según la Ley 21.855; hasta entonces rige la 19.628—, escala de criticidad, estrategia por riesgo, diagrama de 10 controles y plan de mantenimiento).
 - `referencia_ep3/tests/`: **scripts que hay que adaptar** a las rutas nuevas. `api.test.js` y `api-complemento.test.js` (autorización AUT-01 a AUT-11), `cp07-crud-load.k6.js` (carga) y `browser.smoke.mjs` (navegador).
 - `referencia_ep3/PROCEDIMIENTO_ZAP.md`: **procedimiento de ZAP** (pasivo y activo autenticado) con las diferencias para el EFT. Los reportes de la EP3 están en `referencia_ep3/zap/`.
 - `referencia_ep3/matriz_incidentes_EP2_EP3.csv`: incidentes de la evaluación anterior.
@@ -130,7 +130,7 @@ Orden de trabajo: clasificación (apartado 2) → ajustes del plan (3) → dise�
 | T5 | Diseño de casos | 4 | Carla + IA | Borrador IA 01-12 (40 casos; se agregaron FUN-08 y SEG-25 tras la revisión de trazabilidad). **Aprobado por Carla 03-12** (tras revisarlo; el "aprobado 01-12" anterior era un error). **Pendiente: revisión de Carlos** | `docs/informe/04_diseno_casos.md` |
 | T6 | Análisis estático (`npm audit`, Semgrep) | 5–6 | Carlos | **Hecho** 01-12: SEG-22 Fallido (EJ-003 a 005; INC-02 a 04) | `evidencias/20261201_SEG-22_*`, `qa/SEG-22_sast_sca.ps1` |
 | T7 | Autorización/API (adaptar scripts de la EP3) | 5–6 | Carla | **Hecho** 01-12: ejecutado por Carla (EJ-CP-010 a 023) | `qa/api-autorizacion.test.mjs`, `qa/T7_T9_comandos.md` |
-| T8 | k6 y Lighthouse | 5–6 | Carlos | Pendiente (confirmar con él) | `qa/`, `evidencias/` |
+| T8 | k6 y Lighthouse | 5–6 | Carlos | En curso: **CP-07 Fallido** 03-12 (EJ-CG-006, INC-CG-06: p95 1.030 ms con 200 usuarios, 0 % de errores); ambiente no reproducible desde clon limpio (EJ-CG-007, INC-CG-05). Pendientes CP-12 y CP-09 | `qa/cp07-crud-load.k6.js`, `evidencias/20261203_CP-07_*` |
 | T9 | ZAP pasivo y activo; regresión de la EP3 | 5–6 | Carla | **Hecho** 03-12: SEG-13 (EJ-CP-038) y SEG-14 en 2 corridas (EJ-CP-039 y 040), desde WSL con `--add-host=host.docker.internal:host-gateway`; BD restaurada después | `evidencias/20261203_SEG-1[34]_zap/` |
 | T10 | Mejora, mantenimiento y conclusiones | 7–8 | Carlos | En curso: borrador IA de 07 (01-12); **Carla aprobó lo redactado el 03-12** (corregida la 21.719 y el vocabulario para CreaLab). **Pendiente de Carlos:** completar los `[COMPLETAR]`, revisar 07 y redactar 08 | `docs/informe/07_mejora_mantenimiento.md` |
 | T13 | Introducción y contexto | 1 | Carlos + IA | Borrador IA 01-12; aprobado por Carla 03-12 (corregida la vigencia de la Ley 21.719 y el propósito); **Pendiente: revisión de Carlos** | `docs/informe/01_introduccion.md` |

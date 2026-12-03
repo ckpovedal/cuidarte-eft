@@ -1,0 +1,355 @@
+{
+    "metrics":  {
+                    "http_req_duration{expected_response:true}":  {
+                                                                      "p(95)":  1038.37605,
+                                                                      "p(99)":  1321.6625959999997,
+                                                                      "max":  1791.2196,
+                                                                      "avg":  427.02138072058904,
+                                                                      "min":  1.8346,
+                                                                      "med":  355.8844,
+                                                                      "p(90)":  899.2771500000001
+                                                                  },
+                    "http_reqs":  {
+                                      "count":  90148,
+                                      "rate":  230.19691526700748
+                                  },
+                    "http_req_sending":  {
+                                             "avg":  0.039795332120512894,
+                                             "min":  0,
+                                             "med":  0,
+                                             "p(90)":  0,
+                                             "p(95)":  0,
+                                             "p(99)":  0.9070059999999998,
+                                             "max":  37.9369
+                                         },
+                    "http_req_duration{operation:exam_update}":  {
+                                                                     "p(99)":  872.6036420000005,
+                                                                     "max":  1351.8915,
+                                                                     "avg":  87.2698935483871,
+                                                                     "min":  12.5373,
+                                                                     "med":  37.88745,
+                                                                     "p(90)":  97.60799999999998,
+                                                                     "p(95)":  228.33069999999998,
+                                                                     "thresholds":  {
+                                                                                        "p(95)\u003c300":  false
+                                                                                    }
+                                                                 },
+                    "http_req_failed{operation:health_read}":  {
+                                                                   "passes":  0,
+                                                                   "fails":  29924,
+                                                                   "thresholds":  {
+                                                                                      "rate\u003c0.01":  false
+                                                                                  },
+                                                                   "value":  0
+                                                               },
+                    "http_req_duration{operation:exam_read}":  {
+                                                                   "min":  8.4653,
+                                                                   "med":  20.12325,
+                                                                   "p(90)":  98.25915,
+                                                                   "p(95)":  424.79485,
+                                                                   "p(99)":  601.1857550000016,
+                                                                   "max":  1146.7104,
+                                                                   "avg":  68.110190860215,
+                                                                   "thresholds":  {
+                                                                                      "p(95)\u003c300":  true
+                                                                                  }
+                                                               },
+                    "http_req_duration{operation:exam_list}":  {
+                                                                   "med":  599.6827499999999,
+                                                                   "p(90)":  920.63,
+                                                                   "p(95)":  1064.225355,
+                                                                   "p(99)":  1350.794855,
+                                                                   "max":  1719.0965,
+                                                                   "avg":  554.4638169930481,
+                                                                   "min":  1.8346,
+                                                                   "thresholds":  {
+                                                                                      "p(95)\u003c300":  true
+                                                                                  }
+                                                               },
+                    "http_req_failed{operation:exam_list}":  {
+                                                                 "passes":  0,
+                                                                 "fails":  29924,
+                                                                 "thresholds":  {
+                                                                                    "rate\u003c0.01":  false
+                                                                                },
+                                                                 "value":  0
+                                                             },
+                    "http_req_failed{operation:patients_read}":  {
+                                                                     "passes":  0,
+                                                                     "fails":  29924,
+                                                                     "thresholds":  {
+                                                                                        "rate\u003c0.01":  false
+                                                                                    },
+                                                                     "value":  0
+                                                                 },
+                    "data_sent":  {
+                                      "count":  26772929,
+                                      "rate":  68365.86134426286
+                                  },
+                    "checks":  {
+                                   "fails":  0,
+                                   "passes":  120068,
+                                   "thresholds":  {
+                                                      "rate\u003e0.99":  false
+                                                  },
+                                   "value":  1
+                               },
+                    "http_req_duration":  {
+                                              "p(99)":  1321.6625959999997,
+                                              "max":  1791.2196,
+                                              "avg":  427.02138072058904,
+                                              "min":  1.8346,
+                                              "med":  355.8844,
+                                              "p(90)":  899.2771500000001,
+                                              "p(95)":  1038.37605,
+                                              "thresholds":  {
+                                                                 "p(95)\u003c300":  true
+                                                             }
+                                          },
+                    "vus":  {
+                                "max":  200,
+                                "value":  1,
+                                "min":  1
+                            },
+                    "http_req_connecting":  {
+                                                "min":  0,
+                                                "med":  0,
+                                                "p(90)":  0,
+                                                "p(95)":  0,
+                                                "p(99)":  0,
+                                                "max":  18.0825,
+                                                "avg":  0.0039202833118871195
+                                            },
+                    "http_req_tls_handshaking":  {
+                                                     "p(95)":  0,
+                                                     "p(99)":  0,
+                                                     "max":  0,
+                                                     "avg":  0,
+                                                     "min":  0,
+                                                     "med":  0,
+                                                     "p(90)":  0
+                                                 },
+                    "http_req_receiving":  {
+                                               "p(95)":  6.650629999999999,
+                                               "p(99)":  9.641176999999999,
+                                               "max":  91.4046,
+                                               "avg":  1.7283850190797294,
+                                               "min":  0,
+                                               "med":  0,
+                                               "p(90)":  5.6315
+                                           },
+                    "http_req_duration{operation:exam_create}":  {
+                                                                     "avg":  659.8927225806449,
+                                                                     "min":  12.5332,
+                                                                     "med":  679.87265,
+                                                                     "p(90)":  1114.7314999999999,
+                                                                     "p(95)":  1345.451929999999,
+                                                                     "p(99)":  1710.5619020000001,
+                                                                     "max":  1741.124,
+                                                                     "thresholds":  {
+                                                                                        "p(95)\u003c300":  true
+                                                                                    }
+                                                                 },
+                    "http_req_failed":  {
+                                            "passes":  0,
+                                            "fails":  90148,
+                                            "thresholds":  {
+                                                               "rate\u003c0.01":  false
+                                                           },
+                                            "value":  0
+                                        },
+                    "data_received":  {
+                                          "count":  490178221,
+                                          "rate":  1251691.8223950556
+                                      },
+                    "iterations":  {
+                                       "count":  29986,
+                                       "rate":  76.57058061406228
+                                   },
+                    "vus_max":  {
+                                    "value":  200,
+                                    "min":  200,
+                                    "max":  200
+                                },
+                    "http_req_duration{operation:health_read}":  {
+                                                                     "med":  99.72545,
+                                                                     "p(90)":  224.89722000000003,
+                                                                     "p(95)":  264.7867499999999,
+                                                                     "p(99)":  353.3782410000001,
+                                                                     "max":  566.42,
+                                                                     "avg":  112.74289242414245,
+                                                                     "min":  4.5415,
+                                                                     "thresholds":  {
+                                                                                        "p(95)\u003c300":  false
+                                                                                    }
+                                                                 },
+                    "http_req_failed{operation:exam_create}":  {
+                                                                   "passes":  0,
+                                                                   "fails":  62,
+                                                                   "thresholds":  {
+                                                                                      "rate\u003c0.01":  false
+                                                                                  },
+                                                                   "value":  0
+                                                               },
+                    "http_req_duration{operation:patients_read}":  {
+                                                                       "med":  687.88895,
+                                                                       "p(90)":  1021.03788,
+                                                                       "p(95)":  1143.19711,
+                                                                       "p(99)":  1383.3020430000006,
+                                                                       "max":  1791.2196,
+                                                                       "avg":  617.1272173305704,
+                                                                       "min":  6.8954,
+                                                                       "thresholds":  {
+                                                                                          "p(95)\u003c300":  true
+                                                                                      }
+                                                                   },
+                    "http_req_failed{operation:exam_update}":  {
+                                                                   "passes":  0,
+                                                                   "fails":  62,
+                                                                   "thresholds":  {
+                                                                                      "rate\u003c0.01":  false
+                                                                                  },
+                                                                   "value":  0
+                                                               },
+                    "http_req_failed{operation:exam_read}":  {
+                                                                 "passes":  0,
+                                                                 "fails":  186,
+                                                                 "thresholds":  {
+                                                                                    "rate\u003c0.01":  false
+                                                                                },
+                                                                 "value":  0
+                                                             },
+                    "http_req_blocked":  {
+                                             "p(99)":  0.5608059999999997,
+                                             "max":  28.7051,
+                                             "avg":  0.018222486355770572,
+                                             "min":  0,
+                                             "med":  0,
+                                             "p(90)":  0,
+                                             "p(95)":  0
+                                         },
+                    "http_req_waiting":  {
+                                             "avg":  425.2532003693883,
+                                             "min":  1.8346,
+                                             "med":  354.18075,
+                                             "p(90)":  896.14354,
+                                             "p(95)":  1035.471235,
+                                             "p(99)":  1319.141874,
+                                             "max":  1783.5955
+                                         },
+                    "http_req_duration{operation:exam_delete}":  {
+                                                                     "min":  11.1884,
+                                                                     "med":  15.7301,
+                                                                     "p(90)":  35.0829,
+                                                                     "p(95)":  40.67482499999999,
+                                                                     "p(99)":  1240.3020300000003,
+                                                                     "max":  1442.9544,
+                                                                     "avg":  58.991877419354836,
+                                                                     "thresholds":  {
+                                                                                        "p(95)\u003c300":  false
+                                                                                    }
+                                                                 },
+                    "iteration_duration":  {
+                                               "min":  1019.4097,
+                                               "med":  2487.15325,
+                                               "p(90)":  3026.9652,
+                                               "p(95)":  3160.4313500000003,
+                                               "p(99)":  3464.4754200000007,
+                                               "max":  12684.0808,
+                                               "avg":  2305.31101219903
+                                           },
+                    "http_req_failed{operation:exam_delete}":  {
+                                                                   "passes":  0,
+                                                                   "fails":  62,
+                                                                   "thresholds":  {
+                                                                                      "rate\u003c0.01":  false
+                                                                                  },
+                                                                   "value":  0
+                                                               }
+                },
+    "setup_data":  {
+                       "admin":  "[REDACTADO]",
+                       "medico":  "[REDACTADO]",
+                       "pacienteId":  21
+                   },
+    "root_group":  {
+                       "name":  "",
+                       "path":  "",
+                       "id":  "d41d8cd98f00b204e9800998ecf8427e",
+                       "groups":  {
+
+                                  },
+                       "checks":  {
+                                      "health responde 200":  {
+                                                                  "name":  "health responde 200",
+                                                                  "path":  "::health responde 200",
+                                                                  "id":  "d377ae974a7145b955b909fdbd8cf8bd",
+                                                                  "passes":  29924,
+                                                                  "fails":  0
+                                                              },
+                                      "listado de pacientes responde 200":  {
+                                                                                "passes":  29924,
+                                                                                "fails":  0,
+                                                                                "name":  "listado de pacientes responde 200",
+                                                                                "path":  "::listado de pacientes responde 200",
+                                                                                "id":  "865defe3a0a054d6d81b081fe2e88a7e"
+                                                                            },
+                                      "listado de pacientes es un arreglo":  {
+                                                                                 "name":  "listado de pacientes es un arreglo",
+                                                                                 "path":  "::listado de pacientes es un arreglo",
+                                                                                 "id":  "ee1dbac1525304a9a1f0efe038fe62d6",
+                                                                                 "passes":  29924,
+                                                                                 "fails":  0
+                                                                             },
+                                      "exÃ¡menes del paciente responde 200":  {
+                                                                                  "fails":  0,
+                                                                                  "name":  "exÃ¡menes del paciente responde 200",
+                                                                                  "path":  "::exÃ¡menes del paciente responde 200",
+                                                                                  "id":  "d5561149b41c9696ea685460a82c3aa4",
+                                                                                  "passes":  29924
+                                                                              },
+                                      "alta responde 201 con id":  {
+                                                                       "name":  "alta responde 201 con id",
+                                                                       "path":  "::alta responde 201 con id",
+                                                                       "id":  "612fea2bc373917e11cb2ba33c666ca4",
+                                                                       "passes":  62,
+                                                                       "fails":  0
+                                                                   },
+                                      "la consulta incluye el examen creado":  {
+                                                                                   "name":  "la consulta incluye el examen creado",
+                                                                                   "path":  "::la consulta incluye el examen creado",
+                                                                                   "id":  "0545c312175feb5ba471a41f1bc61ae9",
+                                                                                   "passes":  62,
+                                                                                   "fails":  0
+                                                                               },
+                                      "actualizaciÃ³n responde 200":  {
+                                                                          "fails":  0,
+                                                                          "name":  "actualizaciÃ³n responde 200",
+                                                                          "path":  "::actualizaciÃ³n responde 200",
+                                                                          "id":  "24af73e32e9176227ec4266f2f2e601d",
+                                                                          "passes":  62
+                                                                      },
+                                      "la consulta refleja la actualizaciÃ³n":  {
+                                                                                    "path":  "::la consulta refleja la actualizaciÃ³n",
+                                                                                    "id":  "ae201e996c252388b169e64bcb51f3da",
+                                                                                    "passes":  62,
+                                                                                    "fails":  0,
+                                                                                    "name":  "la consulta refleja la actualizaciÃ³n"
+                                                                                },
+                                      "baja responde 200":  {
+                                                                "path":  "::baja responde 200",
+                                                                "id":  "171a7f57cf48003bb6860aa9de37b445",
+                                                                "passes":  62,
+                                                                "fails":  0,
+                                                                "name":  "baja responde 200"
+                                                            },
+                                      "el examen dado de baja no aparece":  {
+                                                                                "passes":  62,
+                                                                                "fails":  0,
+                                                                                "name":  "el examen dado de baja no aparece",
+                                                                                "path":  "::el examen dado de baja no aparece",
+                                                                                "id":  "7afab59d38e2f90939bbd26b58d4318e"
+                                                                            }
+                                  }
+                   }
+}

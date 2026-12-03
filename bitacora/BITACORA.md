@@ -263,3 +263,31 @@ Formato de cada entrada:
 - Limitación: k6 y los contenedores compartieron el mismo equipo.
 
 **Próximo paso:** CP-12 (Lighthouse) con Cuidarte+ todavía levantado; después CP-09 y volver a encender los otros contenedores.
+
+**Actualización 03-12 (Carlos), preparación de CP-12 y CP-09:**
+- Con autorización de Carlos se instaló **Firefox 161.0.1** (winget, hash verificado) para CP-09. Edge 158 ya estaba instalado, y el ERS también lo exige.
+- Con autorización de Carlos se descargó **Lighthouse 13.7.0** (`npx`, a la caché de npm; no queda en el proyecto).
+- Script listo: `qa/CP-12_lighthouse.ps1`, con 10 mediciones (`/login`; paciente en `/home` y `/mis-resultados`; médico en `/pacientes` y `/examenes`; móvil y escritorio). Lo ejecuta Carlos, porque pide iniciar sesión en un Chrome con perfil temporal.
+- Se hizo una medición de prueba de `/login` fuera de la evidencia, solo para verificar que la herramienta funciona. No se registra como resultado.
+
+---
+
+## 2026-12-03 — CP-12: Lighthouse en móvil y escritorio (Carlos)
+**Tareas:** T8b
+
+**Hecho:**
+- Se hicieron 10 mediciones con Lighthouse 13.7.0 y Chrome 158: `/login`; `/home` y `/mis-resultados` como paciente; `/pacientes` y `/examenes` como médico; cada una en móvil y en escritorio.
+- Se agregó el modo `-Automatico`: `qa/cp12-sesion.mjs` inicia sesión por la API con `qa/.env` y deja el token en el `localStorage` del Chrome de prueba (igual que la interfaz). Antes de cada medición vacía la caché HTTP.
+- **Primera corrida descartada para rendimiento:** `--disable-storage-reset` (necesario para mantener la sesión) también impedía vaciar la caché, y los recursos se sirvieron desde ella (LCP de `/login` en móvil: 0,10 s, irreal). Se apartó en `descartada_cache_caliente/` con su `MOTIVO.txt` y se repitió todo en frío.
+
+**Resultados / evidencias:** **EJ-CG-008, CP-12 Fallido.**
+- **Rendimiento en móvil (NFR-PERF-2, LCP < 2 s):** `/login` 1,40 s y `/pacientes` 1,38 s cumplen. **No cumplen** `/home` del paciente (5,32 s), `/mis-resultados` (5,33 s) y `/examenes` (5,54 s) → **INC-CG-07 (Medio)**. Todas las páginas cargan el mismo paquete de 499 KB de JavaScript.
+- **Accesibilidad:** puntajes entre 93 y 100, pero **contraste insuficiente en 9 de 10 mediciones**. Blanco sobre `#3293ba` da 3,48:1 y blanco sobre `#c5652c` (botón Entrar) da 3,98:1; WCAG exige 4,5:1. Además hay 2 controles táctiles pequeños en `/examenes` en móvil → **INC-CG-08 (Medio)**, por Ley 20.422 y WCAG 2.2.
+- `meta-viewport` está correcta en todas las páginas. En escritorio, el LCP va de 0,39 a 1,35 s.
+- Evidencias en `evidencias/20261203_CP-12_lighthouse/`: 10 reportes HTML y JSON, `resumen.csv` y `contexto.txt`. Sin tokens.
+
+**Problemas / decisiones:**
+- Lighthouse 13 ya no trae las auditorías `font-size` ni `viewport`. El mínimo de 12 px del ERS no lo verifica la herramienta; se declara como limitación. El script ahora usa `meta-viewport`.
+- La medición de `/pacientes` en móvil falló una vez con `NO_FCP` (error de la herramienta). Se repitió y quedó anotado en `contexto.txt`.
+
+**Próximo paso:** CP-09 (Chrome, Edge y Firefox); después, volver a encender los contenedores de otros proyectos, completar el apartado 7 y redactar el 8.

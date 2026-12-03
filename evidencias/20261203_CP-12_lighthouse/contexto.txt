@@ -1,0 +1,2 @@
+﻿Fecha: 2026-12-03 20:33 | Chrome 158.0.8127.88 | Lighthouse 13.7.0
+Contenedores en ejecución: cuidarteplus-frontend-et, cuidarteplus-backend-et, cuidarteplus-postgres-et

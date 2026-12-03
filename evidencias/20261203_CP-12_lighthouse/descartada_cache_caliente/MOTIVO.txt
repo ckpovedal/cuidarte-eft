@@ -1,0 +1,1 @@
+﻿Corrida descartada para rendimiento: --disable-storage-reset impidio limpiar la cache (recursos servidos desde cache; LCP de /login movil 0,10 s). La accesibilidad de esta corrida no depende de la cache.

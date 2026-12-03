@@ -1,0 +1,1 @@
+﻿Corrida 1 apartada: la parte de Firefox no se evaluó por un error del script (script.evaluate de WebDriver BiDi no admite await en el nivel superior). Chrome y Edge sí se midieron; en Edge apareció 1 excepción JS en /mis-resultados móvil, que se verifica en la corrida 2.

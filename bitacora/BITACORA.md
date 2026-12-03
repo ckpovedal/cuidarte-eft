@@ -291,3 +291,26 @@ Formato de cada entrada:
 - La medición de `/pacientes` en móvil falló una vez con `NO_FCP` (error de la herramienta). Se repitió y quedó anotado en `contexto.txt`.
 
 **Próximo paso:** CP-09 (Chrome, Edge y Firefox); después, volver a encender los contenedores de otros proyectos, completar el apartado 7 y redactar el 8.
+
+---
+
+## 2026-12-03 — CP-09: compatibilidad en Chrome, Edge y Firefox (Carlos)
+**Tareas:** T8c
+
+**Hecho:**
+- `qa/cp09-compatibilidad.mjs`, sin dependencias, controla Chrome y Edge por CDP y Firefox por WebDriver BiDi, que viene integrado en Firefox.
+- Inicia sesión por el formulario real como paciente y como médico, y recorre 5 páginas en 3 tamaños de pantalla en cada navegador, con captura de cada una.
+- **Corrida 1 apartada:** la parte de Firefox no se evaluó por un error del script (`script.evaluate` de BiDi no admite `await` en el nivel superior). Ya está corregido.
+- **Corrida 2 apartada:** los tres navegadores aprobaron, pero con listas vacías, porque la BD de Carlos es nueva y no tenía exámenes.
+- Se creó un examen ficticio, QA-CP09 (id 67), para el paciente A, y se repitió la corrida.
+
+**Resultados / evidencias:** **EJ-CG-009, CP-09 Aprobado.** 45 de 45 combinaciones correctas.
+- Login por la interfaz OK en los 3 navegadores y los 2 roles.
+- Ninguna página con desborde horizontal, sin contenido o con errores de JavaScript.
+- Evidencias en `evidencias/20261203_CP-09_compatibilidad/`: 45 capturas, `resultados.json` y `resumen.csv`.
+
+**Problemas / decisiones:**
+- En la corrida 1, Edge registró **una vez** una excepción JS en `/mis-resultados` en móvil (`reading 'isInitialized'`). No se repitió en las dos corridas siguientes, así que se informa como observación y no como incidente.
+- Limitaciones: Safari no se probó (requiere macOS), y el diseño responsivo se evaluó por el ancho de la ventana.
+
+**Próximo paso:** decidir si se vuelven a encender los contenedores de otros proyectos. Después, completar los `[COMPLETAR]` del apartado 7 con todos los incidentes y redactar el apartado 8. **Con esto quedan ejecutados todos los casos de Carlos.**

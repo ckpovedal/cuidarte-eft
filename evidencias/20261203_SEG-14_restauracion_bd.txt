@@ -1,0 +1,5 @@
+ examenes | documentos | usuarios | pacientes | ultima_auditoria 
+----------+------------+----------+-----------+------------------
+        1 |          3 |        6 |        24 |               75
+(1 row)
+

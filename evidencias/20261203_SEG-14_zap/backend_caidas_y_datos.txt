@@ -1,0 +1,39 @@
+== Reinicios del backend tras el escaneo activo (docker inspect) ==
+RestartCount=5 StartedAt=2026-12-03T15:43:11.917907681Z Policy=unless-stopped
+
+== Caídas por excepción no controlada (docker logs, últimos 40 min) ==
+Unhandled error event: 5
+[0mPUT /usuarios/10 [33m400[0m 0.920 ms - 167[0m
+[0mPUT /pacientes/10 [33m400[0m 1.164 ms - 317[0m
+[0mPOST /autenticacion/login [33m401[0m 6.997 ms - 35[0m
+[0mPOST /autenticacion/registro [33m400[0m 0.858 ms - 342[0m
+[0mPOST /usuarios [33m400[0m 0.685 ms - 167[0m
+[0mPOST /pacientes [33m400[0m 1.570 ms - 317[0m
+[0mPOST /autenticacion/login [33m401[0m 2.359 ms - 35[0m
+[0mPUT /usuarios/10 [33m400[0m 0.593 ms - 167[0m
+node:events:495
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: Unexpected end of form
+    at Multipart._final (/app/node_modules/busboy/lib/types/multipart.js:588:17)
+    at callFinal (node:internal/streams/writable:698:12)
+    at prefinish (node:internal/streams/writable:710:7)
+    at finishMaybe (node:internal/streams/writable:720:5)
+    at Writable.end (node:internal/streams/writable:634:5)
+    at IncomingMessage.onend (node:internal/streams/readable:748:10)
+    at Object.onceWrapper (node:events:631:28)
+    at IncomingMessage.emit (node:events:517:28)
+
+== Datos creados por el escaneo (psql) ==
+        tipo         | count 
+---------------------+-------
+ EXAMENES_CREAR      |    64
+ EXAMENES_ACTUALIZAR |    61
+(2 rows)
+
+ examenes_total 
+----------------
+             66
+(1 row)
+

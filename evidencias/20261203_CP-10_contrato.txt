@@ -1,0 +1,44 @@
+version OpenAPI: 3.0.3 | operaciones: 26
+esquemas de seguridad: ['bearerAuth'] | seguridad global: False
+POST   /autenticacion/login                     respuestas=['200', '401'] seguridad=no
+POST   /autenticacion/registro                  respuestas=['201', '400', '500'] seguridad=no
+GET    /usuarios                                respuestas=['200', '401', '403'] seguridad=si
+POST   /usuarios                                respuestas=['201', '400', '401', '500'] seguridad=si
+GET    /usuarios/{id}                           respuestas=['200', '401', '404'] seguridad=si
+PUT    /usuarios/{id}                           respuestas=['200', '400', '401', '403', '404'] seguridad=si
+DELETE /usuarios/{id}                           respuestas=['200', '404'] seguridad=si
+GET    /pacientes                               respuestas=['200', '401', '403'] seguridad=si
+POST   /pacientes                               respuestas=['201', '400', '401', '403'] seguridad=si
+GET    /pacientes/{id}                          respuestas=['200', '401', '403', '404'] seguridad=si
+PUT    /pacientes/{id}                          respuestas=['200', '400', '401', '403', '404'] seguridad=si
+DELETE /pacientes/{id}                          respuestas=['200', '401', '403', '404'] seguridad=si
+GET    /examenes                                respuestas=['200', '401', '403'] seguridad=si
+POST   /examenes                                respuestas=['201', '401', '403'] seguridad=si
+GET    /examenes/{id}                           respuestas=['200', '401', '403', '404'] seguridad=si
+PUT    /examenes/{id}                           respuestas=['200', '400', '401', '403', '404'] seguridad=si
+DELETE /examenes/{id}                           respuestas=['200', '401', '403', '404'] seguridad=si
+GET    /examenes/paciente/{paciente_id}         respuestas=['200', '401', '403'] seguridad=si
+POST   /documentos                              respuestas=['201', '400', '401', '403'] seguridad=si
+GET    /documentos/examen/{examen_id}           respuestas=['200', '401', '403'] seguridad=si
+GET    /documentos/{id}                         respuestas=['200', '401', '403', '404'] seguridad=si
+DELETE /documentos/{id}                         respuestas=['200', '401', '403', '404'] seguridad=si
+GET    /tipo-examen                             respuestas=['200'] seguridad=no
+GET    /tipo-examen/{id}                        respuestas=['200', '404'] seguridad=no
+GET    /auditoria                               respuestas=['200', '401', '403'] seguridad=si
+GET    /roles                                   respuestas=['200'] seguridad=no
+
+== rutas usadas en las pruebas: ¿declaradas? ==
+POST   /autenticacion/login                     declarada
+POST   /autenticacion/registro                  declarada
+POST   /autenticacion/logout                    NO declarada (o con otro nombre de parámetro)
+GET    /usuarios                                declarada
+PUT    /usuarios/{id}                           declarada
+DELETE /usuarios/{id}                           declarada
+POST   /documentos                              declarada
+GET    /documentos/{id}                         declarada
+GET    /documentos/examen/{examen_id}           declarada
+GET    /examenes/paciente/{id}                  NO declarada (o con otro nombre de parámetro)
+DELETE /examenes/{id}                           declarada
+GET    /auditoria                               declarada
+GET    /roles                                   declarada
+GET    /files/documentos/{archivo}              NO declarada (o con otro nombre de parámetro)

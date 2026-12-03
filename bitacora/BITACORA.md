@@ -185,3 +185,48 @@ Formato de cada entrada:
 - Siguen sin registro CP-07 (k6), CP-12 (Lighthouse) y CP-09 (navegadores). Son los únicos casos pendientes de tu parte.
 
 **Próximo paso (Jue 3-12):** `docker compose up -d`; FUN-04 (admin, confirma INC-CP-18), FUN-07 (auditoría), CP-10 (Swagger), completar SEG-19 (P4 y P8) y ZAP (SEG-13 y 14). SEG-25 el sábado.
+
+---
+
+## 2026-12-03 — Tercera ronda: cierre de los casos de Carla
+**Tareas:** T2, T9
+
+**Hecho:**
+- FUN-04 (usuarios, admin), FUN-07 (auditoría), CP-10 (contrato OpenAPI), SEG-15 paso 2 (alta por `POST /usuarios`), complemento de SEG-19 (secretos por defecto, P4 y P8), SEG-13 (ZAP pasivo) y SEG-14 (ZAP activo autenticado, 2 corridas).
+- **SEG-25:** lista de verificación normativa de 14 exigencias (leyes 19.628, 21.719, 20.584 y 21.663), contrastada solo con casos e incidentes registrados. Carla la revisó y aprobó. Archivo: `evidencias/20261203_SEG-25_lista_verificacion_normativa.md`.
+- ZAP desde WSL: la imagen de la EP3 estaba en el equipo **sin etiqueta**, y se usa por su digest (`sha256:9624669d…`). Con Docker Engine en WSL hace falta `--add-host=host.docker.internal:host-gateway`.
+- Antes del escaneo activo se hizo un respaldo de la BD fuera del repositorio. Después se restauró para borrar los 542 exámenes basura que creó ZAP, con verificación en `evidencias/20261203_SEG-14_restauracion_bd.txt`.
+
+**Resultados / evidencias:**
+- 9 ejecuciones: EJ-CP-033 a 041, todas fallidas.
+- 5 incidentes nuevos, INC-CP-27 a 31:
+  - **INC-CP-27 (Alto):** la auditoría no registra la eliminación de usuarios, las descargas ni los intentos fallidos.
+  - **INC-CP-28 (Medio):** al borrar un usuario, sus registros de auditoría quedan sin autor.
+  - **INC-CP-29 (Bajo):** el contrato OpenAPI está incompleto y tiene esquemas de otro sistema.
+  - **INC-CP-30 (Medio):** secretos y contraseña por defecto en `docker-compose.yml` y en el README.
+  - **INC-CP-31 (Alto):** una subida multipart incompleta tumba el backend (5 caídas durante el escaneo activo).
+- Confirmaciones:
+  - FUN-04 confirma INC-CP-18: el `DELETE /usuarios` **sí borra** pero responde 500.
+  - SEG-15 paso 2: el alta por el administrador también guarda la contraseña en texto plano (INC-CP-20) y acepta 9 caracteres (INC-CP-17).
+  - ZAP pasivo confirma INC-CP-23 con otra herramienta.
+- ZAP frente a la EP3:
+  - **Pasivo:** 0 altas, 5 medias y 10 bajas; la EP3 tuvo 0, 2 y 2. La CSP de la EP3 (débil) ya no existe.
+  - **Activo:** 0 altas, 1 media y 4 bajas, con 116 reglas aprobadas, sin SQLi, XSS ni inyección de comandos. En la EP3 fueron 0, 1 y 2, sin caídas.
+- SEG-25: 2 exigencias cumplen, 4 parcialmente y 8 no cumplen.
+- **Avance del equipo: 36 de 39 casos (92 %)**, 14 aprobados y 22 fallidos, con 31 incidentes (1 crítico, 10 altos, 15 medios y 5 bajos). **Todos los casos de Carla están ejecutados.**
+
+**Problemas / decisiones:**
+- El 02-12 la IA "corrigió" la ficha de SEG-15 diciendo que `POST /usuarios` no existía, porque buscó en un archivo equivocado. CP-10 mostró que sí existe: se revirtió la ficha y se ejecutó el paso 2 pendiente (EJ-CP-036).
+- SEG-14 se repitió sin `POST /documentos` para no tumbar el backend y lograr cobertura completa. La caída quedó documentada en la primera corrida.
+- Datos de prueba al cierre: `qa_seg17` (id 7) se eliminó en FUN-04 y `qa_seg15` (id 9) se creó en SEG-15. La BD está en el estado previo a ZAP: 1 examen, 3 documentos, 6 usuarios y 24 pacientes.
+
+**Para Carlos:**
+- **Tus casos son los únicos pendientes:** CP-07 (k6), CP-12 (Lighthouse) y CP-09 (navegadores). El informe se arma el sábado.
+- **SEG-25:** si quieres agregar algo a la lista normativa, hazlo en `evidencias/20261203_SEG-25_lista_verificacion_normativa.md`. En particular:
+  - La fila informativa de la **Ley 20.422** (accesibilidad) espera tu CP-12 (Lighthouse).
+  - Si tus casos generan incidentes que afecten alguna fila, agrégalos en la columna Evidencia y avísale a Carla para revisar el resultado de esa fila.
+- **INC-04:** sigue pendiente completar su "Seguimiento" con "Confirmado con SEG-15 (EJ-CP-024 y 036, INC-CP-20)", como se pidió en la entrada del 02-12.
+- **Apartado 7** (`07_mejora_mantenimiento.md`): ya están todos los resultados para llenar los `[COMPLETAR]`, incluidas la fila 9 · DAST (SEG-13 y 14) y la tabla de comparación con la EP3 de `qa/T7_T9_comandos.md` §5.
+- **ZAP desde Docker en WSL:** los comandos de `qa/T7_T9_comandos.md` §4 asumen Docker Desktop. En WSL hay que agregar `--add-host=host.docker.internal:host-gateway`.
+
+**Próximo paso (Vie 4-12 / Sáb 5-12):** Carlos ejecuta CP-07, CP-12 y CP-09. El sábado se consolidan los registros con `python3 qa/consolidar_registros.py` y se arma el informe en Word.

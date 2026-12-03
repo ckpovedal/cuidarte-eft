@@ -1,0 +1,5 @@
+ id | nombre_usuario | largo | es_bcrypt 
+----+----------------+-------+-----------
+  9 | qa_seg15       |     9 | f
+(1 row)
+

@@ -1,0 +1,71 @@
+ id | usuario_id |                           accion                           |          fecha_hora           
+----+------------+------------------------------------------------------------+-------------------------------
+  8 |          2 | EXAMENES_CREAR: creó examen médico ID 2 para paciente ID 1 | 2026-12-02 00:49:27.761313+00
+  9 |          2 | EXAMENES_ACTUALIZAR: actualizó examen médico ID 2          | 2026-12-02 00:52:22.412943+00
+ 10 |          2 | EXAMENES_CREAR: creó examen médico ID 3 para paciente ID 1 | 2026-12-02 00:58:39.581879+00
+ 11 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 01:07:39.15558+00
+ 12 |          1 | LOGIN: usuario inició sesión                               | 2026-12-02 01:15:46.917794+00
+ 13 |          1 | EXAMENES_ELIMINAR: eliminó examen médico ID 3              | 2026-12-02 01:16:32.648497+00
+ 14 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 01:48:55.668046+00
+ 15 |          2 | DOCUMENTOS_CREAR: subió 2 documento(s) para examen ID 2    | 2026-12-02 01:49:55.578766+00
+ 16 |          3 | LOGIN: usuario inició sesión                               | 2026-12-02 02:10:50.311633+00
+ 17 |          1 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:51.285078+00
+ 18 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:51.304538+00
+ 19 |          3 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:51.330479+00
+ 20 |          4 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:51.347041+00
+ 21 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:51.617499+00
+ 22 |            | REGISTRO: nuevo usuario registrado                         | 2026-12-02 02:33:51.996502+00
+ 23 |            | REGISTRO: nuevo usuario registrado                         | 2026-12-02 02:33:52.037185+00
+ 24 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.212451+00
+ 25 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.230778+00
+ 26 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.246072+00
+ 27 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.263997+00
+ 28 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.279475+00
+ 29 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.294387+00
+ 30 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.312312+00
+ 31 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.327154+00
+ 32 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.334312+00
+ 33 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.34264+00
+ 34 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.359491+00
+ 35 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.375242+00
+ 36 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.393826+00
+ 37 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.408057+00
+ 38 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.423829+00
+ 39 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.439849+00
+ 40 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.454889+00
+ 41 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.471787+00
+ 42 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.487564+00
+ 43 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.504115+00
+ 44 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.520184+00
+ 45 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.535853+00
+ 46 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.552345+00
+ 47 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.568773+00
+ 48 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.583986+00
+ 49 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.599903+00
+ 50 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.616806+00
+ 51 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.633003+00
+ 52 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.64913+00
+ 53 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 02:33:52.665706+00
+ 54 |            | REGISTRO: nuevo usuario registrado                         | 2026-12-02 19:06:53.114616+00
+ 55 |          8 | REGISTRO: nuevo usuario registrado                         | 2026-12-02 19:10:48.308769+00
+ 56 |          8 | LOGIN: usuario inició sesión                               | 2026-12-02 19:11:01.540028+00
+ 57 |          8 | LOGIN: usuario inició sesión                               | 2026-12-02 19:13:52.381284+00
+ 58 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 20:00:10.240571+00
+ 59 |          3 | LOGIN: usuario inició sesión                               | 2026-12-02 20:00:10.342178+00
+ 60 |          2 | DOCUMENTOS_CREAR: subió 1 documento(s) para examen ID 2    | 2026-12-02 20:00:10.576756+00
+ 61 |          3 | LOGIN: usuario inició sesión                               | 2026-12-02 20:30:56.577965+00
+ 62 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 20:31:04.292006+00
+ 63 |          1 | LOGIN: usuario inició sesión                               | 2026-12-02 20:31:11.994843+00
+ 64 |          3 | LOGIN: usuario inició sesión                               | 2026-12-02 20:37:07.97997+00
+ 65 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 20:37:17.266263+00
+ 66 |          1 | LOGIN: usuario inició sesión                               | 2026-12-02 20:37:25.312369+00
+ 67 |          3 | LOGIN: usuario inició sesión                               | 2026-12-02 20:43:58.6891+00
+ 68 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 20:44:07.292007+00
+ 69 |          1 | LOGIN: usuario inició sesión                               | 2026-12-02 20:44:14.891276+00
+ 70 |          3 | LOGIN: usuario inició sesión                               | 2026-12-02 20:47:30.494399+00
+ 71 |          2 | LOGIN: usuario inició sesión                               | 2026-12-02 20:47:39.04144+00
+ 72 |          1 | LOGIN: usuario inició sesión                               | 2026-12-02 20:47:46.871435+00
+ 73 |          1 | LOGIN: usuario inició sesión                               | 2026-12-03 14:40:35.464796+00
+ 74 |          1 | USUARIOS_ACTUALIZAR: actualizó usuario ID 7 y rol a 2      | 2026-12-03 14:41:40.210746+00
+(67 rows)
+

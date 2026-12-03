@@ -1,0 +1,5 @@
+ id | nombre_usuario |   rol    
+----+----------------+----------
+  8 | qa_seg17b      | paciente
+(1 row)
+

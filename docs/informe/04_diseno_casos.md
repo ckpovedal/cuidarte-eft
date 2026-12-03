@@ -49,7 +49,7 @@ Por eso el orden de ejecución parte con FUN-02, FUN-03, FUN-05 y FUN-06, que ge
 | Prioridad / origen | **Crítico** / Nuevo (P7, P14) |
 | Descripción | Verificar que las contraseñas se almacenen como hash bcrypt y nunca en texto plano |
 | Precondiciones | Ambiente levantado; usuario creado con FUN-02 |
-| Pasos | 1) Consultar en la BD el largo y el prefijo de la columna `contrasena`, sin mostrar su valor. 2) Crear un usuario por `POST /autenticacion/registro` (la API no tiene `POST /usuarios`; el autorregistro de FUN-02 usa esta ruta) y repetir la consulta. 3) Revisar el código de inicio de sesión con el hallazgo de Semgrep de SEG-22 |
+| Pasos | 1) Consultar en la BD el largo y el prefijo de la columna `contrasena`, sin mostrar su valor. 2) Crear un usuario por `POST /usuarios` (alta por el administrador, pestaña "Crear usuario") y repetir la consulta; el autorregistro (`POST /autenticacion/registro`) queda cubierto por el usuario de FUN-02. 3) Revisar el código de inicio de sesión con el hallazgo de Semgrep de SEG-22 |
 | Resultado esperado | Todos los valores comienzan con `$2` y tienen 60 caracteres; el login usa `bcrypt.compare` |
 | Criterio de aceptación | El 100 % de las contraseñas almacenadas son hashes bcrypt |
 | Evidencia | Salida de la consulta (largo y booleano `es_bcrypt`) y extracto del código |

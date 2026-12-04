@@ -336,3 +336,22 @@ Formato de cada entrada:
 - **Lo agregado debe volver a pasar por la revisión de Carla.**
 
 **Próximo paso:** redactar el apartado 8 (conclusiones).
+
+---
+
+## 2026-12-03 — Apartado 8: conclusiones (Carlos)
+**Tareas:** T10
+
+**Hecho:**
+- Borrador de `docs/informe/08_conclusiones.md`:
+  - 8.1 Grado de cumplimiento: 39 de 40 casos ejecutados, 15 aprobados y 24 fallidos; 35 incidentes; una tabla por característica ISO/IEC 25010; SEG-25 (2 cumplen, 4 parciales y 8 no cumplen); recomendación de no pasar a producción.
+  - 8.2 Calidad (IE3): funcionar no es lo mismo que cumplir. Ejemplos: CP-07, CP-12 y CP-09, e INC-CG-05.
+  - 8.3 Seguridad: lo que resiste (aislamiento entre pacientes, inyección SQL, tokens falsificados, ZAP sin altas) y **lo que se perdió respecto de la versión anterior** (bcrypt, HTTPS y cifrado de la nota clínica). El login de 18 ms no es una mejora: es la ausencia del hash.
+  - 8.4 El cumplimiento normativo dentro del proceso (IE1): tabla por etapa (requerimientos, diseño, ejecución y mantenimiento) con ejemplos; leyes 19.628, 21.719, 20.584 y 21.663.
+  - 8.5 Valor de la automatización, juicio humano y limitaciones.
+
+**Problemas / decisiones:**
+- Pendiente la revisión de Carla.
+- Sugerencia para Carla: en SEG-25, la fila de la Ley 20.422 dice que CP-12 está pendiente. Ya se ejecutó (INC-CG-08, contraste insuficiente) y puede incorporarse.
+
+**Próximo paso:** revisión de los apartados 1 a 4, 7 y 8 por ambos; consolidar los registros y armar el informe en Word (sábado 5-12).

@@ -355,3 +355,24 @@ Formato de cada entrada:
 - Sugerencia para Carla: en SEG-25, la fila de la Ley 20.422 dice que CP-12 está pendiente. Ya se ejecutó (INC-CG-08, contraste insuficiente) y puede incorporarse.
 
 **Próximo paso:** revisión de los apartados 1 a 4, 7 y 8 por ambos; consolidar los registros y armar el informe en Word (sábado 5-12).
+
+---
+
+## 2026-12-03 — Borradores de los apartados 5, 6 y 9 (Carlos)
+**Tareas:** T11 (preparación)
+
+**Hecho:**
+- `docs/informe/05_ejecucion.md`: ambiente y condiciones; cronograma ejecutado (39 de 40 casos, un día antes de lo previsto); herramientas y versiones; scripts automatizados con su volumen y tiempo; registro de las 45 ejecuciones; desviaciones y repeticiones (clon limpio, caché caliente en CP-12, corridas de CP-09, caídas en SEG-14).
+- `docs/informe/06_resultados.md`:
+  - Resumen y resultados por tipo: SEG 11/14, FUN 1/7, CP 3/3 y 1 sin ejecutar.
+  - Resultados por área.
+  - **Análisis de hallazgos en 5 causas comunes.**
+  - **Comparación con el ciclo anterior:** 2 corregidos, 5 empeoraron, 1 aprobado por la razón equivocada (CP-01) y 2 no evaluados.
+  - 10 figuras sugeridas con su ruta.
+- `docs/informe/09_anexos.md`: A referencias (incluida la Ley 21.855); B índice de evidencias por caso (rutas verificadas); C scripts; D fragmentos de código que respaldan hallazgos ya detectados por las herramientas; E ambiente y versiones; F declaración de uso de IA (**a decidir entre los dos**).
+
+**Problemas / decisiones:**
+- Se corrigieron dos errores propios al revisar: los días del cronograma (el 01-12-2026 es martes) y un conteo del análisis (5 altos, no 6).
+- Los identificadores siguen siendo de trabajo; al consolidar hay que reemplazarlos en los apartados 5, 6, 7 y 8.
+
+**Próximo paso:** revisión de los apartados 1 a 9 por ambos; consolidar los registros; generar los gráficos de §6.1; armar el Word (sábado 5-12).

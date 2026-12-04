@@ -134,7 +134,7 @@ Orden de trabajo: clasificación (apartado 2) → ajustes del plan (3) → dise�
 | T9 | ZAP pasivo y activo; regresión de la EP3 | 5–6 | Carla | **Hecho** 03-12: SEG-13 (EJ-CP-038) y SEG-14 en 2 corridas (EJ-CP-039 y 040), desde WSL con `--add-host=host.docker.internal:host-gateway`; BD restaurada después | `evidencias/20261203_SEG-1[34]_zap/` |
 | T10 | Mejora, mantenimiento y conclusiones | 7–8 | Carlos | **Borradores completos** 03-12: apartado 7 (35 incidentes, hoja de ruta en 4 frentes) y apartado 8 (conclusiones por ISO/IEC 25010, seguridad, cumplimiento normativo en el proceso y limitaciones). **Pendiente:** revisión de Carla | `docs/informe/07_mejora_mantenimiento.md`, `docs/informe/08_conclusiones.md` |
 | T13 | Introducción y contexto | 1 | Carlos + IA | Borrador IA 01-12; aprobado por Carla 03-12 (corregida la vigencia de la Ley 21.719 y el propósito); **Pendiente: revisión de Carlos** | `docs/informe/01_introduccion.md` |
-| T11 | Armar el informe (Word → PDF) | todos | Carla | Pendiente | — |
+| T11 | Armar el informe (Word → PDF) | todos | Carla | Pendiente. **Borradores IA de los apartados 5, 6 y 9 listos** 03-12 (`docs/informe/05_ejecucion.md`, `06_resultados.md`, `09_anexos.md`), pendientes de revisión de ambos | — |
 | T12 | Presentación y guiones individuales | — | Ambos | Pendiente | — |
 
 Recortes deliberados: sin matriz completa de compatibilidad ni pruebas con usuarios reales; Lighthouse cubre rendimiento, accesibilidad y responsividad.

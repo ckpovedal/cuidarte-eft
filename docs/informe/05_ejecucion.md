@@ -1,7 +1,7 @@
 # 5. Ejecución de pruebas
 
 > **Borrador de trabajo (IA, 03-12-2026). Pendiente: revisión de Carlos y de Carla.**
-> Fuente única: `evidencias/registro_ejecuciones_carla.csv` y `registro_ejecuciones_carlos.csv` (45 ejecuciones al 03-12-2026). Los identificadores de ejecución (EJ-…) e incidente (INC-…) son **de trabajo**; al consolidar con `qa/consolidar_registros.py` se reemplazan por los definitivos usando la columna "ID de trabajo".
+> Fuente única: `evidencias/registro_ejecuciones_carla.csv` y `registro_ejecuciones_carlos.csv` (49 ejecuciones al 04-12-2026). Los identificadores de ejecución (EJ-…) e incidente (INC-…) son **de trabajo**; al consolidar con `qa/consolidar_registros.py` se reemplazan por los definitivos usando la columna "ID de trabajo".
 
 ## 5.1 Ambiente y condiciones de ejecución
 
@@ -22,6 +22,7 @@ Todas las pruebas se ejecutaron sobre la **versión 2.0 de Cuidarte+ instalada l
 | Mar 01-12 | Configuración segura de puertos (SEG-19); preparación de datos y casos funcionales (FUN-02, 03, 05, 06 y 08); análisis estático y de dependencias (SEG-22) | Carla y Carlos |
 | Mié 02-12 | Script de autorización (SEG-01 a 11, 16, 21 y CP-01); almacenamiento de contraseñas, archivos, límite de intentos, transporte, cifrado, logs y respaldo (SEG-12, 15, 17, 18, 20, 23 y 24); transferencia de documentos (CP-11); recorrido de interfaz (FUN-01) | Carla |
 | Jue 03-12 | Gestión de usuarios y auditoría (FUN-04 y 07); contrato de la API (CP-10); OWASP ZAP pasivo y activo (SEG-13 y 14); secretos por defecto (SEG-19); lista normativa (SEG-25); carga (CP-07), rendimiento web y accesibilidad (CP-12) y compatibilidad (CP-09) | Carla y Carlos |
+| Vie 04-12 | Complementos para cerrar puntos no evaluados: regresiones de confirmación por correo y de privilegios de BD, credenciales de los usuarios semilla (hipótesis P14) y tamaño mínimo de fuente | Carlos |
 
 Se ejecutaron **39 de los 40 casos** diseñados, un día antes de lo previsto en el cronograma del plan (apartado 3). El caso restante, la prueba de usabilidad con adultos mayores (CP-08), quedó fuera del alcance porque requiere participantes reales; su cobertura parcial la entrega la auditoría de accesibilidad de CP-12.
 
@@ -102,6 +103,12 @@ Todos los scripts están en `qa/` (anexo C) y pueden volver a ejecutarse tras ca
 | EJ-CG-007 | 03-12 | Carlos | CP-07 (ambiente) | Configuración y despliegue | Docker Compose | Fallido | INC-CG-05 |
 | EJ-CG-008 | 03-12 | Carlos | CP-12 | Rendimiento web y accesibilidad | Lighthouse | Fallido | INC-CG-07, 08 |
 | EJ-CG-009 | 03-12 | Carlos | CP-09 | Compatibilidad | Chrome, Edge, Firefox | Aprobado | — |
+| EJ-CG-010 | 04-12 | Carlos | FUN-02 (complemento) | Funcional (regresión) | Solicitudes a la API | Fallido | INC-CG-09 |
+| EJ-CG-011 | 04-12 | Carlos | SEG-19 (complemento) | Configuración (regresión) | Docker CLI, psql | Fallido | INC-CG-10 |
+| EJ-CG-012 | 04-12 | Carlos | SEG-19 (complemento) | Credenciales por defecto | Solicitudes a la API | Fallido | INC-CG-11 |
+| EJ-CG-013 | 04-12 | Carlos | CP-12 (complemento) | Accesibilidad (tamaño de fuente) | Chrome, Edge, Firefox | Fallido | INC-CG-12 |
+
+Las cuatro ejecuciones "complemento" no cambian el estado de los casos diseñados: cierran puntos que quedaron sin evaluar (dos regresiones del ciclo anterior, la hipótesis P14 y el tamaño de fuente que Lighthouse 13 ya no mide) y se informan junto al caso más cercano.
 
 El detalle de cada ejecución (entrada, resultado esperado, resultado obtenido y ruta de la evidencia) está en los registros CSV (anexo B).
 

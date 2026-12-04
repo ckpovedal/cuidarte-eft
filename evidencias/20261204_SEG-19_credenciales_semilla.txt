@@ -1,0 +1,4 @@
+﻿Fecha: 2026-12-04 13:30 | Hipotesis P14: usuarios semilla del dump con contrasena igual al nombre de usuario
+POST /autenticacion/login con nombre_usuario='admin' y contrasena igual al nombre de usuario -> HTTP 200 | token entregado: True
+POST /autenticacion/login con nombre_usuario='medico' y contrasena igual al nombre de usuario -> HTTP 200 | token entregado: True
+POST /autenticacion/login con nombre_usuario='paciente' y contrasena igual al nombre de usuario -> HTTP 200 | token entregado: True

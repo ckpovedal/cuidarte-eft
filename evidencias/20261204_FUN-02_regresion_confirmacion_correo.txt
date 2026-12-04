@@ -1,0 +1,5 @@
+﻿Fecha: 2026-12-04 13:30 | Regresion del ciclo anterior: el autorregistro no enviaba correo de confirmacion
+Servicios definidos en docker-compose.yml: cuidarteplus-postgres-et, cuidarteplus-backend-et, cuidarteplus-frontend-et
+1) POST /autenticacion/registro (usuario qa_regconf_77386, contrasena que cumple la politica del ERS) -> HTTP 201 | mensaje: Usuario registrado exitosamente
+2) POST /autenticacion/login inmediatamente despues, sin ninguna confirmacion -> HTTP 200 | token entregado: True
+3) Columnas de la tabla usuarios (para buscar un estado de verificacion): id, nombre_usuario, contrasena, correo, created_at

@@ -34,7 +34,8 @@ const vistas = { escritorio: [1366, 768], tablet: [768, 1024], movil: [390, 844]
 const recorridos = { paciente: ["/home", "/mis-resultados"], medico: ["/pacientes", "/examenes"] };
 
 const fecha = new Date().toISOString().slice(0, 10).replaceAll("-", "");
-const dir = `evidencias/${fecha}_CP-09_compatibilidad`;
+// CP09_SALIDA permite guardar en otra carpeta (por ejemplo, para el complemento de tamaño de fuente de CP-12)
+const dir = process.env.CP09_SALIDA || `evidencias/${fecha}_CP-09_compatibilidad`;
 await fs.mkdir(dir, { recursive: true });
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -137,7 +138,16 @@ const inspeccion = `({
   anchoDocumento: document.documentElement.scrollWidth,
   desborde: document.documentElement.scrollWidth > window.innerWidth + 1,
   caracteresVisibles: (document.body.innerText || '').trim().length,
-  titulo: (document.querySelector('h1,h2,h3,h4,h5') || {}).innerText || ''
+  titulo: (document.querySelector('h1,h2,h3,h4,h5') || {}).innerText || '',
+  // Tamaño de fuente del texto visible (ERS 3.1.1: mínimo 12 px)
+  ...(() => { const chicos = []; let min = Infinity;
+    for (const el of document.body.querySelectorAll('*')) {
+      const propio = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!propio || !el.getClientRects().length) continue;
+      const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) continue;
+      const px = parseFloat(cs.fontSize); if (px < min) min = px;
+      if (px < 12 && chicos.length < 5) chicos.push(el.tagName.toLowerCase() + ' ' + px + 'px: ' + el.textContent.trim().slice(0, 40)); }
+    return { fuenteMinimaPx: min === Infinity ? null : min, textosMenoresA12: chicos }; })()
 })`;
 
 // ---------- Ejecución ----------

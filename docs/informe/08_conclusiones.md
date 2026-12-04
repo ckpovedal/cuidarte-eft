@@ -1,25 +1,25 @@
 # 8. Conclusiones sobre calidad, seguridad y cumplimiento normativo
 
 > **Borrador de trabajo (IA, 03-12-2026). Pendiente: revisión de Carlos y de Carla.**
-> Fuentes: registros de ejecución e incidentes (`evidencias/registro_ejecuciones_*.csv` e `incidentes_*.csv`, al 03-12-2026), lista de verificación normativa SEG-25 y el informe del ciclo de pruebas anterior (`referencia_ep3/EP3_Informe_final.pdf`). Los identificadores de incidentes son de trabajo y se reemplazan al consolidar.
+> Fuentes: registros de ejecución e incidentes (`evidencias/registro_ejecuciones_*.csv` e `incidentes_*.csv`, al 04-12-2026), lista de verificación normativa SEG-25 y el informe del ciclo de pruebas anterior (`referencia_ep3/EP3_Informe_final.pdf`). Los identificadores de incidentes son de trabajo y se reemplazan al consolidar.
 
 ## 8.1 Grado de cumplimiento de la versión 2.0
 
-Se ejecutaron **39 de los 40 casos** diseñados, en 45 ejecuciones registradas con su evidencia. **15 casos aprobaron y 24 fallaron**. El único caso sin ejecutar es la prueba de usabilidad con adultos mayores (CP-08), que requiere participantes reales y quedó fuera del alcance acordado. Las fallas originaron **35 incidentes: 1 crítico, 10 altos, 18 medios y 6 bajos**.
+Se ejecutaron **39 de los 40 casos** diseñados, en 49 ejecuciones registradas con su evidencia (incluidos 4 complementos que cerraron puntos sin evaluar). **15 casos aprobaron y 24 fallaron**. El único caso sin ejecutar es la prueba de usabilidad con adultos mayores (CP-08), que requiere participantes reales y quedó fuera del alcance acordado. Las fallas originaron **39 incidentes: 1 crítico, 12 altos, 20 medios y 6 bajos**.
 
 | Característica (ISO/IEC 25010) | Grado de cumplimiento | Evidencia principal |
 |---|---|---|
-| **Seguridad** | **No cumple** | Contraseñas en texto plano (crítico), sin TLS, datos de salud sin cifrar, sin cierre de sesión ni límite de intentos. Sí resiste la inyección SQL, los tokens falsificados y el acceso de un paciente a los datos de otro |
+| **Seguridad** | **No cumple** | Contraseñas en texto plano (crítico), administrador con contraseña igual a su nombre de usuario, API conectada a la BD como superusuario, sin TLS, datos de salud sin cifrar, sin cierre de sesión ni límite de intentos. Sí resiste la inyección SQL, los tokens falsificados y el acceso de un paciente a los datos de otro |
 | **Adecuación funcional** | Parcial | Registro, búsqueda y edición de pacientes y exámenes funcionan, pero la eliminación de exámenes es física, la auditoría omite acciones críticas, solo se aceptan PDF y el paciente no puede abrir el detalle de su examen |
 | **Fiabilidad** | Parcial | El respaldo se restaura completo (SEG-24), pero una solicitud malformada hace caer el backend (5 caídas durante el escaneo activo) |
 | **Eficiencia de desempeño** | No cumple | Estable con 200 usuarios (0 % de errores), pero con un p95 de 1.030 ms frente a 300 ms; en el celular, las páginas con sesión tardan más de 5 s frente a 2 s |
-| **Usabilidad y accesibilidad** | Parcial | Puntajes de accesibilidad entre 93 y 100, pero con contraste insuficiente en los botones principales y mensajes de error genéricos, precisamente donde más afecta a los adultos mayores |
+| **Usabilidad y accesibilidad** | Parcial | Puntajes de accesibilidad entre 93 y 100, pero con contraste insuficiente en los botones principales, textos bajo los 12 px que exige el ERS y mensajes de error genéricos, precisamente donde más afecta a los adultos mayores |
 | **Compatibilidad** | **Cumple** | Login y páginas principales correctos en Chrome, Edge y Firefox, en escritorio, tablet y móvil (45/45). Safari no se probó |
 | **Mantenibilidad** | Parcial | La versión no se construye desde un clon limpio en Windows, el contrato OpenAPI no refleja la API real y hay secretos por defecto en la configuración |
 
 En el plano normativo, la lista de verificación (SEG-25) contrasta 14 exigencias de las leyes 19.628, 21.719, 20.584 y 21.663 con los resultados: **2 se cumplen, 4 se cumplen en parte y 8 no se cumplen**.
 
-**Conclusión general:** la versión 2.0 de Cuidarte+ **no está en condiciones de tratar datos de salud en producción**. El ERS exige "pruebas de penetración sin hallazgos críticos", y el criterio de salida del plan impide recomendar el paso a producción con un incidente crítico abierto. Se mantiene esta recomendación hasta que se corrijan el incidente crítico y los diez altos y se vuelva a ejecutar la batería completa de pruebas.
+**Conclusión general:** la versión 2.0 de Cuidarte+ **no está en condiciones de tratar datos de salud en producción**. El ERS exige "pruebas de penetración sin hallazgos críticos", y el criterio de salida del plan impide recomendar el paso a producción con un incidente crítico abierto. Se mantiene esta recomendación hasta que se corrijan el incidente crítico y los doce altos y se vuelva a ejecutar la batería completa de pruebas.
 
 ## 8.2 La calidad: funcionar no es lo mismo que cumplir
 
@@ -39,9 +39,10 @@ Sin embargo, la seguridad de un sistema la define su eslabón más débil, y en 
 
 - Las contraseñas se guardan en **texto plano**. Un respaldo filtrado o un acceso indebido a la base de datos entregaría directamente las credenciales de todos los usuarios.
 - Las credenciales, los tokens y los datos clínicos viajan **sin cifrar** (solo HTTP), y los datos de salud se guardan **sin cifrar**.
+- Los usuarios iniciales, **incluido el administrador, entran con la contraseña igual a su nombre de usuario**, y la API se conecta a la base de datos como **superusuario**: una sola falla daría control total de los datos.
 - No hay cierre de sesión ni límite de intentos, por lo que una contraseña débil o un token robado dan acceso prolongado.
 
-**Comparación con la versión anterior.** CreaLab informó que la versión 2.0 corrigió vulnerabilidades de la versión anterior. Las pruebas confirman una corrección: editar un examen ya no borra la nota clínica. Pero también muestran que **se perdieron controles que la versión anterior sí tenía**: el hash bcrypt de las contraseñas, la publicación por HTTPS y el cifrado de la nota clínica. Esto explica que el inicio de sesión hoy responda en 18 ms frente a los 252 a 388 ms del ciclo anterior: no es una mejora de rendimiento, sino la ausencia del hash. Es la razón por la que cada versión debe volver a pasar por **todos** los controles, y no solo por los relacionados con lo que cambió.
+**Comparación con la versión anterior.** CreaLab informó que la versión 2.0 corrigió vulnerabilidades de la versión anterior. Las pruebas confirman una corrección: editar un examen ya no borra la nota clínica. Pero también muestran que **se perdieron controles que la versión anterior sí tenía**: el hash bcrypt de las contraseñas, la publicación por HTTPS, el cifrado de la nota clínica y un rol de base de datos con permisos mínimos. Esto explica que el inicio de sesión hoy responda en 18 ms frente a los 252 a 388 ms del ciclo anterior: no es una mejora de rendimiento, sino la ausencia del hash. Es la razón por la que cada versión debe volver a pasar por **todos** los controles, y no solo por los relacionados con lo que cambió.
 
 ## 8.4 El cumplimiento normativo como parte del proceso de desarrollo
 

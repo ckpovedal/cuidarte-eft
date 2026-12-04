@@ -31,22 +31,25 @@ Actualizar la columna **Estado** al cerrar cada tarea: Pendiente / En curso / He
 | ID | Tarea | Casos | Herramienta | Responsable | Estado | Entregable |
 |---|---|---|---|---|---|---|
 | T1 | Levantar la aplicación | — | Docker Compose | Carla | Hecho 01-12 | — |
-| T2 | Ejecución de casos de Carla (preparación de datos → SEG → FUN → CP) | FUN-01 a 08; SEG-01 a 21, 23 a 25; CP-01, CP-11 | Scripts de API, curl, psql, navegador | Carla | En curso (SEG-19 = EJ-001; FUN-02 aprobado = EJ-002; sigue FUN-03) | Filas EJ/INC + evidencias |
-| T3 | Clasificación de requerimientos | — | — | Carla | Borrador, en revisión | `docs/informe/02_clasificacion_requerimientos.md` |
-| T4 | Ajustes del plan de pruebas | — | — | Carla | Borrador, en revisión | `docs/informe/03_plan_pruebas.md` |
-| T5 | Diseño de casos (40: se agregaron FUN-08 y SEG-25) | — | — | Carla | Aprobado 01-12 | `docs/informe/04_diseno_casos.md` |
+| T2 | Ejecución de casos de Carla (preparación de datos → SEG → FUN → CP) | FUN-01 a 08; SEG-01 a 21, 23 a 25; CP-01, CP-10, CP-11 | Scripts de API, curl, psql, navegador | Carla | **Hecho 03-12** (EJ-001, 002, 006, 007 y EJ-CP-008 a 041) | `evidencias/registro_ejecuciones_carla.csv` |
+| T3 | Clasificación de requerimientos | — | — | Carla | Aprobado por Carla 03-12; **pendiente revisión de Carlos** | `docs/informe/02_clasificacion_requerimientos.md` |
+| T4 | Ajustes del plan de pruebas | — | — | Carla | Aprobado por Carla 03-12; **pendiente revisión de Carlos** | `docs/informe/03_plan_pruebas.md` |
+| T5 | Diseño de casos (40: se agregaron FUN-08 y SEG-25) | — | — | Carla | Aprobado por Carla 03-12; **pendiente revisión de Carlos** | `docs/informe/04_diseno_casos.md` |
 | T6 | Análisis estático y de dependencias | SEG-22 | `npm audit`, Semgrep | Carlos | **Hecho 01-12** (EJ-003 a 005; INC-02 a 04) | `evidencias/20261201_SEG-22_*` |
-| T7 | Autorización/API (adaptar scripts de la EP3 a rutas sin `/api`) | SEG-01 a 11, 16, 21; CP-01 | `node:test` + fetch | Carla | Script listo, sin ejecutar (requiere FUN-05 y 06) | `qa/api-autorizacion.test.mjs` |
+| T7 | Autorización/API (script adaptado a rutas sin `/api`) | SEG-01 a 11, 16, 21; CP-01 | `node:test` + fetch | Carla (ejecuta) / Carlos (script) | **Hecho 02-12** (EJ-CP-010 a 023: 9 de 14 aprobados) | `qa/api-autorizacion.test.mjs`, `evidencias/20261202_T7_api_autorizacion.json` |
 | T8a | Carga CRUD con 200 usuarios | CP-07 | k6 (adaptar `referencia_ep3/tests/cp07-crud-load.k6.js`) | Carlos | **Hecho 03-12: Fallido** (EJ-CG-006 y 007; INC-CG-05 y 06) | `qa/cp07-crud-load.k6.js`, `evidencias/20261203_CP-07_*` |
 | T8b | Carga móvil, accesibilidad, responsividad | CP-12 | Lighthouse | Carlos | **Hecho 03-12: Fallido** (EJ-CG-008; INC-CG-07 y 08) | `evidencias/20261203_CP-12_lighthouse/` |
-| T8c | Compatibilidad de navegadores | CP-09 | Chrome y Firefox | Carlos | **Hecho 03-12: Aprobado** (EJ-CG-009; Chrome, Edge y Firefox) | `evidencias/20261203_CP-09_compatibilidad/` |
-| T9 | ZAP pasivo y activo; regresión de la EP3 | SEG-13, 14 | OWASP ZAP (Docker) | Carla | Comandos listos, sin ejecutar | `qa/T7_T9_comandos.md` |
-| T10 | Propuesta de mejora, plan de mantenimiento y conclusiones | — | Base de la EP3 | Carlos | En curso: borrador de 07 listo (01-12); faltan resultados y 08 | `docs/informe/07_mejora_mantenimiento.md`, `08_*.md` |
-| — | Introducción y contexto (apartado 1) | — | ERS v2.0 | Carlos | Borrador 01-12, en revisión | `docs/informe/01_introduccion.md` |
-| T11 | Armar el informe (Word → PDF) | — | — | Carla | Pendiente | `ET_SECCION_GRUPO_X.pdf` |
+| T8c | Compatibilidad de navegadores | CP-09 | Chrome, Edge y Firefox | Carlos | **Hecho 03-12: Aprobado** (EJ-CG-009, 45/45) | `evidencias/20261203_CP-09_compatibilidad/` |
+| T8d | Complementos para cerrar puntos no evaluados | FUN-02, SEG-19 y CP-12 (complementos) | API, Docker, psql, navegadores | Carlos | **Hecho 04-12: 4 Fallidos** (EJ-CG-010 a 013; INC-CG-09 a 12: correo sin confirmar, BD como superusuario, `admin`/`admin` y texto bajo 12 px) | `evidencias/20261204_*` |
+| T9 | ZAP pasivo y activo; regresión del ciclo anterior | SEG-13, 14 | OWASP ZAP (Docker) | Carla | **Hecho 03-12: Fallido** (EJ-CP-038 a 040; 5 caídas del backend, INC-CP-31) | `evidencias/20261203_SEG-1[34]_zap/` |
+| T10 | Propuesta de mejora, plan de mantenimiento y conclusiones | — | Base del ciclo anterior | Carlos | **Borradores completos** 03-12 (apartados 7 y 8; 7 actualizado al 04-12 con 39 incidentes); pendiente revisión de Carla | `docs/informe/07_mejora_mantenimiento.md`, `08_conclusiones.md` |
+| T13 | Introducción y contexto (apartado 1) | — | ERS v2.0 | Carlos | Aprobado por Carla 03-12; **pendiente revisión de Carlos** | `docs/informe/01_introduccion.md` |
+| T11 | Armar el informe (Word → PDF) | — | — | Carla | En curso: **borradores de los apartados 5, 6 y 9 listos** (03-12 y 04-12); falta consolidar registros, gráficos e imágenes de diagramas, y el Word | `ET_SECCION_GRUPO_X.pdf` |
 | T12 | Presentación y guiones individuales | — | — | Ambos | Pendiente | Diapositivas + guiones |
 
 ## 3. Cronograma (según `03_plan_pruebas.md` §3.9)
+
+> **Estado al 04-12:** las pruebas terminaron un día antes de lo previsto (39 de 40 casos y 4 complementos). Queda: revisión cruzada de los apartados 1 a 9, consolidación de registros, gráficos, Word y presentación.
 
 | Día | Carla | Carlos | Criterio de "hecho" |
 |---|---|---|---|
@@ -77,4 +80,4 @@ Actualizar la columna **Estado** al cerrar cada tarea: Pendiente / En curso / He
 - **Carlos:**
   - **Enfoques de seguridad (IE9):** SAST (Semgrep, caja blanca), SCA (`npm audit`, dependencias con CVE) y DAST (ZAP). Qué encuentra cada uno y qué no, con un ejemplo real de los resultados.
   - **Pruebas no funcionales (IE5):** propósito y contexto de cada una. Ejemplo: los adultos mayores entran desde el celular, por eso Lighthouse con un umbral de 2 s.
-  - **Mantenimiento (IE11):** controles automatizados en el pipeline (diagrama de 10 controles de la EP3) y cómo mantienen el cumplimiento de la Ley 21.719, que entra en vigencia el 15-10-2027 (Ley 21.855).
+  - **Mantenimiento (IE11):** controles automatizados en el pipeline (diagrama de 11 controles del apartado 7.3) y cómo mantienen el cumplimiento de la Ley 21.719, que entra en vigencia el 15-10-2027 (Ley 21.855).

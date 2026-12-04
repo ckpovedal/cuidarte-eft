@@ -376,3 +376,22 @@ Formato de cada entrada:
 - Los identificadores siguen siendo de trabajo; al consolidar hay que reemplazarlos en los apartados 5, 6, 7 y 8.
 
 **Próximo paso:** revisión de los apartados 1 a 9 por ambos; consolidar los registros; generar los gráficos de §6.1; armar el Word (sábado 5-12).
+
+---
+
+## 2026-12-04 — Complementos: regresiones pendientes, P14 y tamaño de fuente (Carlos)
+**Tareas:** T8d; actualización de los apartados 5 a 9 y del programa
+
+**Hecho:**
+- **EJ-CG-010, regresión "autorregistro sin correo de confirmación" → INC-CG-09 (Medio).** El registro da 201 y el login 200 de inmediato. No hay estado de verificación ni servicio de correo. **Persiste.**
+- **EJ-CG-011, regresión "privilegios de BD compartidos" → INC-CG-10 (Alto).** La API se conecta como `postgres`, superusuario y dueño de las 8 tablas, y es el único rol con login. **Empeoró** respecto del ciclo anterior.
+- **EJ-CG-012, hipótesis P14 → INC-CG-11 (Alto).** `admin`, `medico` y `paciente` entran con la contraseña igual al nombre de usuario. **Sería Crítico si el dump se usa en producción; decidir con Carla.**
+- **EJ-CG-013, tamaño de fuente (complemento de CP-12) → INC-CG-12 (Medio).** Solo `/login` cumple los 12 px. El menú y los botones miden 11,4 px, la etiqueta de rol 11 px y los contadores 10,5 px, igual en Chrome, Edge y Firefox. Se agregó la medición a `qa/cp09-compatibilidad.mjs`, con la variable `CP09_SALIDA` para no sobrescribir la evidencia de CP-09.
+- Se registraron como **complementos** de FUN-02, SEG-19 y CP-12: no cambian el estado de los casos diseñados (siguen 15 aprobados y 24 fallidos).
+- **Total actualizado:** 49 ejecuciones y **39 incidentes** (1 crítico, 12 altos, 20 medios y 6 bajos). Se actualizaron los apartados 5, 6 (incluida la comparación con el ciclo anterior: 2 corregidos, 6 empeoraron, 2 persisten y 1 aprobado por la razón equivocada), 7, 8 y 9, `PROGRAMA.md` y el tablero.
+
+**Problemas / decisiones:**
+- Los errores de JavaScript de esta corrida no son defectos de la app: una consulta interrumpida por la propia prueba en Edge, y la fuente Rubik que no se pudo descargar de `fonts.gstatic.com` en Firefox. Lo segundo se anota como observación: la app depende de un servicio externo para su tipografía.
+- Error propio corregido: al insertar las filas nuevas en el apartado 7, dos quedaron pegadas a la fila siguiente; se separaron y se verificó la cuenta de filas.
+
+**Próximo paso:** revisión cruzada de los apartados 1 a 9; Carla debe actualizar la fila de la Ley 20.422 en SEG-25 con CP-12 e INC-CG-12; consolidar los registros y armar el Word.

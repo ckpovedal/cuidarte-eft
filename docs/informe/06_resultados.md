@@ -12,8 +12,8 @@
 | Aprobados | 15 |
 | Fallidos | 24 |
 | Sin ejecutar | 1 (CP-08, usabilidad con adultos mayores; fuera de alcance) |
-| Ejecuciones registradas | 45, cada una con su evidencia |
-| Incidentes | 35: **1 crítico**, 10 altos, 18 medios y 6 bajos, todos abiertos |
+| Ejecuciones registradas | 49, cada una con su evidencia (incluye 4 complementos del 04-12) |
+| Incidentes | 39: **1 crítico**, 12 altos, 20 medios y 6 bajos, todos abiertos |
 
 **Resultados por tipo de prueba:**
 
@@ -48,14 +48,16 @@
 
 ### Configuración y análisis dinámico (OWASP ZAP)
 
-- **Configuración (SEG-19):** los tres servicios, incluida la BD, se publican en todas las interfaces de red (INC-01), y el `docker-compose.yml` trae valores por defecto conocidos para el secreto JWT y la contraseña de la BD (INC-CP-30).
+- **Configuración (SEG-19):** los tres servicios, incluida la BD, se publican en todas las interfaces de red (INC-01), y el `docker-compose.yml` trae valores por defecto conocidos para el secreto JWT y la contraseña de la BD (INC-CP-30). Además:
+  - La API se conecta a la BD como **`postgres`, superusuario**, dueño de todas las tablas y único rol con login (INC-CG-10). Cualquier inyección o secreto filtrado daría control total del servidor de BD.
+  - Los usuarios semilla del dump, **incluido `admin`, entran con la contraseña igual a su nombre de usuario**, y toda instalación hecha desde el `docker-compose.yml` los crea (INC-CG-11).
 - **ZAP pasivo (SEG-13):** 0 alertas altas. Frontend: 3 medias (sin CSP, sin protección contra *clickjacking*, sin SRI). API: 2 medias (CORS abierto a cualquier origen, CSP sin directiva de respaldo). Confirma con otra herramienta lo detectado con curl en SEG-18 (INC-CP-23).
 - **ZAP activo autenticado (SEG-14):** 0 alertas altas y 116 reglas aprobadas: no prosperaron la inyección SQL, XSS, inyección de comandos, *path traversal* ni XXE. Pero **el backend se cayó 5 veces** ante una solicitud *multipart* incompleta en la subida de documentos (INC-CP-31). Una segunda corrida sin esa operación cubrió 62 endpoints sin caídas y registró 6 errores 500.
 
 ### Funcionalidad
 
 - **Pacientes (FUN-02, FUN-03):**
-  - El autorregistro crea la cuenta con rol paciente.
+  - El autorregistro crea la cuenta con rol paciente, pero **no exige confirmar el correo**: la cuenta entra de inmediato (INC-CG-09).
   - Se aceptó un RUT con dígito verificador inválido (INC-05).
   - La edición falla con dos campos opcionales vacíos (INC-06).
   - La fecha de nacimiento se muestra con un día menos (INC-08).
@@ -81,6 +83,7 @@
 | CP-07 Carga con 200 usuarios | p95 < 300 ms; error < 1 % | 90.148 solicitudes con **0 % de errores**, pero p95 de **1.030 ms**. No cumplen: listado de pacientes 1.143 ms, exámenes del paciente 1.064 ms, alta 1.346 ms y consulta 425 ms (INC-CG-06) | Fallido |
 | CP-12 Carga en móvil | < 2 s | Login 1,40 s y lista de pacientes 1,38 s cumplen; inicio del paciente 5,32 s, Mis resultados 5,33 s y Exámenes 5,54 s no cumplen (INC-CG-07) | Fallido |
 | CP-12 Accesibilidad | Contraste y controles adecuados | Puntajes de 93 a 100, pero contraste insuficiente en 9 de 10 páginas (3,48:1 y 3,98:1 frente a 4,5:1) y 2 controles táctiles pequeños (INC-CG-08) | Fallido |
+| CP-12 Tamaño de fuente (complemento) | ≥ 12 px | Solo el login cumple. En las demás páginas, menú y botones con 11,4 px, etiqueta de rol con 11 px y contadores con 10,5 px, igual en Chrome, Edge y Firefox (INC-CG-12) | Fallido |
 | CP-09 Compatibilidad | Chrome, Firefox, Safari y Edge; responsivo | 45/45 combinaciones correctas en Chrome, Edge y Firefox, en escritorio, tablet y móvil. Safari no probado | Aprobado |
 
 ### Cumplimiento normativo (SEG-25)
@@ -89,9 +92,9 @@ De 14 exigencias de las leyes 19.628, 21.719, 20.584 y 21.663 contrastadas con l
 
 ## 6.3 Análisis de hallazgos
 
-Los 35 incidentes no son independientes. Al agruparlos aparecen cinco causas comunes, que orientan la hoja de ruta del apartado 7:
+Los 39 incidentes no son independientes. Al agruparlos aparecen cinco causas comunes, que orientan la hoja de ruta del apartado 7:
 
-1. **Faltan controles de seguridad transversales.** Hash de contraseñas, política de contraseñas, TLS, cabeceras de seguridad, límite de intentos, cierre de sesión y cifrado de datos son controles que se aplican una vez para todo el sistema. Su ausencia explica el incidente crítico (INC-CP-20) y 5 de los 10 altos (INC-CP-16, 17, 21, 22 y 24). Son también los que más impacto tienen frente a la Ley 19.628.
+1. **Faltan controles de seguridad transversales.** Hash y política de contraseñas, credenciales iniciales seguras, TLS, cabeceras de seguridad, límite de intentos, cierre de sesión, cifrado de datos y mínimo privilegio en la BD son controles que se aplican una vez para todo el sistema. Su ausencia explica el incidente crítico (INC-CP-20) y 7 de los 12 altos (INC-CP-16, 17, 21, 22 y 24, INC-CG-10 e INC-CG-11). Son también los que más impacto tienen frente a la Ley 19.628.
 2. **No hay un manejo común de errores.** Los errores 500 ante entradas malformadas, los mensajes internos de PostgreSQL enviados al cliente y la caída del backend por una solicitud *multipart* incompleta (INC-CP-14, 15, 18 y 31) muestran que cada ruta maneja, o no maneja, sus propias excepciones. Un middleware de errores común corregiría varios incidentes a la vez.
 3. **Hay distancia entre el ERS y la implementación.** La eliminación lógica, los formatos de documento permitidos, el cierre de sesión, el almacenamiento interno de documentos y la eliminación por el médico están en el ERS pero no en la versión entregada (INC-10, CP-11, CP-16, CP-12 e INC-09). Esto sugiere que los criterios de aceptación del ERS no se verificaron antes de la entrega.
 4. **El rendimiento no se diseñó para la concurrencia ni para el celular.** El sistema es estable (0 % de errores con 200 usuarios), pero los listados sin paginación y un único paquete de JavaScript de 499 KB lo vuelven lento justamente en los escenarios del ERS: muchos usuarios a la vez y pacientes desde el celular.
@@ -114,7 +117,8 @@ CreaLab informó que la versión 2.0 corrige vulnerabilidades de la versión ant
 | RUT, nombre y correo sin cifrar (la nota clínica sí estaba cifrada) | Ningún dato sensible está cifrado, incluidos los datos de salud y los documentos (SEG-20) | **Empeoró** |
 | La validación no distinguía DOC de PPT | Ahora solo se aceptan PDF (FUN-06) | Persiste, con otro alcance |
 | Entradas malformadas producían error 500, sin fuga de información | Error 500 con mensajes internos de la BD y caída del backend (SEG-14 y 21) | **Empeoró** |
-| El autorregistro no enviaba correo de confirmación; privilegios de BD compartidos | No se evaluaron en esta iteración | No evaluado |
+| El autorregistro no enviaba correo de confirmación | La cuenta sigue quedando activa sin confirmar el correo, y no hay servicio de correo (complemento de FUN-02) | Persiste |
+| Privilegios de BD compartidos (en QA ya se usaba un rol de aplicación sin DDL) | La API se conecta como `postgres`, superusuario y dueño de todas las tablas (complemento de SEG-19) | **Empeoró** |
 
 **Resultados de las herramientas en ambos ciclos:**
 
@@ -125,7 +129,7 @@ CreaLab informó que la versión 2.0 corrige vulnerabilidades de la versión ant
 | ZAP activo | 0 altas, 1 media, 2 bajas, sin caídas | 0 altas, 1 media, 4 bajas, **5 caídas del backend** |
 | Carga con 200 usuarios | p95 de 12,5 ms, 0 % de errores | p95 de 1.030 ms, 0 % de errores |
 
-**Conclusión de la comparación:** la versión 2.0 corrigió dos defectos funcionales, pero **perdió controles de seguridad que la versión anterior tenía**: el hash bcrypt de las contraseñas, la publicación por HTTPS, el cifrado de la nota clínica y la CSP. Por eso cada nueva versión debe volver a pasar por todos los controles del plan, y no solo por los relacionados con lo que cambió.
+**Conclusión de la comparación:** la versión 2.0 corrigió dos defectos funcionales, pero **perdió controles de seguridad que la versión anterior tenía**: el hash bcrypt de las contraseñas, la publicación por HTTPS, el cifrado de la nota clínica, la CSP y el rol de BD con permisos mínimos. De los 11 incidentes del ciclo anterior que se volvieron a probar, 2 se corrigieron, 6 empeoraron, 2 persisten y 1 aprueba por una razón equivocada. Por eso cada nueva versión debe volver a pasar por todos los controles del plan, y no solo por los relacionados con lo que cambió.
 
 ## 6.5 Evidencias y capturas
 

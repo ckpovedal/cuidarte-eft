@@ -1,12 +1,12 @@
 # 7. Propuesta de mejora y plan de mantenimiento
 
-> **Borrador de trabajo (IA, 01-12-2026). Carla revisó y aprobó el 03-12-2026 lo redactado hasta ese momento. El 03-12-2026 se completó la §7.1 con los 35 incidentes registrados y se llenaron las marcas `[COMPLETAR]` (§7.2.5 y §7.3). Pendiente: revisión de Carlos y de Carla de lo agregado.**
+> **Borrador de trabajo (IA, 01-12-2026). Carla revisó y aprobó el 03-12-2026 lo redactado hasta ese momento. El 03-12-2026 se completó la §7.1 con los incidentes registrados (39 al 04-12-2026, tras los complementos de ese día) y se llenaron las marcas `[COMPLETAR]` (§7.2.5 y §7.3). Pendiente: revisión de Carlos y de Carla de lo agregado.**
 > Base: plan de mantenimiento y Figura 1 del ciclo de pruebas anterior (`referencia_ep3/EP3_Informe_final.pdf`, §3.5 y cap. 7), actualizados con las herramientas de la versión 2.0 y los resultados registrados.
 > **Regla:** solo se citan incidentes que figuran en `evidencias/incidentes_<persona>.csv`. Los identificadores son **de trabajo** (INC-CP-…, INC-CG-…, INC-01 a 10); al consolidar con `qa/consolidar_registros.py` se renumeran por severidad y se reemplazan aquí usando la columna "ID de trabajo".
 
 ## 7.1 Propuesta de mejora
 
-La versión 2.0 registra **35 incidentes**: **1 crítico, 10 altos, 18 medios y 6 bajos**. El incidente crítico y los altos impiden recomendar el paso a producción, según el criterio de salida del plan (apartado 3) y el ERS ("pruebas de penetración sin hallazgos críticos"). Cada corrección debe validarse con la prueba de regresión indicada y volver a pasar por los controles de la sección 7.3 antes de considerarse cerrada.
+La versión 2.0 registra **39 incidentes**: **1 crítico, 12 altos, 20 medios y 6 bajos**. El incidente crítico y los altos impiden recomendar el paso a producción, según el criterio de salida del plan (apartado 3) y el ERS ("pruebas de penetración sin hallazgos críticos"). Cada corrección debe validarse con la prueba de regresión indicada y volver a pasar por los controles de la sección 7.3 antes de considerarse cerrada.
 
 ### 7.1.1 Hoja de ruta: cuatro frentes de corrección
 
@@ -14,10 +14,10 @@ Los incidentes comparten causas. Por eso se agrupan en frentes que pueden correg
 
 | Orden | Frente | Incidentes | Por qué va en este orden |
 |---|---|---|---|
-| 1 | **Credenciales y sesión** | INC-CP-20 (+ INC-04), INC-CP-16, INC-CP-17, INC-CP-21, INC-02 | Con contraseñas en texto plano, sin límite de intentos y sin cierre de sesión, cualquier otra protección se puede eludir suplantando a un usuario. Es la única categoría con un incidente crítico |
-| 2 | **Protección de los datos en tránsito, en reposo y en la configuración** | INC-CP-22, INC-CP-24, INC-01, INC-CP-30, INC-CP-23, INC-CP-14, INC-CP-19 | Los datos de salud viajan y se guardan sin cifrar, y el despliegue expone la BD y usa secretos por defecto. Es la brecha principal frente a la Ley 19.628 y, desde el 15-10-2027, frente a la Ley 21.719 |
+| 1 | **Credenciales y sesión** | INC-CP-20 (+ INC-04), INC-CG-11, INC-CP-16, INC-CP-17, INC-CP-21, INC-CG-09, INC-02 | Con contraseñas en texto plano, un administrador con contraseña igual a su nombre de usuario, sin límite de intentos y sin cierre de sesión, cualquier otra protección se puede eludir suplantando a un usuario. Es la única categoría con un incidente crítico |
+| 2 | **Protección de los datos en tránsito, en reposo y en la configuración** | INC-CP-22, INC-CP-24, INC-CG-10, INC-01, INC-CP-30, INC-CP-23, INC-CP-14, INC-CP-19 | Los datos de salud viajan y se guardan sin cifrar, la API usa a la BD como superusuario, y el despliegue expone la BD y usa secretos por defecto. Es la brecha principal frente a la Ley 19.628 y, desde el 15-10-2027, frente a la Ley 21.719 |
 | 3 | **Integridad y trazabilidad de la ficha clínica** | INC-10, INC-CP-27, INC-CP-28, INC-CP-31, INC-CP-15, INC-CP-13, INC-05, INC-08 | Borrado físico de exámenes, auditoría incompleta y caídas del backend afectan la ficha íntegra que exige la Ley 20.584 y la trazabilidad que exige la Ley 21.663 |
-| 4 | **Funcionalidad, rendimiento, accesibilidad y mantenibilidad** | INC-CG-06, INC-CG-07, INC-CG-08, INC-03, INC-06, INC-09, INC-CP-11, INC-CP-12, INC-CP-18, INC-07, INC-CP-25, INC-CP-26, INC-CP-29, INC-CG-05 | No exponen datos, pero afectan a los usuarios (sobre todo a los adultos mayores que usan el celular) y al costo de los cambios futuros |
+| 4 | **Funcionalidad, rendimiento, accesibilidad y mantenibilidad** | INC-CG-06, INC-CG-07, INC-CG-08, INC-CG-12, INC-03, INC-06, INC-09, INC-CP-11, INC-CP-12, INC-CP-18, INC-07, INC-CP-25, INC-CP-26, INC-CP-29, INC-CG-05 | No exponen datos, pero afectan a los usuarios (sobre todo a los adultos mayores que usan el celular) y al costo de los cambios futuros |
 
 **Efecto cruzado a considerar:** hoy el login responde en 18 ms (CP-01, p95) **porque no aplica hash a la contraseña**. Al corregir INC-CP-20 con bcrypt, el login será más lento por diseño. Por eso CP-01 debe repetirse después de esa corrección: si supera los 300 ms, se ajusta el coste de bcrypt dentro de los márgenes seguros o se acuerda con CreaLab un umbral específico para el login, pero no se renuncia al hash.
 
@@ -26,6 +26,8 @@ Los incidentes comparten causas. Por eso se agrupan en frentes que pueden correg
 | Incidente | Severidad | Propuesta de remediación | Prueba de regresión | Fundamento |
 |---|---|---|---|---|
 | **INC-CP-20** Contraseñas guardadas en texto plano (usuarios semilla y nuevos). **INC-04** es la misma falla vista desde el código: el login compara con `!==` | **Crítico** | Aplicar bcrypt (coste ≥ 10) al registrar y al cambiar la contraseña, verificar con `bcrypt.compare` (comparación en tiempo constante), migrar las contraseñas existentes y forzar su cambio | SEG-15: todas las contraseñas con formato `$2b$` y 60 caracteres; Semgrep sin `node_timing_attack`; **repetir CP-01** | NFR-SEG-2 y restricción bcrypt del ERS; Ley 19.628 (deber de cuidado); OWASP A04 y A07 |
+| **INC-CG-11** Los usuarios semilla, incluido `admin`, tienen como contraseña su nombre de usuario, y toda instalación desde el `docker-compose.yml` los crea | Alto (Crítico si el dump se usa en producción) | Quitar los usuarios semilla del dump de producción o crearlos con contraseñas aleatorias y cambio obligatorio al primer ingreso; dejar los datos de prueba en un script solo para QA | Complemento de SEG-19: ningún usuario inicial entra con credenciales triviales | NFR-SEG-2; OWASP A07 (credenciales por defecto); Ley 19.628 |
+| **INC-CG-10** La API se conecta a la BD como `postgres`, superusuario y dueño de todas las tablas | Alto | Crear un rol de aplicación sin superusuario ni DDL, con permisos solo sobre sus tablas y sin UPDATE ni DELETE sobre la auditoría; versionar su creación | Complemento de SEG-19: el rol de la API no es superusuario y no puede ejecutar DDL | ISO/IEC 27001 A.8.2; OWASP A02; Ley 19.628 |
 | **INC-CP-16** No existe cierre de sesión ni revocación de tokens (`POST /autenticacion/logout` → 404) | Alto | Implementar el cierre de sesión con revocación (lista de revocación o versión de sesión en la BD), tokens de acceso de corta vigencia y *refresh token* | SEG-06: tras cerrar sesión, el token responde 401 | RF-1.2; NFR-SEG-9; OWASP A07 |
 | **INC-CP-17** El registro acepta contraseñas que no cumplen la política (cortas o sin complejidad) | Alto | Validar en el backend el largo mínimo configurable (12 por defecto) y la complejidad, con el mismo mensaje en el frontend | SEG-16: ambas contraseñas débiles → 400 | Restricción del ERS; RF-2.1; OWASP A07 |
 | **INC-CP-21** El login no limita los intentos fallidos (15 intentos sin bloqueo) | Alto | Limitar intentos por cuenta y por IP (bloqueo temporal o espera progresiva tras 5 fallos) y registrar los fallos en la auditoría | SEG-17: respuesta 429 o bloqueo tras N intentos | RF-1.1; OWASP A07; Ley 19.628 |
@@ -58,6 +60,8 @@ Los incidentes comparten causas. Por eso se agrupan en frentes que pueden correg
 | **INC-CP-11** Solo se aceptan PDF; el ERS permite también DOC, PPT, JPG y PNG | Aceptar los formatos del ERS validando el tipo real del archivo y responder 400 con un mensaje claro | FUN-06 |
 | **INC-CP-12** Los documentos se guardan dentro de la BD y no en un almacenamiento interno referenciado | Guardar los archivos fuera del directorio público y registrar en la BD la ruta, el tipo, el tamaño y un hash de integridad, o formalizar el cambio en el ERS | FUN-06; SEG-12 |
 | **INC-CP-18** El administrador no puede eliminar usuarios (500 con detalle interno) | Corregir la eliminación considerando roles, pacientes y auditoría | FUN-04 |
+| **INC-CG-09** El autorregistro no exige confirmar el correo: la cuenta queda activa de inmediato | Estado de verificación y enlace de confirmación de un solo uso y con vencimiento; sin acceso hasta confirmar | Complemento de FUN-02 |
+| **INC-CG-12** Textos bajo los 12 px del ERS (menú, botones, etiquetas y contadores entre 10,5 y 11,4 px) | Tamaño base del tema que garantice al menos 12 px (idealmente 14 a 16 px para adultos mayores) | Complemento de CP-12 |
 | INC-04 | Se corrige junto con INC-CP-20 (ver §7.1.2) | SEG-15; SEG-22 |
 
 ### 7.1.4 Incidentes bajos (según disponibilidad)
@@ -112,8 +116,8 @@ Para que la severidad se traduzca en acción, cada nivel tiene un plazo máximo 
 | Severidad | Criterio (escala del apartado 2) | Plazo máximo | ¿Bloquea el paso a producción? | Incidentes en la versión 2.0 |
 |---|---|---|---|---|
 | Crítico | Expone datos de salud o credenciales sin control | Inmediato (antes de 72 h) | Sí | 1 |
-| Alto | Compromete la autenticación, la autorización o la integridad clínica | Antes de la siguiente versión | Sí | 10 |
-| Medio | Afecta el desempeño, la usabilidad o una función secundaria | Próxima iteración planificada | No, con riesgo aceptado y registrado | 18 |
+| Alto | Compromete la autenticación, la autorización o la integridad clínica | Antes de la siguiente versión | Sí | 12 |
+| Medio | Afecta el desempeño, la usabilidad o una función secundaria | Próxima iteración planificada | No, con riesgo aceptado y registrado | 20 |
 | Bajo | Compatibilidad u operación, sin impacto en datos | Según disponibilidad | No | 6 |
 
 ### 7.2.5 Análisis: cómo el plan sostiene la calidad, la seguridad y el cumplimiento
@@ -132,7 +136,7 @@ Para que la severidad se traduzca en acción, cada nivel tiene un plazo máximo 
 | La configuración entregada trae valores por defecto (`JWT_SECRET` y contraseña de la BD en `docker-compose.yml`, INC-CP-30) | Un despliegue sin `.env` queda con secretos conocidos | Hacer que el despliegue falle si faltan los secretos, en vez de usar valores por defecto |
 | Las pruebas de carga y de rendimiento web se ejecutaron en el mismo equipo que la aplicación | Los tiempos medidos pueden diferir de los de producción | Repetir CP-07 y CP-12 en un ambiente de QA dedicado antes de cada versión mayor |
 | Las pruebas con adultos mayores (CP-08) requieren participantes reales, y Safari requiere un equipo con macOS | La accesibilidad automática no reemplaza la prueba con usuarios, y la compatibilidad no cubre el motor de Safari | Planificar la prueba con usuarios una vez al año, con consentimiento informado, y agregar Safari a la matriz cuando se disponga del equipo |
-| Lighthouse 13 ya no evalúa el tamaño mínimo de fuente (12 px del ERS) | Ese criterio queda fuera del control automático | Verificarlo en la revisión manual de accesibilidad o con una regla propia en la prueba de navegador |
+| Lighthouse 13 ya no evalúa el tamaño mínimo de fuente (12 px del ERS) | Ese criterio quedaría fuera del control automático | Se cubrió con una medición propia en la prueba de navegador (complemento de CP-12, INC-CG-12); mantenerla en el pipeline |
 | Las reglas de Semgrep no detectan problemas de diseño (por ejemplo, la verificación del JWT repetida en cada ruta) | Parte de la mantenibilidad queda fuera del control automático | Revisión de código por pares en cada cambio de autenticación |
 
 ## 7.3 Integración de controles de seguridad automatizados
@@ -167,11 +171,11 @@ flowchart TB
 | 1 · Código y secretos | Que las credenciales no se filtren y que el ambiente se pueda reconstruir | `.gitignore`, `.env.example`, Docker Compose | **Bloquearía:** la versión no se construye desde un clon limpio en Windows (INC-CG-05) |
 | 2 · SCA | Que no se despliegan dependencias con vulnerabilidades conocidas | `npm audit` | **Bloquearía:** INC-02 (backend, 1 crítica y 4 altas) e INC-03 (frontend, 6 altas) |
 | 3 · SAST | Detectar lógica insegura antes de ejecutar | Semgrep 1.186.0 | **Bloquearía:** INC-04 (comparación de contraseñas, confirmada como texto plano en INC-CP-20); 1 falso positivo descartado |
-| 4 · Configuración | Despliegue sin secretos por defecto, servicios no expuestos y TLS activo | docker CLI, curl | **Bloquearía:** sin TLS (INC-CP-22), sin cabeceras y CORS abierto (INC-CP-23), puertos expuestos (INC-01) y secretos por defecto (INC-CP-30) |
+| 4 · Configuración | Despliegue sin secretos por defecto, servicios no expuestos y TLS activo | docker CLI, curl | **Bloquearía:** sin TLS (INC-CP-22), sin cabeceras y CORS abierto (INC-CP-23), puertos expuestos (INC-01), secretos y usuarios semilla por defecto (INC-CP-30, INC-CG-11) y API conectada como superusuario de la BD (INC-CG-10) |
 | 5 · Ambiente aislado | Que las pruebas no expongan datos reales | Docker Compose local, datos ficticios | Aplicado en todas las pruebas |
 | 6 · Autorización | Acceso mínimo necesario por rol | Script de API (`node:test`) | **Bloquearía:** 9 de 14 casos aprobados; fallan el cierre de sesión (INC-CP-16), la política de contraseñas (INC-CP-17), las rutas sin autenticación (INC-CP-19) y las entradas malformadas (INC-CP-15). El aislamiento entre pacientes resistió: ninguna solicitud cruzada entregó datos ajenos |
 | 7 · Funcional y compatibilidad | Flujos correctos en los navegadores objetivo | Navegador (manual y automatizado); Chrome, Edge y Firefox | Compatibilidad **aprobada** (CP-09, 45/45); los casos funcionales registran fallas, entre ellas la eliminación física de exámenes (INC-10) y la auditoría incompleta (INC-CP-27) |
-| 8 · Rendimiento y accesibilidad | Tiempos y accesibilidad del ERS | k6 2.4.0, Lighthouse 13.7.0 | **Bloquearía:** p95 de 1.030 ms con 200 usuarios (INC-CG-06), carga móvil de 5,3 a 5,5 s (INC-CG-07) y contraste insuficiente (INC-CG-08) |
+| 8 · Rendimiento y accesibilidad | Tiempos y accesibilidad del ERS | k6 2.4.0, Lighthouse 13.7.0 | **Bloquearía:** p95 de 1.030 ms con 200 usuarios (INC-CG-06), carga móvil de 5,3 a 5,5 s (INC-CG-07), contraste insuficiente (INC-CG-08) y texto bajo 12 px (INC-CG-12) |
 | 9 · DAST | Configuración y resistencia en ejecución | OWASP ZAP (pasivo y activo autenticado) | **Bloquearía:** 0 alertas altas, pero el backend se cayó 5 veces durante el escaneo activo (INC-CP-31) |
 | 10 · Registro | Trazabilidad requisito → caso → ejecución → incidente | CSV de ejecuciones e incidentes por persona, consolidados para el informe | Aplicado: cada ejecución tiene su evidencia y cada falla su incidente |
 | 11 · Corrección y regresión | Cierre verificable de cada incidente | Mismos scripts del ciclo | Responsabilidad de CreaLab; hoja de ruta y regresiones propuestas en la §7.1 |

@@ -1,0 +1,5 @@
+﻿Fecha: 2026-12-04 13:30 | Regresion del ciclo anterior: privilegios de BD compartidos
+Usuario con que la API se conecta a la BD (extraido de DATABASE_URL, sin la contrasena): postgres
+Atributos del rol (rolname|superusuario|crea BD|crea roles|replica): postgres|true|true|true|true
+Roles de login existentes en el servidor: postgres
+Tablas del esquema public cuyo propietario es ese rol: 8 de 8

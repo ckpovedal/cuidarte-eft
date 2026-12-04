@@ -1,0 +1,920 @@
+{
+  "ejecutado": "2026-12-04T16:31:30.827Z",
+  "frontend": "http://localhost:3334",
+  "navegadores": [
+    {
+      "navegador": "chrome",
+      "motor": "Blink",
+      "version": "Chrome/158.0.8127.88",
+      "login": {
+        "paciente": {
+          "ok": true,
+          "ruta": "/home"
+        },
+        "medico": {
+          "ok": true,
+          "ruta": "/home"
+        }
+      },
+      "paginas": [
+        {
+          "rol": "publico",
+          "pagina": "/login",
+          "vista": "escritorio",
+          "ruta": "/login",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1366,
+          "desborde": false,
+          "caracteresVisibles": 96,
+          "titulo": "Iniciar Sesión",
+          "fuenteMinimaPx": 12.25,
+          "textosMenoresA12": [],
+          "errores": []
+        },
+        {
+          "rol": "publico",
+          "pagina": "/login",
+          "vista": "tablet",
+          "ruta": "/login",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 96,
+          "titulo": "Iniciar Sesión",
+          "fuenteMinimaPx": 12.25,
+          "textosMenoresA12": [],
+          "errores": []
+        },
+        {
+          "rol": "publico",
+          "pagina": "/login",
+          "vista": "movil",
+          "ruta": "/login",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 96,
+          "titulo": "Iniciar Sesión",
+          "fuenteMinimaPx": 12.25,
+          "textosMenoresA12": [],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/home",
+          "vista": "escritorio",
+          "ruta": "/home",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1351,
+          "desborde": false,
+          "caracteresVisibles": 757,
+          "titulo": "Bienvenido, paciente",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: paciente",
+            "button 11.375px: Ver",
+            "a 11.375px: Inicio",
+            "a 11.375px: Mis Resultados",
+            "a 11.375px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/home",
+          "vista": "tablet",
+          "ruta": "/home",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 724,
+          "titulo": "Bienvenido, paciente",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: paciente",
+            "button 11.375px: Ver",
+            "a 11.375px: Inicio",
+            "a 11.375px: Mis Resultados",
+            "a 11.375px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/home",
+          "vista": "movil",
+          "ruta": "/home",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 705,
+          "titulo": "Bienvenido, paciente",
+          "fuenteMinimaPx": 11.375,
+          "textosMenoresA12": [
+            "button 11.375px: Ver",
+            "a 11.375px: Inicio",
+            "a 11.375px: Mis Resultados",
+            "a 11.375px: Acerca de",
+            "a 11.375px: Ayuda"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/mis-resultados",
+          "vista": "escritorio",
+          "ruta": "/mis-resultados",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1351,
+          "desborde": false,
+          "caracteresVisibles": 559,
+          "titulo": "Mis Resultados Médicos",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: paciente",
+            "span 11.375px: Completado",
+            "a 11.375px: Inicio",
+            "a 11.375px: Mis Resultados",
+            "a 11.375px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/mis-resultados",
+          "vista": "tablet",
+          "ruta": "/mis-resultados",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 526,
+          "titulo": "Mis Resultados Médicos",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: paciente",
+            "span 11.375px: Completado",
+            "a 11.375px: Inicio",
+            "a 11.375px: Mis Resultados",
+            "a 11.375px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/mis-resultados",
+          "vista": "movil",
+          "ruta": "/mis-resultados",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 507,
+          "titulo": "Mis Resultados Médicos",
+          "fuenteMinimaPx": 11.375,
+          "textosMenoresA12": [
+            "span 11.375px: Completado",
+            "a 11.375px: Inicio",
+            "a 11.375px: Mis Resultados",
+            "a 11.375px: Acerca de",
+            "a 11.375px: Ayuda"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/pacientes",
+          "vista": "escritorio",
+          "ruta": "/pacientes",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1351,
+          "desborde": false,
+          "caracteresVisibles": 547,
+          "titulo": "Gestión de Pacientes",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: medico",
+            "a 11.375px: Inicio",
+            "a 11.375px: Pacientes",
+            "a 11.375px: Exámenes",
+            "a 11.375px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/pacientes",
+          "vista": "tablet",
+          "ruta": "/pacientes",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 519,
+          "titulo": "Gestión de Pacientes",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: medico",
+            "a 11.375px: Inicio",
+            "a 11.375px: Pacientes",
+            "a 11.375px: Exámenes",
+            "a 11.375px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/pacientes",
+          "vista": "movil",
+          "ruta": "/pacientes",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 504,
+          "titulo": "Gestión de Pacientes",
+          "fuenteMinimaPx": 11.375,
+          "textosMenoresA12": [
+            "a 11.375px: Inicio",
+            "a 11.375px: Pacientes",
+            "a 11.375px: Exámenes",
+            "a 11.375px: Acerca de",
+            "a 11.375px: Ayuda"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/examenes",
+          "vista": "escritorio",
+          "ruta": "/examenes",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1351,
+          "desborde": false,
+          "caracteresVisibles": 784,
+          "titulo": "Gestión de Exámenes Médicos",
+          "fuenteMinimaPx": 10.5,
+          "textosMenoresA12": [
+            "span 11px: medico",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/examenes",
+          "vista": "tablet",
+          "ruta": "/examenes",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 756,
+          "titulo": "Gestión de Exámenes Médicos",
+          "fuenteMinimaPx": 10.5,
+          "textosMenoresA12": [
+            "span 11px: medico",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/examenes",
+          "vista": "movil",
+          "ruta": "/examenes",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 762,
+          "titulo": "Gestión de Exámenes Médicos",
+          "fuenteMinimaPx": 10.5,
+          "textosMenoresA12": [
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0"
+          ],
+          "errores": []
+        }
+      ],
+      "errores": []
+    },
+    {
+      "navegador": "edge",
+      "motor": "Blink",
+      "version": "Edg/158.0.4370.45",
+      "login": {
+        "paciente": {
+          "ok": true,
+          "ruta": "/home"
+        },
+        "medico": {
+          "ok": true,
+          "ruta": "/home"
+        }
+      },
+      "paginas": [
+        {
+          "rol": "publico",
+          "pagina": "/login",
+          "vista": "escritorio",
+          "ruta": "/login",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1366,
+          "desborde": false,
+          "caracteresVisibles": 96,
+          "titulo": "Iniciar Sesión",
+          "fuenteMinimaPx": 12.25,
+          "textosMenoresA12": [],
+          "errores": []
+        },
+        {
+          "rol": "publico",
+          "pagina": "/login",
+          "vista": "tablet",
+          "ruta": "/login",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 96,
+          "titulo": "Iniciar Sesión",
+          "fuenteMinimaPx": 12.25,
+          "textosMenoresA12": [],
+          "errores": []
+        },
+        {
+          "rol": "publico",
+          "pagina": "/login",
+          "vista": "movil",
+          "ruta": "/login",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 96,
+          "titulo": "Iniciar Sesión",
+          "fuenteMinimaPx": 12.25,
+          "textosMenoresA12": [],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/home",
+          "vista": "escritorio",
+          "ruta": "/home",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1351,
+          "desborde": false,
+          "caracteresVisibles": 757,
+          "titulo": "Bienvenido, paciente",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: paciente",
+            "button 11.375px: Ver",
+            "a 11.375px: Inicio",
+            "a 11.375px: Mis Resultados",
+            "a 11.375px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/home",
+          "vista": "tablet",
+          "ruta": "/home",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 724,
+          "titulo": "Bienvenido, paciente",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: paciente",
+            "button 11.375px: Ver",
+            "a 11.375px: Inicio",
+            "a 11.375px: Mis Resultados",
+            "a 11.375px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/home",
+          "vista": "movil",
+          "ruta": "/home",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 705,
+          "titulo": "Bienvenido, paciente",
+          "fuenteMinimaPx": 11.375,
+          "textosMenoresA12": [
+            "button 11.375px: Ver",
+            "a 11.375px: Inicio",
+            "a 11.375px: Mis Resultados",
+            "a 11.375px: Acerca de",
+            "a 11.375px: Ayuda"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/mis-resultados",
+          "vista": "escritorio",
+          "ruta": "/mis-resultados",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1351,
+          "desborde": false,
+          "caracteresVisibles": 559,
+          "titulo": "Mis Resultados Médicos",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: paciente",
+            "span 11.375px: Completado",
+            "a 11.375px: Inicio",
+            "a 11.375px: Mis Resultados",
+            "a 11.375px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/mis-resultados",
+          "vista": "tablet",
+          "ruta": "/mis-resultados",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 526,
+          "titulo": "Mis Resultados Médicos",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: paciente",
+            "span 11.375px: Completado",
+            "a 11.375px: Inicio",
+            "a 11.375px: Mis Resultados",
+            "a 11.375px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/mis-resultados",
+          "vista": "movil",
+          "ruta": "/mis-resultados",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 507,
+          "titulo": "Mis Resultados Médicos",
+          "fuenteMinimaPx": 11.375,
+          "textosMenoresA12": [
+            "span 11.375px: Completado",
+            "a 11.375px: Inicio",
+            "a 11.375px: Mis Resultados",
+            "a 11.375px: Acerca de",
+            "a 11.375px: Ayuda"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/pacientes",
+          "vista": "escritorio",
+          "ruta": "/pacientes",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1351,
+          "desborde": false,
+          "caracteresVisibles": 547,
+          "titulo": "Gestión de Pacientes",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: medico",
+            "a 11.375px: Inicio",
+            "a 11.375px: Pacientes",
+            "a 11.375px: Exámenes",
+            "a 11.375px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/pacientes",
+          "vista": "tablet",
+          "ruta": "/pacientes",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 519,
+          "titulo": "Gestión de Pacientes",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: medico",
+            "a 11.375px: Inicio",
+            "a 11.375px: Pacientes",
+            "a 11.375px: Exámenes",
+            "a 11.375px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/pacientes",
+          "vista": "movil",
+          "ruta": "/pacientes",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 504,
+          "titulo": "Gestión de Pacientes",
+          "fuenteMinimaPx": 11.375,
+          "textosMenoresA12": [
+            "a 11.375px: Inicio",
+            "a 11.375px: Pacientes",
+            "a 11.375px: Exámenes",
+            "a 11.375px: Acerca de",
+            "a 11.375px: Ayuda"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/examenes",
+          "vista": "escritorio",
+          "ruta": "/examenes",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1351,
+          "desborde": false,
+          "caracteresVisibles": 784,
+          "titulo": "Gestión de Exámenes Médicos",
+          "fuenteMinimaPx": 10.5,
+          "textosMenoresA12": [
+            "span 11px: medico",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/examenes",
+          "vista": "tablet",
+          "ruta": "/examenes",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 756,
+          "titulo": "Gestión de Exámenes Médicos",
+          "fuenteMinimaPx": 10.5,
+          "textosMenoresA12": [
+            "span 11px: medico",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/examenes",
+          "vista": "movil",
+          "ruta": "/examenes",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 739,
+          "titulo": "Gestión de Exámenes Médicos",
+          "fuenteMinimaPx": 10.5,
+          "textosMenoresA12": [
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0"
+          ],
+          "errores": [
+            {
+              "tipo": "console.error",
+              "texto": "Error al cargar exámenes: AxiosError: Request aborted\n    at E.onabort (http://localhost:3334/assets/index--9Mbe3xX.js:239:21496)\n    at $l.request (http://localhost:3334/assets/index--9Mbe3xX.js:243:"
+            }
+          ]
+        }
+      ],
+      "errores": []
+    },
+    {
+      "navegador": "firefox",
+      "motor": "Gecko",
+      "version": "Firefox/161.0.1",
+      "login": {
+        "paciente": {
+          "ok": true,
+          "ruta": "/home"
+        },
+        "medico": {
+          "ok": true,
+          "ruta": "/home"
+        }
+      },
+      "paginas": [
+        {
+          "rol": "publico",
+          "pagina": "/login",
+          "vista": "escritorio",
+          "ruta": "/login",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1366,
+          "desborde": false,
+          "caracteresVisibles": 96,
+          "titulo": "Iniciar Sesión",
+          "fuenteMinimaPx": 12.25,
+          "textosMenoresA12": [],
+          "errores": []
+        },
+        {
+          "rol": "publico",
+          "pagina": "/login",
+          "vista": "tablet",
+          "ruta": "/login",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 96,
+          "titulo": "Iniciar Sesión",
+          "fuenteMinimaPx": 12.25,
+          "textosMenoresA12": [],
+          "errores": []
+        },
+        {
+          "rol": "publico",
+          "pagina": "/login",
+          "vista": "movil",
+          "ruta": "/login",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 96,
+          "titulo": "Iniciar Sesión",
+          "fuenteMinimaPx": 12.25,
+          "textosMenoresA12": [],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/home",
+          "vista": "escritorio",
+          "ruta": "/home",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1366,
+          "desborde": false,
+          "caracteresVisibles": 757,
+          "titulo": "Bienvenido, paciente",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: paciente",
+            "button 11.3833px: Ver",
+            "a 11.3833px: Inicio",
+            "a 11.3833px: Mis Resultados",
+            "a 11.3833px: Acerca de"
+          ],
+          "errores": [
+            {
+              "tipo": "excepción",
+              "texto": "downloadable font: download failed (font-family: \"Rubik\" style:normal weight:400 width:100 src index:0): status=2152398850 source: https://fonts.gstatic.com/s/rubik/v31/iJWKBXyIfDnIV7nBrXyw1W3fxIk.wof"
+            },
+            {
+              "tipo": "excepción",
+              "texto": "downloadable font: download failed (font-family: \"Rubik\" style:normal weight:600 width:100 src index:0): status=2152398850 source: https://fonts.gstatic.com/s/rubik/v31/iJWKBXyIfDnIV7nBrXyw1W3fxIk.wof"
+            }
+          ]
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/home",
+          "vista": "tablet",
+          "ruta": "/home",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 724,
+          "titulo": "Bienvenido, paciente",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: paciente",
+            "button 11.3833px: Ver",
+            "a 11.3833px: Inicio",
+            "a 11.3833px: Mis Resultados",
+            "a 11.3833px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/home",
+          "vista": "movil",
+          "ruta": "/home",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 705,
+          "titulo": "Bienvenido, paciente",
+          "fuenteMinimaPx": 11.3833,
+          "textosMenoresA12": [
+            "button 11.3833px: Ver",
+            "a 11.3833px: Inicio",
+            "a 11.3833px: Mis Resultados",
+            "a 11.3833px: Acerca de",
+            "a 11.3833px: Ayuda"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/mis-resultados",
+          "vista": "escritorio",
+          "ruta": "/mis-resultados",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1366,
+          "desborde": false,
+          "caracteresVisibles": 559,
+          "titulo": "Mis Resultados Médicos",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: paciente",
+            "span 11.3833px: Completado",
+            "a 11.3833px: Inicio",
+            "a 11.3833px: Mis Resultados",
+            "a 11.3833px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/mis-resultados",
+          "vista": "tablet",
+          "ruta": "/mis-resultados",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 526,
+          "titulo": "Mis Resultados Médicos",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: paciente",
+            "span 11.3833px: Completado",
+            "a 11.3833px: Inicio",
+            "a 11.3833px: Mis Resultados",
+            "a 11.3833px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "paciente",
+          "pagina": "/mis-resultados",
+          "vista": "movil",
+          "ruta": "/mis-resultados",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 507,
+          "titulo": "Mis Resultados Médicos",
+          "fuenteMinimaPx": 11.3833,
+          "textosMenoresA12": [
+            "span 11.3833px: Completado",
+            "a 11.3833px: Inicio",
+            "a 11.3833px: Mis Resultados",
+            "a 11.3833px: Acerca de",
+            "a 11.3833px: Ayuda"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/pacientes",
+          "vista": "escritorio",
+          "ruta": "/pacientes",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1366,
+          "desborde": false,
+          "caracteresVisibles": 547,
+          "titulo": "Gestión de Pacientes",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: medico",
+            "a 11.3833px: Inicio",
+            "a 11.3833px: Pacientes",
+            "a 11.3833px: Exámenes",
+            "a 11.3833px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/pacientes",
+          "vista": "tablet",
+          "ruta": "/pacientes",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 519,
+          "titulo": "Gestión de Pacientes",
+          "fuenteMinimaPx": 11,
+          "textosMenoresA12": [
+            "span 11px: medico",
+            "a 11.3833px: Inicio",
+            "a 11.3833px: Pacientes",
+            "a 11.3833px: Exámenes",
+            "a 11.3833px: Acerca de"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/pacientes",
+          "vista": "movil",
+          "ruta": "/pacientes",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 504,
+          "titulo": "Gestión de Pacientes",
+          "fuenteMinimaPx": 11.3833,
+          "textosMenoresA12": [
+            "a 11.3833px: Inicio",
+            "a 11.3833px: Pacientes",
+            "a 11.3833px: Exámenes",
+            "a 11.3833px: Acerca de",
+            "a 11.3833px: Ayuda"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/examenes",
+          "vista": "escritorio",
+          "ruta": "/examenes",
+          "anchoVentana": 1366,
+          "anchoDocumento": 1366,
+          "desborde": false,
+          "caracteresVisibles": 784,
+          "titulo": "Gestión de Exámenes Médicos",
+          "fuenteMinimaPx": 10.5,
+          "textosMenoresA12": [
+            "span 11px: medico",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/examenes",
+          "vista": "tablet",
+          "ruta": "/examenes",
+          "anchoVentana": 768,
+          "anchoDocumento": 768,
+          "desborde": false,
+          "caracteresVisibles": 756,
+          "titulo": "Gestión de Exámenes Médicos",
+          "fuenteMinimaPx": 10.5,
+          "textosMenoresA12": [
+            "span 11px: medico",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0"
+          ],
+          "errores": []
+        },
+        {
+          "rol": "medico",
+          "pagina": "/examenes",
+          "vista": "movil",
+          "ruta": "/examenes",
+          "anchoVentana": 390,
+          "anchoDocumento": 390,
+          "desborde": false,
+          "caracteresVisibles": 738,
+          "titulo": "Gestión de Exámenes Médicos",
+          "fuenteMinimaPx": 10.5,
+          "textosMenoresA12": [
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0",
+            "span 10.5px: 0"
+          ],
+          "errores": []
+        }
+      ],
+      "errores": []
+    }
+  ]
+}

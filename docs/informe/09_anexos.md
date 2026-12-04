@@ -52,14 +52,14 @@ Evidencias por caso:
 | SEG-15 | `evidencias/20261202_SEG-15_contrasenas_bd.txt`, `20261203_SEG-15_paso2_post_usuarios.txt`, `capturas/20261203_SEG-15_paso2_usuario_creado.png` |
 | SEG-17 | `evidencias/20261202_SEG-17_intentos.txt`, `capturas/20261202_SEG-17_login_tras_intentos.png` |
 | SEG-18 | `evidencias/20261202_SEG-18_tls_cabeceras_cors.txt` |
-| SEG-19 | `evidencias/20261201_P3_puertos.txt`, `20261203_SEG-19_secretos_por_defecto.txt` |
+| SEG-19 | `evidencias/20261201_P3_puertos.txt`, `20261203_SEG-19_secretos_por_defecto.txt`; complementos: `20261204_SEG-19_privilegios_bd.txt`, `20261204_SEG-19_credenciales_semilla.txt` |
 | SEG-20 | `evidencias/20261202_SEG-20_cifrado_reposo.txt` |
 | SEG-22 | `evidencias/20261201_SEG-22_*` (npm audit del backend y del frontend, Semgrep y versiones) |
 | SEG-23 | `evidencias/20261202_SEG-23_logs.txt` |
 | SEG-24 | `evidencias/20261202_SEG-24_respaldo_restauracion.txt` |
 | SEG-25 | `evidencias/20261203_SEG-25_lista_verificacion_normativa.md` |
 | FUN-01 | `evidencias/20261202_FUN-01_navegador.json`, `capturas/20261202_FUN-01_*.png` (30 capturas) |
-| FUN-02 | `evidencias/20261201_FUN-02_rol_bd.txt`, `capturas/20261201_FUN-02_inicio_paciente.png` |
+| FUN-02 | `evidencias/20261201_FUN-02_rol_bd.txt`, `capturas/20261201_FUN-02_inicio_paciente.png`; complemento: `20261204_FUN-02_regresion_confirmacion_correo.txt` |
 | FUN-03 | `evidencias/20261201_FUN-03_pacientes_bd.txt`, `capturas/20261201_FUN-03_*.png` |
 | FUN-04 | `evidencias/20261203_FUN-04_antes.txt`, `20261203_FUN-04_despues.txt`, `capturas/20261203_FUN-04_*.png` |
 | FUN-05 | `evidencias/20261201_FUN-05_examenes_bd_*.txt`, `capturas/20261201_FUN-05_*.png` |
@@ -70,7 +70,7 @@ Evidencias por caso:
 | CP-09 | `evidencias/20261203_CP-09_compatibilidad/` (45 capturas, `resultados.json`, `resumen.csv` y corridas previas con su motivo) |
 | CP-10 | `evidencias/20261203_CP-10_openapi.json`, `20261203_CP-10_contrato.txt`, `capturas/20261203_CP-10_swagger_*.png` |
 | CP-11 | `evidencias/20261202_CP-11_tiempos.txt` |
-| CP-12 | `evidencias/20261203_CP-12_lighthouse/` (10 reportes HTML y JSON, `resumen.csv`, `contexto.txt` y corrida descartada con su motivo) |
+| CP-12 | `evidencias/20261203_CP-12_lighthouse/` (10 reportes HTML y JSON, `resumen.csv`, `contexto.txt` y corrida descartada con su motivo); complemento de tamaño de fuente: `evidencias/20261204_CP-12_fuente/` |
 
 ## Anexo C. Scripts de prueba
 
@@ -83,7 +83,7 @@ Todos los scripts están en `qa/`, leen las credenciales desde `qa/.env` (no ver
 | `SEG-22_sast_sca.ps1` | SEG-22 | `npm audit` del backend y del frontend, y Semgrep en Docker | `.\qa\SEG-22_sast_sca.ps1` |
 | `cp07-crud-load.k6.js` y `CP-07_carga.ps1` | CP-07 | Prueba de humo y carga con 200 usuarios; limpieza de los datos de prueba y de los tokens en la evidencia | `.\qa\CP-07_carga.ps1 -Perfil humo` / `-Perfil carga` |
 | `CP-12_lighthouse.ps1` y `cp12-sesion.mjs` | CP-12 | 10 mediciones de Lighthouse con sesión iniciada y caché vaciada antes de cada una | `.\qa\CP-12_lighthouse.ps1 -Automatico` |
-| `cp09-compatibilidad.mjs` | CP-09 | Login por la interfaz y recorrido en Chrome, Edge y Firefox, en tres tamaños de pantalla | `node --env-file=qa/.env qa/cp09-compatibilidad.mjs` |
+| `cp09-compatibilidad.mjs` | CP-09; CP-12 (tamaño de fuente) | Login por la interfaz y recorrido en Chrome, Edge y Firefox, en tres tamaños de pantalla; mide también el tamaño de fuente del texto visible. La variable `CP09_SALIDA` permite guardar en otra carpeta | `node --env-file=qa/.env qa/cp09-compatibilidad.mjs` |
 | `T7_T9_comandos.md` | SEG-12, 13, 14, 17 | Comandos de curl y de OWASP ZAP (pasivo y activo autenticado), con respaldo previo de la BD | Paso a paso en el documento |
 | `consolidar_registros.py` | — | Une los registros por persona y renumera los incidentes por severidad para el informe | `python3 qa/consolidar_registros.py` |
 | `datos/` | FUN-06, CP-11 | Documentos e imagen ficticios para las pruebas de carga de archivos | — |

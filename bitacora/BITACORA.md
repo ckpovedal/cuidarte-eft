@@ -314,3 +314,25 @@ Formato de cada entrada:
 - Limitaciones: Safari no se probó (requiere macOS), y el diseño responsivo se evaluó por el ancho de la ventana.
 
 **Próximo paso:** decidir si se vuelven a encender los contenedores de otros proyectos. Después, completar los `[COMPLETAR]` del apartado 7 con todos los incidentes y redactar el apartado 8. **Con esto quedan ejecutados todos los casos de Carlos.**
+
+---
+
+## 2026-12-03 — Apartado 7 completo (Carlos)
+**Tareas:** T10
+
+**Hecho:**
+- §7.1 reescrita con los **35 incidentes** (1 crítico, 10 altos, 18 medios y 6 bajos):
+  - Hoja de ruta en 4 frentes: credenciales y sesión; protección de datos y configuración; integridad y trazabilidad clínica; funcionalidad, rendimiento, accesibilidad y mantenibilidad.
+  - Tablas por severidad con remediación, prueba de regresión y fundamento.
+- Se llenaron todas las marcas `[COMPLETAR]`:
+  - §7.2.5: T7 ejecutó 14 casos y 92 solicitudes en 1,4 s, frente a unos 76 min a mano; también se citan CP-07, CP-09 y CP-12.
+  - §7.3: resultado de cada control en esta iteración.
+- Se agregaron al plan el build desde clon limpio, la compatibilidad y el criterio "0 reinicios" en el DAST. Se actualizaron los ejemplos de mantenimiento y las limitaciones (Safari, `font-size` de Lighthouse 13).
+- **Efecto cruzado documentado:** CP-01 hoy da 18 ms porque no hay hash; al aplicar bcrypt (INC-CP-20) hay que volver a medirlo.
+- Se mantuvo el vocabulario acordado con Carla ("ciclo de pruebas anterior", "versión 2.0").
+
+**Problemas / decisiones:**
+- Los identificadores son de trabajo. Al consolidar, `qa/consolidar_registros.py` los renumera y hay que reemplazarlos en el apartado 7 usando la columna "ID de trabajo".
+- **Lo agregado debe volver a pasar por la revisión de Carla.**
+
+**Próximo paso:** redactar el apartado 8 (conclusiones).

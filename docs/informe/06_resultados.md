@@ -1,6 +1,6 @@
 # 6. Resultados, evidencias y análisis de hallazgos
 
-> **Borrador de trabajo (IA, 03-12-2026). Pendiente: revisión de Carlos y de Carla.**
+> **Borrador de trabajo (IA, 03-12-2026). Aprobado por Carla el 06-12-2026 (§6.5 con las figuras en el anexo G). Pendiente: revisión de Carlos.**
 > Fuentes: registros de ejecución e incidentes al 03-12-2026, evidencias en `evidencias/` y el informe del ciclo de pruebas anterior. Los identificadores son de trabajo y se reemplazan al consolidar (ver apartado 5).
 
 ## 6.1 Resumen de resultados
@@ -133,17 +133,18 @@ CreaLab informó que la versión 2.0 corrige vulnerabilidades de la versión ant
 
 ## 6.5 Evidencias y capturas
 
-Cada ejecución tiene su evidencia original en `evidencias/` (anexo B). Para el informe se proponen las siguientes figuras:
+Cada ejecución tiene su evidencia original en `evidencias/` (índice en el anexo B). Las figuras de los hallazgos de mayor impacto se presentan en el **anexo G** para no extender el cuerpo del informe; la tabla indica dónde está cada una.
 
-| Figura sugerida | Archivo | Qué muestra |
-|---|---|---|
-| Contraseñas en texto plano | `evidencias/20261202_SEG-15_contrasenas_bd.txt` (como tabla o captura) | Largo y formato de las contraseñas almacenadas, sin mostrar valores |
-| Eliminación física de un examen | `evidencias/capturas/20261201_FUN-05_6b_delete_admin_200.png` | DELETE responde 200 y el registro desaparece de la BD |
-| Mensaje interno de la BD enviado al cliente | `evidencias/capturas/20261201_FUN-08_4d_respuesta_500.png` | Error 500 con el mensaje de PostgreSQL |
-| Sin límite de intentos | `evidencias/capturas/20261202_SEG-17_login_tras_intentos.png` | La cuenta entra normalmente después de 15 intentos fallidos |
-| Pantalla de pacientes visible para un paciente | `evidencias/capturas/20261202_FUN-01_paciente_restringida_pacientes.png` | Falta el control de rol en la interfaz |
-| Auditoría incompleta | `evidencias/capturas/20261203_FUN-07_pantalla_auditoria_1.png` | Registros de auditoría visibles para el administrador |
-| Resumen de ZAP activo | `evidencias/20261203_SEG-14_zap/activo2.html` (captura del resumen de alertas) | 0 altas; alertas medias y bajas |
-| Carga con 200 usuarios | `evidencias/20261203_CP-07_k6_carga.txt` (tabla de umbrales) | p95 por operación frente al umbral de 300 ms |
-| Lighthouse en móvil | `evidencias/20261203_CP-12_lighthouse/paciente_home_movil.report.html` (captura del resumen) | Rendimiento y LCP del inicio del paciente |
-| Compatibilidad | `evidencias/20261203_CP-09_compatibilidad/firefox_paciente_mis-resultados_movil.png` y `edge_medico_examenes_escritorio.png` | La misma pantalla en distintos navegadores y tamaños |
+| Figura | Caso / incidente | Qué muestra | Ubicación |
+|---|---|---|---|
+| Contraseñas en texto plano | SEG-15 / INC-CP-20 (crítico) | Largo almacenado y formato de las contraseñas, sin mostrar valores | Anexo G, figura G.1 |
+| Sin límite de intentos | SEG-17 / INC-CP-21 | La cuenta entra normalmente después de 15 intentos fallidos | Anexo G, figura G.2 |
+| Eliminación física de un examen | FUN-05 / INC-10 | DELETE responde 200 y el registro desaparece de la BD | Anexo G, figura G.3 |
+| Resumen del escaneo activo de OWASP ZAP | SEG-14 (segunda corrida) | 0 alertas altas; alertas medias y bajas | Anexo G, figura G.4 |
+| Mensaje interno de la BD enviado al cliente | FUN-08 / INC-CP-14 | Error 500 con el mensaje de PostgreSQL | Anexo G, figura G.5 |
+| Pantalla de pacientes visible para un paciente | FUN-01 / INC-CP-25 | Falta el control de rol en la interfaz | Anexo G, figura G.6 |
+| Auditoría incompleta | FUN-07 / INC-CP-27 | Registros de auditoría visibles para el administrador | Anexo G, figura G.7 |
+| Carga con 200 usuarios | CP-07 / INC-CG-06 | p95 por operación frente al umbral de 300 ms | Anexo G, figura G.8 |
+| Lighthouse en móvil | CP-12 / INC-CG-07 | Rendimiento y LCP del inicio del paciente | Anexo G, figura G.9 |
+| Compatibilidad en Firefox, móvil | CP-09 | Mis resultados del paciente en 390 px de ancho | Anexo G, figura G.10 |
+| Compatibilidad en Edge, escritorio | CP-09 | Exámenes del médico en escritorio | Anexo G, figura G.11 |

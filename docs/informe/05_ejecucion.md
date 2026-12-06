@@ -1,6 +1,6 @@
 # 5. Ejecución de pruebas
 
-> **Borrador de trabajo (IA, 03-12-2026). Pendiente: revisión de Carlos y de Carla.**
+> **Borrador de trabajo (IA, 03-12-2026). Aprobado por Carla el 06-12-2026. Pendiente: revisión de Carlos.**
 > Fuente única: `evidencias/registro_ejecuciones_carla.csv` y `registro_ejecuciones_carlos.csv` (49 ejecuciones al 04-12-2026). Los identificadores de ejecución (EJ-…) e incidente (INC-…) son **de trabajo**; al consolidar con `qa/consolidar_registros.py` se reemplazan por los definitivos usando la columna "ID de trabajo".
 
 ## 5.1 Ambiente y condiciones de ejecución

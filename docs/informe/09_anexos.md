@@ -1,6 +1,6 @@
 # 9. Anexos
 
-> **Borrador de trabajo (IA, 03-12-2026). Pendiente: revisión de Carlos y de Carla.**
+> **Borrador de trabajo (IA, 03-12-2026). Aprobado por Carla el 06-12-2026 (anexo F en versión corta y anexo G de capturas). Pendiente: revisión de Carlos.**
 > Las rutas son relativas a la raíz del repositorio del proyecto. Antes de entregar, verificar que cada ruta exista y que ninguna evidencia contenga credenciales ni tokens.
 
 ## Anexo A. Referencias
@@ -134,6 +134,40 @@ app.use("/files/documentos", express.static(uploadsDir));
 
 ## Anexo F. Declaración de uso de herramientas de inteligencia artificial
 
-`[PARA DECIDIR ENTRE LOS DOS: incluir o no este anexo, y ajustar su redacción.]`
+En este trabajo se usó un asistente de inteligencia artificial como apoyo:
 
-En este trabajo se usó un asistente de inteligencia artificial como apoyo para redactar borradores, adaptar scripts de prueba y preparar comandos. Todas las pruebas se ejecutaron sobre la instalación local, y cada resultado informado proviene de una herramienta y tiene su evidencia en `evidencias/`. Los resultados se revisaron antes de registrarse: por ejemplo, un falso positivo del análisis estático y una medición de rendimiento invalidada por la caché del navegador se detectaron y corrigieron antes de informarse. Los integrantes revisaron y aprobaron cada apartado.
+1. **Para qué se usó:** redactar borradores de los apartados del informe, adaptar los scripts de prueba y preparar los comandos de ejecución y de registro.
+2. **Quién ejecutó las pruebas:** todas las pruebas las ejecutaron los integrantes del equipo sobre la instalación local. Cada resultado informado proviene de una herramienta (scripts de API, Playwright, OWASP ZAP, Semgrep, `npm audit`, k6, Lighthouse, consultas a la BD) y tiene su evidencia en `evidencias/` (anexo B). Antes de registrar un resultado se revisó: por ejemplo, un falso positivo del análisis estático y una medición de rendimiento afectada por la caché del navegador se detectaron y corrigieron antes de informarse.
+3. **Revisión:** ambos integrantes revisaron y aprobaron cada apartado.
+
+## Anexo G. Capturas de las pruebas
+
+Figuras de los hallazgos de mayor impacto, citadas en el apartado 6.5. Cada una indica su caso e incidente; la evidencia completa está en la ruta indicada (anexo B).
+
+| Figura | Caso / incidente | Archivo | Qué muestra |
+|---|---|---|---|
+| **G.1.** Contraseñas en texto plano | SEG-15 / INC-CP-20 (crítico) | `evidencias/20261202_SEG-15_contrasenas_bd.txt` y `20261203_SEG-15_paso2_post_usuarios.txt` (como tabla) | Largo almacenado y formato de las contraseñas, sin mostrar valores |
+| **G.2.** Sin límite de intentos | SEG-17 / INC-CP-21 | `evidencias/capturas/20261202_SEG-17_login_tras_intentos.png` | La cuenta entra normalmente después de 15 intentos fallidos |
+| **G.3.** Eliminación física de un examen | FUN-05 / INC-10 | `evidencias/capturas/20261201_FUN-05_6b_delete_admin_200.png` | DELETE responde 200 y el registro desaparece de la BD |
+| **G.4.** Resumen del escaneo activo de OWASP ZAP | SEG-14 (segunda corrida) | `evidencias/20261203_SEG-14_zap/activo2.html` (captura del resumen de alertas) | 0 alertas altas; alertas medias y bajas |
+| **G.5.** Mensaje interno de la BD enviado al cliente | FUN-08 / INC-CP-14 | `evidencias/capturas/20261201_FUN-08_4d_respuesta_500.png` | Error 500 con el mensaje de PostgreSQL |
+| **G.6.** Pantalla de pacientes visible para un paciente | FUN-01 / INC-CP-25 | `evidencias/capturas/20261202_FUN-01_paciente_restringida_pacientes.png` | Falta el control de rol en la interfaz |
+| **G.7.** Auditoría incompleta | FUN-07 / INC-CP-27 | `evidencias/capturas/20261203_FUN-07_pantalla_auditoria_1.png` | Registros de auditoría visibles para el administrador |
+| **G.8.** Carga con 200 usuarios | CP-07 / INC-CG-06 | `evidencias/20261203_CP-07_k6_carga.txt` (como tabla de umbrales) | p95 por operación frente al umbral de 300 ms |
+| **G.9.** Lighthouse en móvil | CP-12 / INC-CG-07 | `evidencias/20261203_CP-12_lighthouse/paciente_home_movil.report.html` (captura del resumen) | Rendimiento y LCP del inicio del paciente |
+| **G.10.** Compatibilidad en Firefox, móvil | CP-09 | `evidencias/20261203_CP-09_compatibilidad/firefox_paciente_mis-resultados_movil.png` | Mis resultados del paciente en 390 px de ancho |
+| **G.11.** Compatibilidad en Edge, escritorio | CP-09 | `evidencias/20261203_CP-09_compatibilidad/edge_medico_examenes_escritorio.png` | Exámenes del médico en escritorio |
+
+**Figura G.1 como tabla** (se consultó solo el largo y si el valor tiene formato bcrypt, sin leer las contraseñas):
+
+| Usuario | Camino de alta | Largo almacenado | ¿Formato bcrypt? |
+|---|---|---|---|
+| admin | Usuario semilla | 5 | No |
+| medico | Usuario semilla | 6 | No |
+| paciente | Usuario semilla | 8 | No |
+| qa_paciente_b | Autorregistro | 12 | No |
+| qa_seg15 | Alta por el administrador (`POST /usuarios`) | 9 | No |
+
+*Un hash bcrypt tiene 60 caracteres y empieza con `$2`; el largo almacenado coincide con el de la contraseña escrita.*
+
+*Al armar el Word: insertar cada imagen bajo su título, revisar que ninguna muestre contraseñas, tokens ni carpetas personales.*

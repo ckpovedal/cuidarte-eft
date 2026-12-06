@@ -395,3 +395,24 @@ Formato de cada entrada:
 - Error propio corregido: al insertar las filas nuevas en el apartado 7, dos quedaron pegadas a la fila siguiente; se separaron y se verificó la cuenta de filas.
 
 **Próximo paso:** revisión cruzada de los apartados 1 a 9; Carla debe actualizar la fila de la Ley 20.422 en SEG-25 con CP-12 e INC-CG-12; consolidar los registros y armar el Word.
+
+---
+
+## 2026-12-06 — Revisión de los apartados 5 a 9 y de SEG-25 (Carla)
+**Tareas:** T10, T11
+
+**Hecho:**
+- **SEG-25 actualizada (05-12) y aprobada por Carla:** fila de la Ley 20.422 con CP-12 (INC-CG-08), tamaño de fuente (INC-CG-12) y FUN-01 (INC-CP-26), con resultado orientativo "no se cumple"; se sumaron INC-CG-11 a la exigencia 1, INC-CG-09 a la 5 e INC-CG-10 a la 12. **Ninguna exigencia cambió de resultado** (2 cumplen, 4 parciales, 8 no cumplen).
+- **Apartados 5, 6, 7, 8 y 9 aprobados por Carla el 06-12.** Con esto Carla aprobó los 9 apartados y SEG-25.
+- **§6.5 y anexo G:** la tabla de §6.5 lista las 11 figuras con su caso, incidente y ubicación; las imágenes van en el **anexo G** (G.1 a G.11), para no alargar el cuerpo. La tabla de contraseñas de SEG-15 (sin valores) es la figura G.1.
+- **Anexo F (uso de IA):** Carla propone **incluirlo en versión corta** (para qué se usó, que las pruebas las ejecutó el equipo con evidencia de herramienta, y que ambos aprobaron cada apartado). Ya está redactado así en `09_anexos.md`.
+
+**Para Carlos:**
+- **Confirma el anexo F.** Si no estás de acuerdo con incluirlo, anótalo aquí; en ese caso el anexo G pasa a ser F y hay que actualizar las referencias de §6.5.
+- **Tu revisión sigue pendiente en los apartados 1 a 8** (los encabezados dicen "Pendiente: revisión de Carlos"). Los cambios de Carla en tus apartados son §6.5 (figuras al anexo G) y el anexo F.
+- **Gráficos de §6.1 e imágenes de los diagramas** de los apartados 1 y 7: siguen asignados a ti.
+- **Severidad de INC-CG-11:** sigue en Alto, pendiente de decidir entre los dos.
+
+**Al armar el Word (checklist):** quitar los encabezados "Borrador de trabajo (IA)…", las notas en cursiva "Al armar el Word…", las marcas `[FIGURA SUGERIDA]` y las rutas internas que no aporten; reemplazar los "6.x" por la numeración definitiva; consolidar los registros con `python3 qa/consolidar_registros.py` y reemplazar los ID de trabajo (INC-CP-…, INC-CG-…) por los definitivos en los apartados 5 a 8 y en SEG-25.
+
+**Próximo paso:** consolidar y armar el Word; presentación del lunes 7-12.

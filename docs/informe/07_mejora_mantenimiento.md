@@ -144,7 +144,7 @@ Para que la severidad se traduzca en acción, cada nivel tiene un plazo máximo 
 El diagrama muestra el ciclo de controles que debe recorrer cada cambio de Cuidarte+. Cada paso indica la herramienta, el **criterio de bloqueo** y la norma que lo respalda. Respecto del ciclo de pruebas anterior, se incorporan el SCA con `npm audit`, el SAST con Semgrep, la revisión de configuración y el build desde un clon limpio, y cada etapa lleva un criterio de bloqueo explícito. El retorno desde la corrección al inicio representa la mejora continua: una corrección solo se cierra cuando vuelve a pasar todos los controles.
 
 ```mermaid
-flowchart TB
+flowchart LR
     C1["1 · Código y secretos<br/>Git · .env fuera del repo · build desde clon limpio<br/><i>ISO 27001 A.8.4 · Ley 19.628</i>"]
     C2["2 · SCA: npm audit<br/>⛔ críticas/altas en producción<br/><i>OWASP A03</i>"]
     C3["3 · SAST: Semgrep<br/>⛔ ERROR no clasificado<br/><i>OWASP A04 · A05 · A07</i>"]
@@ -158,13 +158,26 @@ flowchart TB
     C11["11 · Corrección y regresión<br/>plazo según severidad<br/><i>ISO 25010 · Ley 21.719</i>"]
     OK(["Versión apta para producción"])
 
-    C1 --> C2 --> C3 --> C4 --> C5 --> C6 --> C7 --> C8 --> C9 --> C10
-    C10 -- "sin bloqueos" --> OK
-    C10 -- "con incidentes" --> C11
-    C11 -. "mejora continua" .-> C1
+    subgraph F1["Antes de ejecutar"]
+        direction TB
+        C1 --> C2 --> C3 --> C4
+    end
+    subgraph F2["Pruebas en ambiente aislado"]
+        direction TB
+        C5 --> C6 --> C7 --> C8 --> C9
+    end
+    subgraph F3["Registro y cierre"]
+        direction TB
+        C10 -- "sin bloqueos" --> OK
+        C10 -- "con incidentes" --> C11
+        C11 -. "mejora continua" .-> V(["↺ Vuelve al control 1"])
+    end
+    F1 --> F2 --> F3
 ```
 
-*Figura X. Integración de controles de seguridad automatizados y su respaldo normativo. ⛔ = criterio que bloquea el avance. Para Word, exportar como imagen, por ejemplo desde mermaid.live.*
+*Figura X. Integración de controles de seguridad automatizados y su respaldo normativo. ⛔ = criterio que bloquea el avance.*
+
+*Imagen para el Word: `docs/informe/figuras/fig_7_3_controles.png`, generada desde este bloque con `node qa/diagramas_mermaid.mjs`. Por su ancho, conviene insertarla en una página horizontal o a todo el ancho de la página.*
 
 | Control | Qué asegura | Herramienta en la versión 2.0 | Resultado en esta iteración |
 |---|---|---|---|

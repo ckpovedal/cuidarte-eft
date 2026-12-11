@@ -558,5 +558,28 @@ Formato de cada entrada:
   - Cada segmento y cada barra lleva su número, así que la información no depende solo del color.
 - **Primer render corregido:** el segmento "1 aprobado" de FUN no mostraba su número por falta de ancho, y el título del eje quedaba pegado a la nota de fuente. Se ajustaron el ancho y los márgenes y se revisó de nuevo la imagen.
 
-**Próximo paso (antes del lunes 14-12):** imágenes de los diagramas Mermaid de los apartados 1 y 7; armar el Word y el PDF (al insertar las figuras 6.1 y 6.2 se pueden quitar del pie la ruta del CSV si no aporta); presentación y guiones individuales.
+**Próximo paso (antes del lunes 14-12):** imágenes de los diagramas Mermaid de los apartados 1 y 7; armar el Word y el PDF; presentación y guiones individuales.
+
+---
+
+## 2026-12-11 — Imágenes de los diagramas de los apartados 1 y 7 (Carlos)
+**Tareas:** T11
+
+**Hecho:**
+- **Script `qa/diagramas_mermaid.mjs`:** toma el bloque Mermaid de cada `.md`, que sigue siendo la fuente única, lo renderiza con Mermaid 11 (cargado desde jsdelivr en el Chrome del equipo, sin instalar nada) y lo captura en PNG a escala 3, apto para impresión. Guarda también el SVG. Quedó agregado al anexo C.
+- Imágenes generadas en `docs/informe/figuras/`:
+  - `fig_1_arquitectura.png`: arquitectura entregada (apartado 1).
+  - `fig_7_3_controles.png`: los 11 controles automatizados (§7.3).
+- Los pies de figura de los apartados 1 y 7 ya no dicen "exportar desde mermaid.live": ahora indican la imagen y el comando que la genera.
+
+**Problemas / decisiones:**
+- **Diagrama de §7.3 rediseñado. Carla debe revisarlo:**
+  - El original era una columna vertical de 11 cajas (558 × 1851 px); en una hoja A4 el texto habría quedado de unos 5 pt, ilegible.
+  - Ahora se presenta en **tres columnas**: "Antes de ejecutar" (1 a 4), "Pruebas en ambiente aislado" (5 a 9) y "Registro y cierre" (10 y 11). Mide 1485 × 948 px.
+  - La flecha punteada de 11 a 1 se reemplazó por una salida "mejora continua → ↺ Vuelve al control 1". La flecha hacia atrás desordenaba las columnas al diagramar.
+  - **No cambiaron los controles, sus textos, criterios de bloqueo ni normas**; tampoco las salidas "sin bloqueos" y "con incidentes". El texto de §7.3 ("el retorno desde la corrección al inicio representa la mejora continua") sigue siendo válido.
+- En ambos diagramas se amplió el ancho de las etiquetas, para que no se cortaran "React 19 + Vite + MUI + Tailwind" ni "error ≥ 1 %".
+- Por su ancho, la figura de §7.3 conviene insertarla en una **página horizontal** o a todo el ancho de la página.
+
+**Próximo paso (antes del lunes 14-12):** que Carla revise el nuevo formato del diagrama de §7.3; armar el Word y el PDF con las figuras de `docs/informe/figuras/`; presentación y guiones individuales.
 

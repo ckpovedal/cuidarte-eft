@@ -68,7 +68,9 @@ flowchart LR
     B --- S
 ```
 
-*Figura 1. Arquitectura de la versión entregada, según `docker-compose.yml`, los Dockerfile y el código fuente. Para el informe en Word se debe exportar como imagen, por ejemplo desde mermaid.live.*
+*Figura 1. Arquitectura de la versión entregada, según `docker-compose.yml`, los Dockerfile y el código fuente.*
+
+*Imagen para el Word: `docs/informe/figuras/fig_1_arquitectura.png`, generada desde este bloque con `node qa/diagramas_mermaid.mjs`.*
 
 | Capa | Tecnología | Detalle de la versión entregada |
 |---|---|---|

@@ -87,6 +87,7 @@ Todos los scripts están en `qa/`, leen las credenciales desde `qa/.env` (no ver
 | `T7_T9_comandos.md` | SEG-12, 13, 14, 17 | Comandos de curl y de OWASP ZAP (pasivo y activo autenticado), con respaldo previo de la BD | Paso a paso en el documento |
 | `consolidar_registros.py` | — | Une los registros por persona y renumera los incidentes por severidad para el informe | `python3 qa/consolidar_registros.py` |
 | `graficos_6_1.mjs` | — | Genera las figuras 6.1 y 6.2 desde los registros consolidados y comprueba que los estados sumen los 40 casos diseñados | `node qa/graficos_6_1.mjs` |
+| `diagramas_mermaid.mjs` | — | Exporta a PNG los diagramas Mermaid de los apartados 1 y 7, tomados directamente de los archivos del informe | `node qa/diagramas_mermaid.mjs` |
 | `datos/` | FUN-06, CP-11 | Documentos e imagen ficticios para las pruebas de carga de archivos | — |
 
 ## Anexo D. Fragmentos de código relacionados con los hallazgos

@@ -416,3 +416,47 @@ Formato de cada entrada:
 **Al armar el Word (checklist):** quitar los encabezados "Borrador de trabajo (IA)…", las notas en cursiva "Al armar el Word…", las marcas `[FIGURA SUGERIDA]` y las rutas internas que no aporten; reemplazar los "6.x" por la numeración definitiva; consolidar los registros con `python3 qa/consolidar_registros.py` y reemplazar los ID de trabajo (INC-CP-…, INC-CG-…) por los definitivos en los apartados 5 a 8 y en SEG-25.
 
 **Próximo paso:** consolidar y armar el Word; presentación del lunes 7-12.
+
+---
+
+## 2026-12-11 — Sincronización con GitHub, verificación de los anexos y aprobación de Carlos (Carlos)
+**Tareas:** T3, T4, T5, T10, T11, T13 (revisión y aprobación)
+
+> **Cambio de fecha:** la presentación del examen se movió del lunes 7-12 al **lunes 14-12-2026**. Se actualizaron `PROGRAMA.md`, `docs/CONTEXTO_IA.md` y el cronograma del plan (§3.9 del apartado 3). En la entrada de Carla del 06-12 se mantiene la fecha original, porque era la vigente en ese momento.
+
+**Hecho:**
+- Se integró el commit de Carla del 06-12 (`db4d708`) sin conflictos, con lo que quedaron al día la entrada de Carla, la aprobación de los apartados 5 a 9, la SEG-25 actualizada, el anexo F corto y el anexo G.
+- **Se verificó el apartado 9 contra los registros y las evidencias:**
+  - **Rutas (anexos B, C, D y G):** todas las rutas citadas existen, incluidos los 12 scripts y archivos de `qa/`. Las únicas que faltan son `registro_consolidado.csv` e `incidentes_consolidado.csv`, que son esperables porque se generan al consolidar.
+  - **Cobertura del anexo B:** cada una de las 49 ejecuciones de los registros tiene su evidencia en el anexo, incluidos los 4 complementos del 04-12. Los conteos coinciden: 30 capturas de FUN-01, 45 de CP-09, y 10 HTML y 10 JSON de CP-12.
+  - **Anexo D:** los fragmentos y sus números de línea coinciden con el código (`auth.js` 20 a 23, `docker-compose.yml` 7 y 35, `app.js` 21 y 43).
+  - **Anexo E:** las versiones coinciden con las evidencias: Node 24.19.0 en T7 y FUN-01, Node 26.13.1 y npm 11.19.1, Semgrep 1.186.0, Chrome 158.0.8127.88, Edge 158.0.4370.45, Firefox 161.0.1, Lighthouse 13.7.0, Playwright ^1.65.2, Express ^4.19.2 y React ^19.1.1.
+  - **Anexo G:** los 11 incidentes y casos coinciden con los CSV, incluida la severidad crítica de INC-CP-20. Los valores de la tabla G.1 (5, 6, 8, 12 y 9, ninguno bcrypt) coinciden con las dos evidencias de SEG-15, y la vista móvil de G.10 mide efectivamente 390 px.
+  - **Anexo A:** cada norma y estándar listado se cita en el cuerpo del informe; ISO 27001 y 29119-3, por ejemplo, aparecen en el apartado 7.
+- **Correcciones aplicadas:**
+  - Anexo E y §5.1: decían "Docker Desktop" para ambos equipos, pero Carla trabajó con Docker Engine en WSL2 (entrada del 03-12; el apartado 3 dice "Docker Engine 29"). Ahora se indica qué usó cada equipo.
+  - Anexo C: el comando de `navegador.test.mjs` decía "Ver el encabezado del script" y ahora es el comando real.
+
+**Relevancia de cada anexo** (con los indicadores de la rúbrica):
+- **A (referencias):** necesario; respalda IE1 (normativa) y todas las citas del informe.
+- **B (índice de evidencias):** el más importante, porque hace verificable cada resultado de los apartados 5 y 6 (IE5 e IE7).
+- **C (scripts):** relevante para la reproducibilidad y para el valor de la automatización (§7.2.5 y §8.5).
+- **D (fragmentos de código):** relevante y acotado: solo respalda hallazgos que ya detectó una herramienta.
+- **E (ambiente y versiones):** necesario para la reproducibilidad y para declarar las limitaciones.
+- **F (uso de IA):** se recomienda incluirlo en la versión corta que propuso Carla, por transparencia; lo que dice concuerda con lo registrado en esta bitácora. **Confirmado por Carlos el 11-12: el anexo F se incluye** y el anexo G mantiene su letra.
+- **G (capturas):** relevante, porque pone a la vista los hallazgos de mayor impacto. Se sugiere evaluar unir G.10 y G.11 en una sola figura de compatibilidad: CP-09 aprobó sin incidentes y aporta menos que los hallazgos. Es opcional.
+
+**Problemas / decisiones:**
+- Los identificadores de los anexos B, D y G son de trabajo. Al consolidar hay que reemplazarlos, igual que en los apartados 5 a 8.
+- Las correcciones de §5.1 y de los anexos C y E son de hecho y no cambian ningún resultado, pero **Carla debe verlas**, porque ya había aprobado esos apartados.
+
+**Aprobación de Carlos (11-12):**
+- Antes de aprobar se revisó la coherencia de los apartados 1 a 8: las cifras coinciden en todos (49 ejecuciones; 39 de 40 casos, 15 aprobados y 24 fallidos; 39 incidentes: 1 crítico, 12 altos, 20 medios y 6 bajos), no quedan marcas `[COMPLETAR]` ni `[PARA DECIDIR]` y no hay totales antiguos (35 o 31 incidentes).
+- **Apartados 1 a 9 aprobados por Carlos.** Los encabezados ahora dicen "Aprobado por Carla el … y por Carlos el 11-12-2026"; se actualizaron T3, T4, T5, T10, T11 y T13 en `PROGRAMA.md` y en `docs/CONTEXTO_IA.md`. **Con esto, los 9 apartados están aprobados por ambos.**
+- Anexo F confirmado (ver arriba).
+
+**Para Carla:**
+- Revisa las correcciones de hecho de §5.1 y de los anexos C y E (Docker por equipo y comando de `navegador.test.mjs`).
+- Queda por decidir entre los dos la **severidad de INC-CG-11** (credenciales semilla iguales al nombre de usuario): hoy está en Alto, y sería Crítico si el dump se usa en producción.
+
+**Próximo paso (antes del lunes 14-12):** decidir la severidad de INC-CG-11; generar los gráficos de §6.1 y las imágenes de los diagramas de los apartados 1 y 7; consolidar los registros con `python3 qa/consolidar_registros.py` y reemplazar los ID de trabajo; armar el Word y el PDF; preparar la presentación y los guiones individuales.

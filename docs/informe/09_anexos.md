@@ -1,6 +1,6 @@
 # 9. Anexos
 
-> **Borrador de trabajo (IA, 03-12-2026). Aprobado por Carla el 06-12-2026 (anexo F en versión corta y anexo G de capturas). Pendiente: revisión de Carlos.**
+> **Borrador de trabajo (IA, 03-12-2026). Aprobado por Carla el 06-12-2026 (anexo F en versión corta y anexo G de capturas). Aprobado por Carlos el 11-12-2026, con correcciones de hecho en los anexos C y E.**
 > Las rutas son relativas a la raíz del repositorio del proyecto. Antes de entregar, verificar que cada ruta exista y que ninguna evidencia contenga credenciales ni tokens.
 
 ## Anexo A. Referencias
@@ -79,7 +79,7 @@ Todos los scripts están en `qa/`, leen las credenciales desde `qa/.env` (no ver
 | Script | Casos | Qué hace | Cómo se ejecuta |
 |---|---|---|---|
 | `api-autorizacion.test.mjs` | SEG-01 a 11, 16, 21; CP-01 | Pruebas de autorización y API por rol, con un resultado por caso y evidencia sin tokens | `node --env-file=qa/.env --test qa/api-autorizacion.test.mjs` |
-| `navegador.test.mjs` | FUN-01 | Recorrido de la interfaz por rol con Playwright y capturas | Ver el encabezado del script |
+| `navegador.test.mjs` | FUN-01 | Recorrido de la interfaz por rol con Playwright y capturas | `node --env-file=qa/.env --test qa/navegador.test.mjs` |
 | `SEG-22_sast_sca.ps1` | SEG-22 | `npm audit` del backend y del frontend, y Semgrep en Docker | `.\qa\SEG-22_sast_sca.ps1` |
 | `cp07-crud-load.k6.js` y `CP-07_carga.ps1` | CP-07 | Prueba de humo y carga con 200 usuarios; limpieza de los datos de prueba y de los tokens en la evidencia | `.\qa\CP-07_carga.ps1 -Perfil humo` / `-Perfil carga` |
 | `CP-12_lighthouse.ps1` y `cp12-sesion.mjs` | CP-12 | 10 mediciones de Lighthouse con sesión iniciada y caché vaciada antes de cada una | `.\qa\CP-12_lighthouse.ps1 -Automatico` |
@@ -126,7 +126,7 @@ app.use("/files/documentos", express.static(uploadsDir));
 | Componente | Versión |
 |---|---|
 | Sistema operativo | Windows 11 con WSL2 |
-| Docker | Docker Desktop, motor 29.7.2 |
+| Docker | Docker Desktop, motor 29.7.2 (equipo de Carlos); Docker Engine 29 en WSL2 (equipo de Carla, usado también para OWASP ZAP) |
 | Cuidarte+ | Versión 2.0 entregada por CreaLab (PostgreSQL 15, Node.js, Express 4.19, React 19, nginx) |
 | Node.js | 24.19.0 (scripts de autorización y navegador) y 26.13.1 (scripts de compatibilidad y rendimiento web) |
 | Navegadores | Google Chrome 158, Microsoft Edge 158, Mozilla Firefox 161 |

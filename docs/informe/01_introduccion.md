@@ -1,6 +1,6 @@
 # 1. Introducción y contexto del sistema
 
-> **Borrador de trabajo (IA, 01-12-2026). Aprobado por Carla el 03-12-2026. Pendiente: revisión de Carlos.**
+> **Borrador de trabajo (IA, 01-12-2026). Aprobado por Carla el 03-12-2026. Aprobado por Carlos el 11-12-2026.**
 > Fuentes: encargo de CreaLab (Caso B), ERS v2.0 (24-06-2026), código y `docker-compose.yml` entregados, e informe del ciclo de pruebas anterior. Los datos de arquitectura salen de los archivos de configuración; ninguna afirmación sobre el comportamiento en ejecución se da por verificada aquí (eso corresponde a los apartados 5 y 6).
 
 ## 1.1 La empresa y el sistema

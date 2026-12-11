@@ -1,6 +1,6 @@
 # 6. Resultados, evidencias y análisis de hallazgos
 
-> **Borrador de trabajo (IA, 03-12-2026). Aprobado por Carla el 06-12-2026 (§6.5 con las figuras en el anexo G). Pendiente: revisión de Carlos.**
+> **Borrador de trabajo (IA, 03-12-2026). Aprobado por Carla el 06-12-2026 (§6.5 con las figuras en el anexo G). Aprobado por Carlos el 11-12-2026.**
 > Fuentes: registros de ejecución e incidentes al 03-12-2026, evidencias en `evidencias/` y el informe del ciclo de pruebas anterior. Los identificadores son de trabajo y se reemplazan al consolidar (ver apartado 5).
 
 ## 6.1 Resumen de resultados

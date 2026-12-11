@@ -1,6 +1,6 @@
 # 8. Conclusiones sobre calidad, seguridad y cumplimiento normativo
 
-> **Borrador de trabajo (IA, 03-12-2026). Aprobado por Carla el 06-12-2026. Pendiente: revisión de Carlos.**
+> **Borrador de trabajo (IA, 03-12-2026). Aprobado por Carla el 06-12-2026. Aprobado por Carlos el 11-12-2026.**
 > Fuentes: registros de ejecución e incidentes (`evidencias/registro_ejecuciones_*.csv` e `incidentes_*.csv`, al 04-12-2026), lista de verificación normativa SEG-25 y el informe del ciclo de pruebas anterior (`referencia_ep3/EP3_Informe_final.pdf`). Los identificadores de incidentes son de trabajo y se reemplazan al consolidar.
 
 ## 8.1 Grado de cumplimiento de la versión 2.0

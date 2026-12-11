@@ -1,6 +1,6 @@
 # 4. Diseño de casos de prueba
 
-> **Borrador de trabajo (IA, 01-12-2026). Aprobado por Carla el 03-12-2026. Pendiente: revisión de Carlos.**
+> **Borrador de trabajo (IA, 01-12-2026). Aprobado por Carla el 03-12-2026. Aprobado por Carlos el 11-12-2026.**
 > Los resultados esperados salen del ERS v2.0 y de la clasificación del apartado 2. Los **resultados obtenidos** se registran solo al ejecutar, en `evidencias/registro_ejecuciones_<persona>.csv`.
 
 ## 4.1 Criterios de diseño

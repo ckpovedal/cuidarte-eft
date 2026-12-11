@@ -1,6 +1,6 @@
 # 3. Ajustes del plan de pruebas
 
-> **Borrador de trabajo (IA, 01-12-2026). Aprobado por Carla el 03-12-2026. Pendiente: revisión de Carlos.**
+> **Borrador de trabajo (IA, 01-12-2026). Aprobado por Carla el 03-12-2026. Aprobado por Carlos el 11-12-2026.**
 > Base: el plan del ciclo de pruebas anterior (`referencia_ep3/EP3_Informe_final.pdf`, apartado 3), ajustado a la versión 2.0 del ERS y al código entregado de la versión 2.0.
 
 ## 3.1 Introducción y objetivos
@@ -159,7 +159,7 @@ La versión de cada herramienta se registra al ejecutarla.
 | Vie 4-12 | ZAP pasivo y activo (SEG-13 y 14); FUN-01, 04, 07 y 08; SEG-20, 23 y 24; CP-11; CP-09 | Carla / Carlos |
 | Sáb 5-12 | Lista de verificación normativa (SEG-25); resultados, comparación con el ciclo de pruebas anterior, mejora, mantenimiento y conclusiones; armado del informe | Ambos |
 | Dom 6-12 | Preparación y ensayo de la presentación de resultados | Ambos |
-| Lun 7-12 | Presentación del informe de resultados a CreaLab | Ambos |
+| Lun 14-12 | Presentación del informe de resultados a CreaLab | Ambos |
 
 ## 3.10 Supuestos y riesgos del plan
 

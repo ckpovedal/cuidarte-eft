@@ -1,6 +1,6 @@
 # 2. Clasificación de requerimientos
 
-> **Borrador de trabajo (IA, 01-12-2026). Aprobado por Carla el 03-12-2026. Pendiente: revisión de Carlos.**
+> **Borrador de trabajo (IA, 01-12-2026). Aprobado por Carla el 03-12-2026. Aprobado por Carlos el 11-12-2026.**
 > La columna "Observación preliminar" registra **hipótesis** de la lectura inicial del código y regresiones del ciclo de pruebas anterior por comprobar. **No son resultados**: solo orientan el diseño de casos, y se confirman o descartan con la herramienta de cada caso (apartados 4 a 6).
 
 ## 2.1 Criterios de clasificación

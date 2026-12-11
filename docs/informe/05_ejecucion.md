@@ -1,6 +1,6 @@
 # 5. Ejecución de pruebas
 
-> **Borrador de trabajo (IA, 03-12-2026). Aprobado por Carla el 06-12-2026. Pendiente: revisión de Carlos.**
+> **Borrador de trabajo (IA, 03-12-2026). Aprobado por Carla el 06-12-2026. Aprobado por Carlos el 11-12-2026.**
 > Fuente única: `evidencias/registro_ejecuciones_carla.csv` y `registro_ejecuciones_carlos.csv` (49 ejecuciones al 04-12-2026). Los identificadores de ejecución (EJ-…) e incidente (INC-…) son **de trabajo**; al consolidar con `qa/consolidar_registros.py` se reemplazan por los definitivos usando la columna "ID de trabajo".
 
 ## 5.1 Ambiente y condiciones de ejecución
@@ -9,7 +9,7 @@ Todas las pruebas se ejecutaron sobre la **versión 2.0 de Cuidarte+ instalada l
 
 | Elemento | Detalle |
 |---|---|
-| Equipos | Dos equipos con Windows 11 (uno por integrante), con Docker Desktop y WSL2 |
+| Equipos | Dos equipos con Windows 11 y WSL2 (uno por integrante): Docker Desktop en el de Carlos y Docker Engine en WSL2 en el de Carla |
 | Aplicación | Puertos 3334 (frontend), 4445 (API) y 15443 (BD), configurados en un `.env` local no versionado, con secretos generados para el ambiente de pruebas |
 | Datos de prueba | Usuarios semilla del dump (`admin`, `medico` y `paciente`), pacientes y exámenes ficticios creados en FUN-02, FUN-03, FUN-05 y FUN-06, y documentos ficticios de `qa/datos/` |
 | Credenciales | Solo en `qa/.env`, ignorado por git. Ningún script, evidencia ni este informe contiene contraseñas o tokens; los reportes se revisaron antes de versionarse |

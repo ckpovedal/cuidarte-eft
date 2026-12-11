@@ -1,6 +1,6 @@
 # 7. Propuesta de mejora y plan de mantenimiento
 
-> **Borrador de trabajo (IA, 01-12-2026). Carla revisó y aprobó el 03-12-2026 lo redactado hasta ese momento. El 03-12-2026 se completó la §7.1 con los incidentes registrados (39 al 04-12-2026, tras los complementos de ese día) y se llenaron las marcas `[COMPLETAR]` (§7.2.5 y §7.3). Carla aprobó el apartado completo el 06-12-2026. Pendiente: revisión de Carlos.**
+> **Borrador de trabajo (IA, 01-12-2026). Carla revisó y aprobó el 03-12-2026 lo redactado hasta ese momento. El 03-12-2026 se completó la §7.1 con los incidentes registrados (39 al 04-12-2026, tras los complementos de ese día) y se llenaron las marcas `[COMPLETAR]` (§7.2.5 y §7.3). Carla aprobó el apartado completo el 06-12-2026. Aprobado por Carlos el 11-12-2026.**
 > Base: plan de mantenimiento y Figura 1 del ciclo de pruebas anterior (`referencia_ep3/EP3_Informe_final.pdf`, §3.5 y cap. 7), actualizados con las herramientas de la versión 2.0 y los resultados registrados.
 > **Regla:** solo se citan incidentes que figuran en `evidencias/incidentes_<persona>.csv`. Los identificadores son **de trabajo** (INC-CP-…, INC-CG-…, INC-01 a 10); al consolidar con `qa/consolidar_registros.py` se renumeran por severidad y se reemplazan aquí usando la columna "ID de trabajo".
 

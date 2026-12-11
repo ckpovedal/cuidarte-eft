@@ -462,6 +462,8 @@ Formato de cada entrada:
 ### Propuesta para Carla: severidad de INC-CG-11 (Alto → Crítico)
 
 > **No se ha cambiado nada:** el CSV, los apartados y los gráficos siguen con INC-CG-11 en Alto hasta que Carla responda. **Carla: anota aquí tu decisión** ("De acuerdo con Crítico" o "Mantener en Alto", con tus observaciones).
+>
+> **Decisión de Carla (11-12): De acuerdo con Crítico.** Ya aplicado (ver la entrada siguiente).
 
 **El hallazgo (EJ-CG-012, `evidencias/20261204_SEG-19_credenciales_semilla.txt`):** el dump entregado crea `admin`, `medico` y `paciente` con la contraseña igual al nombre de usuario, y los tres inician sesión y reciben un token (HTTP 200).
 
@@ -484,3 +486,50 @@ Formato de cada entrada:
 - **Gráficos de §6.1:** se generan **después** de esta decisión, para no rehacerlos.
 
 **Próximo paso (antes del lunes 14-12):** que Carla responda sobre la severidad de INC-CG-11; generar los gráficos de §6.1 y las imágenes de los diagramas de los apartados 1 y 7; consolidar los registros con `python3 qa/consolidar_registros.py` y reemplazar los ID de trabajo; armar el Word y el PDF; preparar la presentación y los guiones individuales.
+
+---
+
+## 2026-12-11 — INC-CG-11 a Crítico y validación de las correcciones de Carlos (Carla)
+**Tareas:** T10, T11
+
+**Hecho:**
+- **Correcciones de Carlos aprobadas por Carla:** §5.1 y anexo E (Docker Desktop en el equipo de Carlos y Docker Engine en WSL2 en el de Carla) y anexo C (comando real de `navegador.test.mjs`). Son correctas y no requieren más cambios.
+- **INC-CG-11 sube de Alto a Crítico**, según la propuesta de Carlos. Se verificó además que el `README.md` no menciona los usuarios semilla ni pide cambiar sus contraseñas. Cambios aplicados:
+  - `evidencias/incidentes_carlos.csv`: severidad "Crítico" y el motivo en "Seguimiento" (solo cambió esa fila).
+  - Conteo nuevo: **39 incidentes: 2 críticos, 11 altos, 20 medios y 6 bajos.**
+  - Apartado 6: tabla resumen y §6.3 ("los 2 incidentes críticos y 6 de los 11 altos").
+  - Apartado 7: conteo de §7.1, frente 1 ("incidentes críticos (los dos)") y severidad en la tabla de §7.1.2.
+  - Apartado 8: conteo, fila de Seguridad y conclusión general ("los dos incidentes críticos y los once altos").
+  - SEG-25, exigencia 1: se anota que INC-CG-11 es crítico (el resultado sigue en "No cumple").
+
+**Para Carlos:**
+- Puedes generar los **gráficos de §6.1** con el conteo nuevo (2, 11, 20 y 6).
+- El siguiente paso es **consolidar** (`python3 qa/consolidar_registros.py`): con la severidad ya decidida, la numeración final no debería cambiar.
+
+**Próximo paso (antes del lunes 14-12):** consolidar y reemplazar los ID de trabajo; gráficos y diagramas; armar el Word y el PDF; presentación y guiones.
+
+---
+
+## 2026-12-11 — Consolidación de registros e ID definitivos (Carla)
+**Tareas:** T11
+
+**Hecho:**
+- `python3 qa/consolidar_registros.py` (con INC-CG-11 ya en Crítico): **49 ejecuciones y 39 incidentes**. Generó `evidencias/registro_consolidado.csv` e `incidentes_consolidado.csv` (se versionan; el anexo B los cita).
+- **Numeración final por severidad:** INC-01 y 02 críticos (INC-CP-20 e INC-CG-11), INC-03 a 13 altos, INC-14 a 33 medios e INC-34 a 39 bajos. La equivalencia está en la columna "ID de trabajo" de `incidentes_consolidado.csv`.
+- **Se reemplazaron 278 menciones** de ID de trabajo por los finales, de una sola vez (sin cadenas de reemplazo), en los apartados 1 y 5 a 9 y en SEG-25. Las listas abreviadas ("INC-CP-11, 12" o "INC-CG-08 a 12") se escribieron completas. Se verificó que los 39 incidentes finales aparecen en el informe y que no queda ningún ID con iniciales. Las ejecuciones conservan su ID (EJ-…).
+- Las notas internas de los apartados 5, 6 y 7 ahora dicen que los ID son finales.
+- **Los CSV por persona, la bitácora y `CONTEXTO_IA.md` mantienen los ID de trabajo** (son registros históricos).
+- **Verificación posterior (a pedido de Carla):**
+  - Los reemplazos son exactos: al repetirlos sobre una copia previa, los archivos coinciden línea por línea (solo difieren las 3 notas internas editadas a mano).
+  - Apartado 5: el incidente y el estado de cada una de las 49 filas coinciden con `registro_consolidado.csv`.
+  - Apartado 7: cada incidente aparece una sola vez en la tabla de frentes (39 de 39), y cada fila de §7.1.2 a §7.1.4 está bajo la severidad correcta.
+  - §6.5 y anexo G: el caso de cada figura coincide con el caso de su incidente.
+  - Conteos "2 críticos, 11 altos, 20 medios y 6 bajos" iguales en los apartados 6, 7 y 8.
+- **Correcciones durante la verificación:**
+  - Se quitó del "Seguimiento" de INC-CG-11 (`incidentes_carlos.csv`) la credencial escrita, que había agregado la IA; ahora dice "las credenciales del administrador semilla". Regla del proyecto: no escribir contraseñas en las evidencias.
+  - `qa/consolidar_registros.py` leía sus propias salidas (`incidentes_consolidado.csv` coincide con `incidentes_*.csv`) y fallaba al ejecutarse por segunda vez. Ahora las omite; se volvió a ejecutar con el mismo resultado.
+
+**Para Carlos:** si citas incidentes en los gráficos, la presentación o los guiones, usa la numeración final (INC-01 a 39).
+
+**Próximo paso:** gráficos de §6.1 y diagramas (Carlos); armar el Word y el PDF; presentación del 14-12.
+

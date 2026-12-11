@@ -31,6 +31,8 @@ PATRON_INC = re.compile(r"INC-(?:[A-Z]{2}-)?\d+")
 def leer(patron):
     encabezado, filas = None, []
     for ruta in sorted(glob.glob(str(EVID / patron))):
+        if ruta.endswith("_consolidado.csv"):
+            continue  # salidas de este mismo script
         with open(ruta, encoding="utf-8-sig", newline="") as h:
             datos = list(csv.reader(h, delimiter=";"))
         if not datos:

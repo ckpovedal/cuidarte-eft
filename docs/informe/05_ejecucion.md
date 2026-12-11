@@ -1,7 +1,7 @@
 # 5. Ejecución de pruebas
 
 > **Borrador de trabajo (IA, 03-12-2026). Aprobado por Carla el 06-12-2026. Aprobado por Carlos el 11-12-2026.**
-> Fuente única: `evidencias/registro_ejecuciones_carla.csv` y `registro_ejecuciones_carlos.csv` (49 ejecuciones al 04-12-2026). Los identificadores de ejecución (EJ-…) e incidente (INC-…) son **de trabajo**; al consolidar con `qa/consolidar_registros.py` se reemplazan por los definitivos usando la columna "ID de trabajo".
+> Fuente única: `evidencias/registro_ejecuciones_carla.csv` y `registro_ejecuciones_carlos.csv` (49 ejecuciones al 04-12-2026). Registros consolidados el 11-12-2026 con `qa/consolidar_registros.py`: los incidentes usan la **numeración final** (INC-01 a INC-39, por severidad); la equivalencia con el ID de trabajo está en `evidencias/incidentes_consolidado.csv`. Las ejecuciones conservan su ID (EJ-…), que es el de `evidencias/registro_consolidado.csv`.
 
 ## 5.1 Ambiente y condiciones de ejecución
 
@@ -58,55 +58,55 @@ Todos los scripts están en `qa/` (anexo C) y pueden volver a ejecutarse tras ca
 
 | ID | Fecha | Ejecutor | Caso | Tipo de prueba | Herramienta | Estado | Incidentes |
 |---|---|---|---|---|---|---|---|
-| EJ-001 | 01-12 | Carla | SEG-19 | Configuración | docker | Fallido | INC-01 |
+| EJ-001 | 01-12 | Carla | SEG-19 | Configuración | docker | Fallido | INC-03 |
 | EJ-002 | 01-12 | Carla | FUN-02 | Funcional | Navegador, psql | Aprobado | — |
-| EJ-003 | 01-12 | Carlos | SEG-22 | SCA (backend) | npm audit | Fallido | INC-02 |
-| EJ-004 | 01-12 | Carlos | SEG-22 | SCA (frontend) | npm audit | Fallido | INC-03 |
-| EJ-005 | 01-12 | Carlos | SEG-22 | SAST | Semgrep | Fallido | INC-04 |
-| EJ-006 | 01-12 | Carla | FUN-03 | Funcional | Navegador, psql | Fallido | INC-05, 06, 07, 08 |
-| EJ-007 | 01-12 | Carla | FUN-05 | Funcional y regresión | Navegador, Swagger, psql | Fallido | INC-09, INC-10 |
-| EJ-CP-008 | 01-12 | Carla | FUN-06 | Funcional y regresión | Navegador, psql | Fallido | INC-CP-11, 12 |
-| EJ-CP-009 | 01-12 | Carla | FUN-08 | Funcional | Navegador, DevTools | Fallido | INC-CP-13, 14 |
+| EJ-003 | 01-12 | Carlos | SEG-22 | SCA (backend) | npm audit | Fallido | INC-04 |
+| EJ-004 | 01-12 | Carlos | SEG-22 | SCA (frontend) | npm audit | Fallido | INC-14 |
+| EJ-005 | 01-12 | Carlos | SEG-22 | SAST | Semgrep | Fallido | INC-15 |
+| EJ-006 | 01-12 | Carla | FUN-03 | Funcional | Navegador, psql | Fallido | INC-16, INC-17, INC-34, INC-18 |
+| EJ-007 | 01-12 | Carla | FUN-05 | Funcional y regresión | Navegador, Swagger, psql | Fallido | INC-19, INC-05 |
+| EJ-CP-008 | 01-12 | Carla | FUN-06 | Funcional y regresión | Navegador, psql | Fallido | INC-20, INC-21 |
+| EJ-CP-009 | 01-12 | Carla | FUN-08 | Funcional | Navegador, DevTools | Fallido | INC-22, INC-23 |
 | EJ-CP-010 | 02-12 | Carla | SEG-01 | Autorización y sesión | Script de autorización | Aprobado | — |
 | EJ-CP-011 | 02-12 | Carla | SEG-02 | Autorización y sesión | Script de autorización | Aprobado | — |
 | EJ-CP-012 | 02-12 | Carla | SEG-03 | Autorización y sesión | Script de autorización | Aprobado | — |
-| EJ-CP-013 | 02-12 | Carla | SEG-04 | Autorización y sesión | Script de autorización | Fallido | INC-CP-19 |
+| EJ-CP-013 | 02-12 | Carla | SEG-04 | Autorización y sesión | Script de autorización | Fallido | INC-35 |
 | EJ-CP-014 | 02-12 | Carla | SEG-05 | Autorización y sesión | Script de autorización | Aprobado | — |
-| EJ-CP-015 | 02-12 | Carla | SEG-06 | Autorización y sesión | Script de autorización | Fallido | INC-CP-16 |
+| EJ-CP-015 | 02-12 | Carla | SEG-06 | Autorización y sesión | Script de autorización | Fallido | INC-06 |
 | EJ-CP-016 | 02-12 | Carla | SEG-07 | Autorización y sesión | Script de autorización | Aprobado | — |
 | EJ-CP-017 | 02-12 | Carla | SEG-08 | Autorización y sesión | Script de autorización | Aprobado | — |
 | EJ-CP-018 | 02-12 | Carla | SEG-09 | Autorización y sesión | Script de autorización | Aprobado | — |
-| EJ-CP-019 | 02-12 | Carla | SEG-10 | Autorización y sesión | Script de autorización | Fallido | INC-CP-13 |
+| EJ-CP-019 | 02-12 | Carla | SEG-10 | Autorización y sesión | Script de autorización | Fallido | INC-22 |
 | EJ-CP-020 | 02-12 | Carla | SEG-11 | Autorización y sesión | Script de autorización | Aprobado | — |
-| EJ-CP-021 | 02-12 | Carla | SEG-16 | Autorización y sesión | Script de autorización | Fallido | INC-CP-17, 18 |
-| EJ-CP-022 | 02-12 | Carla | SEG-21 | Autorización y sesión | Script de autorización | Fallido | INC-CP-14, 15 |
+| EJ-CP-021 | 02-12 | Carla | SEG-16 | Autorización y sesión | Script de autorización | Fallido | INC-07, INC-25 |
+| EJ-CP-022 | 02-12 | Carla | SEG-21 | Autorización y sesión | Script de autorización | Fallido | INC-23, INC-24 |
 | EJ-CP-023 | 02-12 | Carla | CP-01 | Rendimiento | Script de autorización | Aprobado | — |
-| EJ-CP-024 | 02-12 | Carla | SEG-15 | Almacenamiento de credenciales | psql | Fallido | INC-CP-20 |
+| EJ-CP-024 | 02-12 | Carla | SEG-15 | Almacenamiento de credenciales | psql | Fallido | INC-01 |
 | EJ-CP-025 | 02-12 | Carla | SEG-12 | Acceso directo a archivos | curl, navegador | Aprobado | — |
-| EJ-CP-026 | 02-12 | Carla | SEG-17 | Autenticación | curl | Fallido | INC-CP-21 |
-| EJ-CP-027 | 02-12 | Carla | SEG-18 | Transporte y cabeceras | curl | Fallido | INC-CP-22, 23 |
-| EJ-CP-028 | 02-12 | Carla | SEG-20 | Datos en reposo | psql | Fallido | INC-CP-24 |
+| EJ-CP-026 | 02-12 | Carla | SEG-17 | Autenticación | curl | Fallido | INC-08 |
+| EJ-CP-027 | 02-12 | Carla | SEG-18 | Transporte y cabeceras | curl | Fallido | INC-09, INC-26 |
+| EJ-CP-028 | 02-12 | Carla | SEG-20 | Datos en reposo | psql | Fallido | INC-10 |
 | EJ-CP-029 | 02-12 | Carla | SEG-23 | Registro de eventos | docker compose logs | Aprobado | — |
 | EJ-CP-030 | 02-12 | Carla | SEG-24 | Respaldo y recuperación | pg_dump, pg_restore | Aprobado | — |
 | EJ-CP-031 | 02-12 | Carla | CP-11 | Rendimiento (documentos) | curl | Aprobado | — |
-| EJ-CP-032 | 02-12 | Carla | FUN-01 | Funcional y usabilidad | Playwright | Fallido | INC-CP-25, 26 |
-| EJ-CP-033 | 03-12 | Carla | FUN-04 | Funcional | Navegador, psql | Fallido | INC-CP-18, 14 |
-| EJ-CP-034 | 03-12 | Carla | FUN-07 | Funcional y normativo | psql, navegador | Fallido | INC-CP-27, 28 |
-| EJ-CP-035 | 03-12 | Carla | CP-10 | Contrato de la API | Swagger, curl | Fallido | INC-CP-29 |
-| EJ-CP-036 | 03-12 | Carla | SEG-15 | Almacenamiento de credenciales | psql | Fallido | INC-CP-20, 17 |
-| EJ-CP-037 | 03-12 | Carla | SEG-19 | Configuración | grep, docker | Fallido | INC-CP-30 |
-| EJ-CP-038 | 03-12 | Carla | SEG-13 | DAST pasivo | OWASP ZAP | Fallido | INC-CP-23 |
-| EJ-CP-039 | 03-12 | Carla | SEG-14 | DAST activo | OWASP ZAP | Fallido | INC-CP-31, 15, 23 |
-| EJ-CP-040 | 03-12 | Carla | SEG-14 | DAST activo (2.ª corrida) | OWASP ZAP | Fallido | INC-CP-31, 15, 23 |
+| EJ-CP-032 | 02-12 | Carla | FUN-01 | Funcional y usabilidad | Playwright | Fallido | INC-36, INC-37 |
+| EJ-CP-033 | 03-12 | Carla | FUN-04 | Funcional | Navegador, psql | Fallido | INC-25, INC-23 |
+| EJ-CP-034 | 03-12 | Carla | FUN-07 | Funcional y normativo | psql, navegador | Fallido | INC-11, INC-30 |
+| EJ-CP-035 | 03-12 | Carla | CP-10 | Contrato de la API | Swagger, curl | Fallido | INC-39 |
+| EJ-CP-036 | 03-12 | Carla | SEG-15 | Almacenamiento de credenciales | psql | Fallido | INC-01, INC-07 |
+| EJ-CP-037 | 03-12 | Carla | SEG-19 | Configuración | grep, docker | Fallido | INC-31 |
+| EJ-CP-038 | 03-12 | Carla | SEG-13 | DAST pasivo | OWASP ZAP | Fallido | INC-26 |
+| EJ-CP-039 | 03-12 | Carla | SEG-14 | DAST activo | OWASP ZAP | Fallido | INC-12, INC-24, INC-26 |
+| EJ-CP-040 | 03-12 | Carla | SEG-14 | DAST activo (2.ª corrida) | OWASP ZAP | Fallido | INC-12, INC-24, INC-26 |
 | EJ-CP-041 | 03-12 | Carla | SEG-25 | Normativo | Lista de verificación | Fallido | (cita los existentes) |
-| EJ-CG-006 | 03-12 | Carlos | CP-07 | Carga y rendimiento | k6 | Fallido | INC-CG-06 |
-| EJ-CG-007 | 03-12 | Carlos | CP-07 (ambiente) | Configuración y despliegue | Docker Compose | Fallido | INC-CG-05 |
-| EJ-CG-008 | 03-12 | Carlos | CP-12 | Rendimiento web y accesibilidad | Lighthouse | Fallido | INC-CG-07, 08 |
+| EJ-CG-006 | 03-12 | Carlos | CP-07 | Carga y rendimiento | k6 | Fallido | INC-27 |
+| EJ-CG-007 | 03-12 | Carlos | CP-07 (ambiente) | Configuración y despliegue | Docker Compose | Fallido | INC-38 |
+| EJ-CG-008 | 03-12 | Carlos | CP-12 | Rendimiento web y accesibilidad | Lighthouse | Fallido | INC-28, INC-29 |
 | EJ-CG-009 | 03-12 | Carlos | CP-09 | Compatibilidad | Chrome, Edge, Firefox | Aprobado | — |
-| EJ-CG-010 | 04-12 | Carlos | FUN-02 (complemento) | Funcional (regresión) | Solicitudes a la API | Fallido | INC-CG-09 |
-| EJ-CG-011 | 04-12 | Carlos | SEG-19 (complemento) | Configuración (regresión) | Docker CLI, psql | Fallido | INC-CG-10 |
-| EJ-CG-012 | 04-12 | Carlos | SEG-19 (complemento) | Credenciales por defecto | Solicitudes a la API | Fallido | INC-CG-11 |
-| EJ-CG-013 | 04-12 | Carlos | CP-12 (complemento) | Accesibilidad (tamaño de fuente) | Chrome, Edge, Firefox | Fallido | INC-CG-12 |
+| EJ-CG-010 | 04-12 | Carlos | FUN-02 (complemento) | Funcional (regresión) | Solicitudes a la API | Fallido | INC-32 |
+| EJ-CG-011 | 04-12 | Carlos | SEG-19 (complemento) | Configuración (regresión) | Docker CLI, psql | Fallido | INC-13 |
+| EJ-CG-012 | 04-12 | Carlos | SEG-19 (complemento) | Credenciales por defecto | Solicitudes a la API | Fallido | INC-02 |
+| EJ-CG-013 | 04-12 | Carlos | CP-12 (complemento) | Accesibilidad (tamaño de fuente) | Chrome, Edge, Firefox | Fallido | INC-33 |
 
 Las cuatro ejecuciones "complemento" no cambian el estado de los casos diseñados: cierran puntos que quedaron sin evaluar (dos regresiones del ciclo anterior, la hipótesis P14 y el tamaño de fuente que Lighthouse 13 ya no mide) y se informan junto al caso más cercano.
 
@@ -118,11 +118,11 @@ Durante la ejecución se presentaron situaciones que obligaron a repetir o ajust
 
 | Caso | Situación | Tratamiento |
 |---|---|---|
-| CP-07 (ambiente) | La versión no se construyó desde un clon limpio en Windows: faltaba una carpeta copiada por el Dockerfile y el script de inicio de la BD tenía saltos de línea CRLF, por lo que la BD quedó vacía | Se corrigió solo en el ambiente local, sin modificar el código entregado, y se registró como incidente (INC-CG-05) |
+| CP-07 (ambiente) | La versión no se construyó desde un clon limpio en Windows: faltaba una carpeta copiada por el Dockerfile y el script de inicio de la BD tenía saltos de línea CRLF, por lo que la BD quedó vacía | Se corrigió solo en el ambiente local, sin modificar el código entregado, y se registró como incidente (INC-38) |
 | CP-07 | La primera prueba de humo falló por un error del script de carga (los identificadores llegan como texto desde PostgreSQL) | Se corrigió el script; la prueba de humo posterior pasó con 0 % de errores antes de la carga con 200 usuarios |
 | CP-12 | La primera corrida entregó tiempos irreales (LCP de 0,10 s en móvil) porque la opción que conserva la sesión impedía vaciar la caché del navegador | Se descartó para rendimiento, se agregó el vaciado de caché antes de cada medición y se repitieron las 10 mediciones en frío. La corrida descartada se conserva con su motivo |
 | CP-12 | Una medición falló por un error de la herramienta (`NO_FCP`) | Se repitió con el mismo procedimiento y quedó anotada en el contexto de la evidencia |
 | CP-09 | La primera corrida no evaluó Firefox por un error del script, y la segunda se hizo con las listas vacías | Se corrigió el script y se creó un examen ficticio para cubrir tablas con datos; ambas corridas previas se conservan con su motivo |
-| SEG-14 | En la primera corrida activa, el backend se cayó 5 veces y el escaneo terminó con cobertura parcial | Se registró como incidente (INC-CP-31) y se hizo una segunda corrida sin la operación que provocaba la caída, para cubrir el resto de la API. Después se restauró la BD desde el respaldo previo |
+| SEG-14 | En la primera corrida activa, el backend se cayó 5 veces y el escaneo terminó con cobertura parcial | Se registró como incidente (INC-12) y se hizo una segunda corrida sin la operación que provocaba la caída, para cubrir el resto de la API. Después se restauró la BD desde el respaldo previo |
 | SEG-15 y SEG-19 | Cada caso tenía un paso pendiente después de la primera ejecución | Se completaron en una segunda ejecución (EJ-CP-036 y EJ-CP-037) |
 | FUN-01 | El script de navegador necesitó 3 corridas de ajuste | Se informa solo la corrida final |

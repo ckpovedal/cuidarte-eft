@@ -5,11 +5,11 @@
 
 ## 8.1 Grado de cumplimiento de la versión 2.0
 
-Se ejecutaron **39 de los 40 casos** diseñados, en 49 ejecuciones registradas con su evidencia (incluidos 4 complementos que cerraron puntos sin evaluar). **15 casos aprobaron y 24 fallaron**. El único caso sin ejecutar es la prueba de usabilidad con adultos mayores (CP-08), que requiere participantes reales y quedó fuera del alcance acordado. Las fallas originaron **39 incidentes: 1 crítico, 12 altos, 20 medios y 6 bajos**.
+Se ejecutaron **39 de los 40 casos** diseñados, en 49 ejecuciones registradas con su evidencia (incluidos 4 complementos que cerraron puntos sin evaluar). **15 casos aprobaron y 24 fallaron**. El único caso sin ejecutar es la prueba de usabilidad con adultos mayores (CP-08), que requiere participantes reales y quedó fuera del alcance acordado. Las fallas originaron **39 incidentes: 2 críticos, 11 altos, 20 medios y 6 bajos**.
 
 | Característica (ISO/IEC 25010) | Grado de cumplimiento | Evidencia principal |
 |---|---|---|
-| **Seguridad** | **No cumple** | Contraseñas en texto plano (crítico), administrador con contraseña igual a su nombre de usuario, API conectada a la BD como superusuario, sin TLS, datos de salud sin cifrar, sin cierre de sesión ni límite de intentos. Sí resiste la inyección SQL, los tokens falsificados y el acceso de un paciente a los datos de otro |
+| **Seguridad** | **No cumple** | Contraseñas en texto plano y administrador con contraseña igual a su nombre de usuario (ambos críticos), API conectada a la BD como superusuario, sin TLS, datos de salud sin cifrar, sin cierre de sesión ni límite de intentos. Sí resiste la inyección SQL, los tokens falsificados y el acceso de un paciente a los datos de otro |
 | **Adecuación funcional** | Parcial | Registro, búsqueda y edición de pacientes y exámenes funcionan, pero la eliminación de exámenes es física, la auditoría omite acciones críticas, solo se aceptan PDF y el paciente no puede abrir el detalle de su examen |
 | **Fiabilidad** | Parcial | El respaldo se restaura completo (SEG-24), pero una solicitud malformada hace caer el backend (5 caídas durante el escaneo activo) |
 | **Eficiencia de desempeño** | No cumple | Estable con 200 usuarios (0 % de errores), pero con un p95 de 1.030 ms frente a 300 ms; en el celular, las páginas con sesión tardan más de 5 s frente a 2 s |
@@ -19,7 +19,7 @@ Se ejecutaron **39 de los 40 casos** diseñados, en 49 ejecuciones registradas c
 
 En el plano normativo, la lista de verificación (SEG-25) contrasta 14 exigencias de las leyes 19.628, 21.719, 20.584 y 21.663 con los resultados: **2 se cumplen, 4 se cumplen en parte y 8 no se cumplen**.
 
-**Conclusión general:** la versión 2.0 de Cuidarte+ **no está en condiciones de tratar datos de salud en producción**. El ERS exige "pruebas de penetración sin hallazgos críticos", y el criterio de salida del plan impide recomendar el paso a producción con un incidente crítico abierto. Se mantiene esta recomendación hasta que se corrijan el incidente crítico y los doce altos y se vuelva a ejecutar la batería completa de pruebas.
+**Conclusión general:** la versión 2.0 de Cuidarte+ **no está en condiciones de tratar datos de salud en producción**. El ERS exige "pruebas de penetración sin hallazgos críticos", y el criterio de salida del plan impide recomendar el paso a producción con incidentes críticos abiertos. Se mantiene esta recomendación hasta que se corrijan los dos incidentes críticos y los once altos y se vuelva a ejecutar la batería completa de pruebas.
 
 ## 8.2 La calidad: funcionar no es lo mismo que cumplir
 
@@ -52,7 +52,7 @@ Las leyes que rigen a Cuidarte+ no son un requisito que se revise al final: en e
 |---|---|---|
 | Requerimientos | Las leyes se traducen en requerimientos verificables | La Ley 20.584 exige conservar la ficha clínica íntegra; el ERS lo concreta como "eliminación lógica con confirmación" (RF-3.3) |
 | Diseño de pruebas | La estrategia prioriza por riesgo legal | El acceso indebido a datos de salud (Ley 20.584, arts. 12 y 13) fue la prioridad 1 del plan, con casos dedicados al acceso entre pacientes |
-| Ejecución | Las pruebas detectan incumplimientos concretos | FUN-05 mostró que la eliminación de exámenes es física: el antecedente clínico se pierde, en contra de la Ley 20.584 (INC-10) |
+| Ejecución | Las pruebas detectan incumplimientos concretos | FUN-05 mostró que la eliminación de exámenes es física: el antecedente clínico se pierde, en contra de la Ley 20.584 (INC-05) |
 | Mantenimiento | La normativa cambia y el sistema debe adaptarse | La Ley 21.855 trasladó la vigencia de la Ley 21.719 al 15-10-2027; el plan incorpora una revisión normativa periódica y fija esa fecha como plazo para cerrar las brechas |
 
 Hoy rige la Ley 19.628, y las brechas de protección de datos (credenciales en texto plano, sin TLS y datos de salud sin cifrar) ya incumplen su deber de cuidado sobre datos sensibles. Frente a la Ley 21.719, esas mismas brechas son las prioritarias antes del 15-10-2027, cuando la falta de medidas de seguridad sobre datos de salud quedará expuesta a sanciones elevadas y a la obligación de informar las vulneraciones. A su vez, la trazabilidad incompleta (no se registran las descargas de documentos ni los intentos fallidos de login) impediría saber qué datos se vieron afectados en una brecha, y con ello cumplir el deber de reportar incidentes que la Ley 21.663 impone a los prestadores de salud, que son los clientes de CreaLab.

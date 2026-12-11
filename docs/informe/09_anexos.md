@@ -92,7 +92,7 @@ Todos los scripts están en `qa/`, leen las credenciales desde `qa/.env` (no ver
 
 Los fragmentos se incluyen como respaldo de hallazgos que **ya detectó una herramienta o una prueba**; no son hallazgos nuevos.
 
-**D.1 Comparación de la contraseña en el login** (`BACKEND/src/routes/auth.js`, líneas 20 a 23). Detectado por Semgrep (INC-04) y confirmado en la BD por SEG-15 (INC-CP-20):
+**D.1 Comparación de la contraseña en el login** (`BACKEND/src/routes/auth.js`, líneas 20 a 23). Detectado por Semgrep (INC-15) y confirmado en la BD por SEG-15 (INC-01):
 
 ```js
 const user = result.rows[0];
@@ -103,7 +103,7 @@ if (user.contrasena !== password) {
 
 La contraseña recibida se compara directamente con el valor almacenado, lo que solo es posible si se guarda sin hash. La corrección propuesta es `bcrypt.compare(password, user.contrasena)`.
 
-**D.2 Valores por defecto de los secretos** (`docker-compose.yml`, líneas 7 y 35). Detectado por SEG-19 (INC-CP-30):
+**D.2 Valores por defecto de los secretos** (`docker-compose.yml`, líneas 7 y 35). Detectado por SEG-19 (INC-31):
 
 ```yaml
 POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
@@ -112,7 +112,7 @@ POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
 
 Si falta el `.env`, el despliegue usa en silencio secretos conocidos. La corrección propuesta es `${JWT_SECRET:?debe definirse}`, que hace fallar el despliegue.
 
-**D.3 CORS abierto y ruta estática sin autenticación** (`BACKEND/src/app.js`, líneas 21 y 43). Detectados por SEG-18, SEG-13 y SEG-12 (INC-CP-23 y observación de EJ-CP-025):
+**D.3 CORS abierto y ruta estática sin autenticación** (`BACKEND/src/app.js`, líneas 21 y 43). Detectados por SEG-18, SEG-13 y SEG-12 (INC-26 y observación de EJ-CP-025):
 
 ```js
 app.use(cors());
@@ -146,15 +146,15 @@ Figuras de los hallazgos de mayor impacto, citadas en el apartado 6.5. Cada una 
 
 | Figura | Caso / incidente | Archivo | Qué muestra |
 |---|---|---|---|
-| **G.1.** Contraseñas en texto plano | SEG-15 / INC-CP-20 (crítico) | `evidencias/20261202_SEG-15_contrasenas_bd.txt` y `20261203_SEG-15_paso2_post_usuarios.txt` (como tabla) | Largo almacenado y formato de las contraseñas, sin mostrar valores |
-| **G.2.** Sin límite de intentos | SEG-17 / INC-CP-21 | `evidencias/capturas/20261202_SEG-17_login_tras_intentos.png` | La cuenta entra normalmente después de 15 intentos fallidos |
-| **G.3.** Eliminación física de un examen | FUN-05 / INC-10 | `evidencias/capturas/20261201_FUN-05_6b_delete_admin_200.png` | DELETE responde 200 y el registro desaparece de la BD |
+| **G.1.** Contraseñas en texto plano | SEG-15 / INC-01 (crítico) | `evidencias/20261202_SEG-15_contrasenas_bd.txt` y `20261203_SEG-15_paso2_post_usuarios.txt` (como tabla) | Largo almacenado y formato de las contraseñas, sin mostrar valores |
+| **G.2.** Sin límite de intentos | SEG-17 / INC-08 | `evidencias/capturas/20261202_SEG-17_login_tras_intentos.png` | La cuenta entra normalmente después de 15 intentos fallidos |
+| **G.3.** Eliminación física de un examen | FUN-05 / INC-05 | `evidencias/capturas/20261201_FUN-05_6b_delete_admin_200.png` | DELETE responde 200 y el registro desaparece de la BD |
 | **G.4.** Resumen del escaneo activo de OWASP ZAP | SEG-14 (segunda corrida) | `evidencias/20261203_SEG-14_zap/activo2.html` (captura del resumen de alertas) | 0 alertas altas; alertas medias y bajas |
-| **G.5.** Mensaje interno de la BD enviado al cliente | FUN-08 / INC-CP-14 | `evidencias/capturas/20261201_FUN-08_4d_respuesta_500.png` | Error 500 con el mensaje de PostgreSQL |
-| **G.6.** Pantalla de pacientes visible para un paciente | FUN-01 / INC-CP-25 | `evidencias/capturas/20261202_FUN-01_paciente_restringida_pacientes.png` | Falta el control de rol en la interfaz |
-| **G.7.** Auditoría incompleta | FUN-07 / INC-CP-27 | `evidencias/capturas/20261203_FUN-07_pantalla_auditoria_1.png` | Registros de auditoría visibles para el administrador |
-| **G.8.** Carga con 200 usuarios | CP-07 / INC-CG-06 | `evidencias/20261203_CP-07_k6_carga.txt` (como tabla de umbrales) | p95 por operación frente al umbral de 300 ms |
-| **G.9.** Lighthouse en móvil | CP-12 / INC-CG-07 | `evidencias/20261203_CP-12_lighthouse/paciente_home_movil.report.html` (captura del resumen) | Rendimiento y LCP del inicio del paciente |
+| **G.5.** Mensaje interno de la BD enviado al cliente | FUN-08 / INC-23 | `evidencias/capturas/20261201_FUN-08_4d_respuesta_500.png` | Error 500 con el mensaje de PostgreSQL |
+| **G.6.** Pantalla de pacientes visible para un paciente | FUN-01 / INC-36 | `evidencias/capturas/20261202_FUN-01_paciente_restringida_pacientes.png` | Falta el control de rol en la interfaz |
+| **G.7.** Auditoría incompleta | FUN-07 / INC-11 | `evidencias/capturas/20261203_FUN-07_pantalla_auditoria_1.png` | Registros de auditoría visibles para el administrador |
+| **G.8.** Carga con 200 usuarios | CP-07 / INC-27 | `evidencias/20261203_CP-07_k6_carga.txt` (como tabla de umbrales) | p95 por operación frente al umbral de 300 ms |
+| **G.9.** Lighthouse en móvil | CP-12 / INC-28 | `evidencias/20261203_CP-12_lighthouse/paciente_home_movil.report.html` (captura del resumen) | Rendimiento y LCP del inicio del paciente |
 | **G.10.** Compatibilidad en Firefox, móvil | CP-09 | `evidencias/20261203_CP-09_compatibilidad/firefox_paciente_mis-resultados_movil.png` | Mis resultados del paciente en 390 px de ancho |
 | **G.11.** Compatibilidad en Edge, escritorio | CP-09 | `evidencias/20261203_CP-09_compatibilidad/edge_medico_examenes_escritorio.png` | Exámenes del médico en escritorio |
 

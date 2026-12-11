@@ -75,15 +75,15 @@ flowchart LR
 | Frontend | React 19, Vite, Material UI 7, Tailwind, axios, react-router 7 | SPA compilada y servida por nginx en el contenedor `cuidarteplus-frontend-et` |
 | Backend | Node.js, Express 4.19, jsonwebtoken 9, pg 8, yup, multer, swagger-ui-express | Rutas sin prefijo `/api`: `/autenticacion`, `/usuarios`, `/pacientes`, `/examenes`, `/documentos`, `/tipo-examen`, `/auditoria` y `/roles`. Documentación OpenAPI en `/docs` |
 | Base de datos | PostgreSQL 15 (alpine) | Se inicializa desde `BACKEND/sql/dump-cuidarteplus.sql`, con datos semilla y usuarios de prueba por rol |
-| Documentos | Columna `bytea` de `documentos_examen` en PostgreSQL | El volumen `BACKEND/uploads` y la ruta estática `/files/documentos` existen, pero las pruebas mostraron que están vacíos: los PDF se guardan dentro de la BD (FUN-06, INC-CP-12), no en el *storage* que pide el ERS |
+| Documentos | Columna `bytea` de `documentos_examen` en PostgreSQL | El volumen `BACKEND/uploads` y la ruta estática `/files/documentos` existen, pero las pruebas mostraron que están vacíos: los PDF se guardan dentro de la BD (FUN-06, INC-21), no en el *storage* que pide el ERS |
 | Despliegue | Docker Compose, 3 contenedores | Puertos y secretos configurados en el archivo `.env` (no versionado) |
 
 **Diferencias entre lo especificado y lo entregado, detectadas en la configuración y confirmadas con pruebas:**
 
 | Diferencia observada en la configuración | Requerimiento | Resultado de la prueba |
 |---|---|---|
-| Los puertos publicados son HTTP; no hay proxy TLS en el `docker-compose.yml` | NFR-SEG-1 | Confirmada: SEG-18 (INC-CP-22) |
-| Los puertos de los 3 servicios, incluida la base de datos, se publican en el host | Configuración segura | Confirmada: SEG-19 (INC-01) |
+| Los puertos publicados son HTTP; no hay proxy TLS en el `docker-compose.yml` | NFR-SEG-1 | Confirmada: SEG-18 (INC-09) |
+| Los puertos de los 3 servicios, incluida la base de datos, se publican en el host | Configuración segura | Confirmada: SEG-19 (INC-03) |
 | Los documentos se sirven además como archivos estáticos en `/files/documentos` | NFR-SEG-4; RF-4.4 | Sin exposición: la ruta existe sin autenticación, pero está vacía (SEG-12, aprobado con observación) |
 
 Estas diferencias orientaron la estrategia por riesgo del plan de pruebas (apartado 3). Su detalle y su severidad se informan en los apartados 5 y 6.

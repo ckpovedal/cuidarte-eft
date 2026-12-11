@@ -457,6 +457,30 @@ Formato de cada entrada:
 
 **Para Carla:**
 - Revisa las correcciones de hecho de §5.1 y de los anexos C y E (Docker por equipo y comando de `navegador.test.mjs`).
-- Queda por decidir entre los dos la **severidad de INC-CG-11** (credenciales semilla iguales al nombre de usuario): hoy está en Alto, y sería Crítico si el dump se usa en producción.
+- Queda por decidir entre los dos la **severidad de INC-CG-11** (credenciales semilla iguales al nombre de usuario). Carlos propone subirla a **Crítico**; el detalle está en la sección siguiente.
 
-**Próximo paso (antes del lunes 14-12):** decidir la severidad de INC-CG-11; generar los gráficos de §6.1 y las imágenes de los diagramas de los apartados 1 y 7; consolidar los registros con `python3 qa/consolidar_registros.py` y reemplazar los ID de trabajo; armar el Word y el PDF; preparar la presentación y los guiones individuales.
+### Propuesta para Carla: severidad de INC-CG-11 (Alto → Crítico)
+
+> **No se ha cambiado nada:** el CSV, los apartados y los gráficos siguen con INC-CG-11 en Alto hasta que Carla responda. **Carla: anota aquí tu decisión** ("De acuerdo con Crítico" o "Mantener en Alto", con tus observaciones).
+
+**El hallazgo (EJ-CG-012, `evidencias/20261204_SEG-19_credenciales_semilla.txt`):** el dump entregado crea `admin`, `medico` y `paciente` con la contraseña igual al nombre de usuario, y los tres inician sesión y reciben un token (HTTP 200).
+
+**Argumentos para Crítico:**
+1. **Encaja en la escala del propio informe (§2.1).** Crítico es lo que "expone datos de salud o credenciales sin control. Bloquea la puesta en producción"; Alto es lo que "compromete la autenticación, la autorización o la integridad". Con `admin`/`admin`, cualquiera accede como administrador a todos los pacientes, exámenes y PDF clínicos.
+2. **Toda instalación los crea.** `docker compose up` los genera siempre y no hay `.env` ni variable que lo evite. En INC-CP-30 (secretos por defecto, Medio), en cambio, el `.env` sí reemplaza los valores.
+3. **Nada advierte que haya que cambiarlas.** El README no presenta estos usuarios como de demostración ni pide cambiar las contraseñas, y el sistema no obliga a cambiarlas en el primer inicio de sesión. La condición de la nota actual ("sería Crítico si el dump se usa en producción") ya se cumple con lo que entregó CreaLab, porque nada separa los datos de prueba de los de producción.
+4. **Coherencia con INC-CP-20 (Crítico).** Para aprovechar las contraseñas en texto plano hay que leer la BD primero. INC-CG-11 se aprovecha desde la pantalla de login, al primer intento y sin herramientas. Sería incoherente dejar en una severidad menor el incidente más fácil de explotar.
+
+**Argumento para mantener Alto:** tratar a los usuarios semilla como datos de prueba que un operador cambiaría al instalar. Es débil, porque nada en lo entregado lo indica.
+
+**Si se acepta Crítico, cambia lo siguiente:**
+- **Conteo:** pasa de 1 crítico, 12 altos, 20 medios y 6 bajos a **2 críticos, 11 altos, 20 medios y 6 bajos** (39 incidentes en total, igual que hoy).
+- **Archivos:**
+  - `evidencias/incidentes_carlos.csv`: severidad y seguimiento.
+  - Apartados 5, 6 y 8: conteos. En §6.3, "7 de los 12 altos" pasa a "los 2 críticos y 6 de los 11 altos".
+  - Apartado 7: INC-CG-11 pasa a la tabla de críticos, dentro del frente 1 ("Credenciales y sesión").
+  - `PROGRAMA.md`, `docs/CONTEXTO_IA.md` y esta bitácora.
+- **SEG-25 no cambia:** INC-CG-11 ya figura en la exigencia 1, que sigue en "No cumple".
+- **Gráficos de §6.1:** se generan **después** de esta decisión, para no rehacerlos.
+
+**Próximo paso (antes del lunes 14-12):** que Carla responda sobre la severidad de INC-CG-11; generar los gráficos de §6.1 y las imágenes de los diagramas de los apartados 1 y 7; consolidar los registros con `python3 qa/consolidar_registros.py` y reemplazar los ID de trabajo; armar el Word y el PDF; preparar la presentación y los guiones individuales.

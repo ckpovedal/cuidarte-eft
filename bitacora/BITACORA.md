@@ -533,3 +533,30 @@ Formato de cada entrada:
 
 **Próximo paso:** gráficos de §6.1 y diagramas (Carlos); armar el Word y el PDF; presentación del 14-12.
 
+---
+
+## 2026-12-11 — Revisión de la consolidación y gráficos de §6.1 (Carlos)
+**Tareas:** T11
+
+**Hecho:**
+- **Se revisó la consolidación de Carla de forma independiente:**
+  - `incidentes_consolidado.csv`: 39 incidentes (2 críticos, 11 altos, 20 medios y 6 bajos), numerados de INC-01 a INC-39 sin saltos y en orden de severidad.
+  - `registro_consolidado.csv`: 49 ejecuciones.
+  - En el informe no queda ningún ID de trabajo, aparecen los 39 incidentes finales y ninguno con número 40 o mayor; tampoco quedan conteos antiguos.
+  - La severidad de cada fila del apartado 7 coincide con el consolidado. Equivalencias revisadas en el anexo D: INC-15 corresponde a Semgrep y INC-31 a los secretos por defecto.
+  - **Sin observaciones.**
+- **Gráficos de §6.1** en `docs/informe/figuras/`, cada uno con su HTML fuente:
+  - **Figura 6.1** (`fig_6_1_resultados_por_tipo.png`): barras apiladas de aprobados, fallidos y sin ejecutar por tipo. SEG 11/14, FUN 1/7, CP 3/3/1.
+  - **Figura 6.2** (`fig_6_2_incidentes_por_severidad.png`): incidentes por severidad, 2, 11, 20 y 6.
+- **Script `qa/graficos_6_1.mjs`:** lee los CSV consolidados, calcula los conteos y se detiene si los estados no suman los 40 casos diseñados de `04_diseno_casos.md`. Las cifras que calculó coinciden con las tablas de §6.1. Usa Node y el Chrome del equipo, porque no hay Python en el equipo de Carlos.
+- En §6.1 se reemplazó la marca `[FIGURA SUGERIDA]` por las dos figuras con su leyenda, y el script se agregó al anexo C.
+
+**Problemas / decisiones:**
+- **Colores:**
+  - Aprobado y fallido van en azul y naranjo, y no en verde y rojo, porque el par verde/rojo no pasó la validación para daltonismo (ΔE 4,0 en deuteranopía); azul/naranjo da ΔE 26,6.
+  - La severidad usa una escala de un solo tono, más oscura cuanto más grave.
+  - Cada segmento y cada barra lleva su número, así que la información no depende solo del color.
+- **Primer render corregido:** el segmento "1 aprobado" de FUN no mostraba su número por falta de ancho, y el título del eje quedaba pegado a la nota de fuente. Se ajustaron el ancho y los márgenes y se revisó de nuevo la imagen.
+
+**Próximo paso (antes del lunes 14-12):** imágenes de los diagramas Mermaid de los apartados 1 y 7; armar el Word y el PDF (al insertar las figuras 6.1 y 6.2 se pueden quitar del pie la ruta del CSV si no aporta); presentación y guiones individuales.
+

@@ -24,7 +24,15 @@
 | No funcional: rendimiento, usabilidad y compatibilidad (CP) | 7 | 3 | 3 | 1 |
 | **Total** | **40** | **15** | **24** | **1** |
 
-`[FIGURA SUGERIDA: gráfico de barras apiladas con aprobados y fallidos por tipo de prueba, y otro con los incidentes por severidad. Se pueden generar a partir de las tablas anteriores.]`
+![Figura 6.1. Resultados de los casos por tipo de prueba](figuras/fig_6_1_resultados_por_tipo.png)
+
+**Figura 6.1.** Resultados de los casos por tipo de prueba. Las pruebas funcionales concentran la mayor proporción de fallos (7 de 8) y las de seguridad, el mayor número (14 de 25).
+
+![Figura 6.2. Incidentes por severidad](figuras/fig_6_2_incidentes_por_severidad.png)
+
+**Figura 6.2.** Incidentes por severidad: 13 de los 39 son críticos o altos (2 y 11).
+
+*Las figuras se generan desde `evidencias/registro_consolidado.csv` e `incidentes_consolidado.csv` con `node qa/graficos_6_1.mjs` (anexo C); si cambian los registros, se vuelven a generar.*
 
 ## 6.2 Resultados por área
 

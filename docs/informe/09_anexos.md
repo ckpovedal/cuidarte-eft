@@ -86,6 +86,7 @@ Todos los scripts están en `qa/`, leen las credenciales desde `qa/.env` (no ver
 | `cp09-compatibilidad.mjs` | CP-09; CP-12 (tamaño de fuente) | Login por la interfaz y recorrido en Chrome, Edge y Firefox, en tres tamaños de pantalla; mide también el tamaño de fuente del texto visible. La variable `CP09_SALIDA` permite guardar en otra carpeta | `node --env-file=qa/.env qa/cp09-compatibilidad.mjs` |
 | `T7_T9_comandos.md` | SEG-12, 13, 14, 17 | Comandos de curl y de OWASP ZAP (pasivo y activo autenticado), con respaldo previo de la BD | Paso a paso en el documento |
 | `consolidar_registros.py` | — | Une los registros por persona y renumera los incidentes por severidad para el informe | `python3 qa/consolidar_registros.py` |
+| `graficos_6_1.mjs` | — | Genera las figuras 6.1 y 6.2 desde los registros consolidados y comprueba que los estados sumen los 40 casos diseñados | `node qa/graficos_6_1.mjs` |
 | `datos/` | FUN-06, CP-11 | Documentos e imagen ficticios para las pruebas de carga de archivos | — |
 
 ## Anexo D. Fragmentos de código relacionados con los hallazgos

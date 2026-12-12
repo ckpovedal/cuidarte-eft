@@ -583,3 +583,16 @@ Formato de cada entrada:
 
 **Próximo paso (antes del lunes 14-12):** que Carla revise el nuevo formato del diagrama de §7.3; armar el Word y el PDF con las figuras de `docs/informe/figuras/`; presentación y guiones individuales.
 
+
+---
+
+## 2026-12-12 — Revisión de los gráficos y diagramas de Carlos (Carla)
+**Tareas:** T11
+
+**Hecho:**
+- Carla revisó y **aprobó** las figuras de `docs/informe/figuras/`: 6.1 (resultados por tipo), 6.2 (incidentes por severidad), arquitectura del apartado 1 y el **nuevo formato en tres columnas del diagrama de §7.3** (mismos 11 controles, criterios y normas; se inserta en página horizontal o a todo el ancho).
+- **No queda nada pendiente de aprobación:** los 9 apartados, SEG-25, la consolidación y las figuras están aprobados por ambos.
+
+**Al armar el Word:** numerar la figura de §7.3 (hoy "Figura X") y los "6.x" del anexo G; quitar los encabezados de borrador y las notas internas. Opcional: fijar la versión exacta de Mermaid en `qa/diagramas_mermaid.mjs` (hoy `mermaid@11`) si se vuelven a generar los diagramas.
+
+**Próximo paso (antes del lunes 14-12):** armar el Word y el PDF, subirlo a AVA, y preparar la presentación y los guiones individuales.

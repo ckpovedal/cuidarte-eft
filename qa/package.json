@@ -3,6 +3,8 @@
   "private": true,
   "description": "Scripts de prueba del EFT (no forman parte de la aplicación)",
   "devDependencies": {
-    "@playwright/test": "^1.65.2"
+    "@playwright/test": "^1.65.2",
+    "docx": "^9.16.2",
+    "marked": "^18.4.1"
   }
 }
